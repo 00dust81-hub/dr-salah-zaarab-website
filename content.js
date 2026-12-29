@@ -119,10 +119,10 @@ var SiteStore={
   async allComments(){var r=await sb.from("comments").select("*").order("created_at",{ascending:false});if(r.error)throw r.error;return r.data||[]},
   async addComment(postId,name,body,userId){
     var variants=[
-      {post_id:postId,author_name:name,body:body,user_id:userId||null},
-      {post_id:postId,name:name,body:body,user_id:userId||null},
-      {post_id:postId,author_name:name,content:body,user_id:userId||null},
-      {post_id:postId,name:name,content:body}];
+      {post_id:postId,author_name:name,body:body,author_id:userId||null},
+      {post_id:postId,author_name:name,body:body},
+      {post_id:postId,name:name,body:body,author_id:userId||null},
+      {post_id:postId,author_name:name,content:body,author_id:userId||null}];
     var last=null;
     for(var i=0;i<variants.length;i++){var r=await sb.from("comments").insert(variants[i]).select("*").single();
       if(!r.error)return normalizeComment(r.data);last=r.error;
@@ -1077,18 +1077,27 @@ function renderStatsComments(postId){
 /* ---------- News ticker (جديد اليوم) ---------- */
 var newsOpen=false,newsItems=[],newsEditingId=null;
 var NEWS_DEFAULT={text:"مرحبًا بكم في الموقع الرسمي للدكتور صلاح محروس سعيد زعرب — تصفحوا أحدث المؤلفات والمقالات",link_url:"articles.html",badge:"جديد اليوم"};
+function newsMediaHtml(it){
+  var url=it.media_url||"",type=it.media_type||"";
+  if(!url)return "";
+  var yid=ytId(url);
+  if(type==="youtube"||yid)return '<div class="news-media"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(yid)+'?rel=0&modestbranding=1" title="فيديو المستجدّ" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>';
+  if(type==="video"||/\.(mp4|webm|mov)(\?|$)/i.test(url))return '<div class="news-media"><video src="'+esc(url)+'" controls preload="metadata" playsinline></video></div>';
+  return '<div class="news-media"><img src="'+esc(url)+'" alt="صورة المستجدّ" loading="lazy"></div>';
+}
 async function renderNewsTicker(){
   var box=document.querySelector("[data-news-ticker]");if(!box)return;
   var items=[NEWS_DEFAULT];
   if(sb){try{var rows=await SiteStore.listNews(true);if(rows.length)items=rows;}catch(e){}}
   var idx=0,timer=null;
-  var badgeEl=box.querySelector("[data-news-badge]"),textEl=box.querySelector("[data-news-text]"),nav=box.querySelector("[data-news-nav]");
+  var badgeEl=box.querySelector("[data-news-badge]"),textEl=box.querySelector("[data-news-text]"),nav=box.querySelector("[data-news-nav]"),mediaEl=document.querySelector("[data-news-media]");
   function show(i){
     idx=(i+items.length)%items.length;var it=items[idx];
     if(badgeEl)badgeEl.textContent=it.badge||"جديد اليوم";
     if(textEl){textEl.textContent=it.text||"";
       if(it.link_url){textEl.setAttribute("href",it.link_url);textEl.removeAttribute("aria-disabled");}
       else{textEl.removeAttribute("href");}}
+    if(mediaEl){mediaEl.innerHTML=newsMediaHtml(it);mediaEl.hidden=!it.media_url;}
     if(nav)nav.hidden=items.length<2;
   }
   function start(){stop();if(items.length>1)timer=setInterval(function(){show(idx+1)},5000);}
@@ -1129,7 +1138,7 @@ function renderNewsAdmin(){
     return '<div class="post news-admin-item"><div class="post-badges"><span class="news-badge-chip">'+esc(n.badge||"جديد اليوم")+'</span>'+
      '<span>'+(n.active?"مفعّل ويظهر في الشريط":"مخفي")+'</span>'+
      (n.created_at?'<span>'+esc(arabicDate(n.created_at))+'</span>':"")+'</div>'+
-     '<p>'+esc(n.text||"")+'</p>'+
+     (n.media_url?'<div class="news-admin-thumb">'+newsMediaHtml(n)+'</div>':"")+'<p>'+esc(n.text||"")+'</p>'+
      (n.link_url?'<p><a class="btn" href="'+esc(n.link_url)+'" target="_blank" rel="noopener">فتح الرابط</a></p>':"")+
      '<div class="post-actions">'+
      '<button class="edit-btn" type="button" data-news-toggle="'+esc(n.id)+'">'+(n.active?"إخفاء":"تفعيل")+'</button>'+
@@ -1148,6 +1157,8 @@ function renderNewsAdmin(){
     document.getElementById("newsText").value=n.text||"";
     document.getElementById("newsLink").value=n.link_url||"";
     document.getElementById("newsBadge").value=n.badge||"جديد اليوم";
+    var mu=document.getElementById("newsMediaUrl");if(mu)mu.value=n.media_url||"";
+    previewNewsMedia();
     document.getElementById("newsFormTitle").textContent="تعديل المستجدّ";
     document.querySelector("#newsPublishBtn span").textContent="حفظ التعديل";
     document.getElementById("newsCancelEdit").hidden=false;
@@ -1173,12 +1184,29 @@ function resetNewsForm(){
   var t=document.getElementById("newsFormTitle");if(t)t.textContent="إضافة مستجدّ جديد";
   var sp=document.querySelector("#newsPublishBtn span");if(sp)sp.textContent="نشر في الشريط الآن";
   var c=document.getElementById("newsCancelEdit");if(c)c.hidden=true;
+  var pv=document.getElementById("newsMediaPreview");if(pv){pv.innerHTML="";pv.hidden=true;}
+}
+function newsMediaType(url,file){
+  if(file)return file.type.indexOf("video/")===0?"video":"image";
+  if(ytId(url))return "youtube";
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(url))return "video";
+  return url?"image":"";
+}
+function previewNewsMedia(){
+  var pv=document.getElementById("newsMediaPreview");if(!pv)return;
+  var f=document.getElementById("newsMediaFile"),url=(document.getElementById("newsMediaUrl")||{}).value||"";
+  url=url.trim();
+  if(f&&f.files&&f.files[0]){var file=f.files[0];var obj=URL.createObjectURL(file);
+    pv.innerHTML=newsMediaHtml({media_url:obj,media_type:newsMediaType("",file)});pv.hidden=false;return;}
+  if(url){pv.innerHTML=newsMediaHtml({media_url:url,media_type:newsMediaType(url,null)});pv.hidden=false;}
+  else{pv.innerHTML="";pv.hidden=true;}
 }
 function bindNewsAdmin(){
   var btn=document.getElementById("dashNewsBtn");if(btn)btn.onclick=openNews;
   var cancel=document.getElementById("newsCancelEdit");
   if(cancel)cancel.onclick=resetNewsForm;
   var form=document.getElementById("newsForm");if(!form)return;
+  ["newsMediaFile","newsMediaUrl"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",previewNewsMedia);});
   form.addEventListener("submit",async function(e){
     e.preventDefault();
     var text=document.getElementById("newsText").value.trim();
@@ -1188,10 +1216,17 @@ function bindNewsAdmin(){
     err.textContent="";ok.textContent="";
     if(!text){err.textContent="أدخل نص الخبر أو الإعلان.";return;}
     if(!sb){err.textContent="تعذّر الاتصال بقاعدة البيانات.";return;}
+    var mediaUrl=(document.getElementById("newsMediaUrl").value||"").trim();
+    var mediaFileEl=document.getElementById("newsMediaFile");
+    var mediaFile=mediaFileEl&&mediaFileEl.files?mediaFileEl.files[0]:null;
+    if(mediaFile&&mediaFile.size>20*1024*1024){err.textContent="حجم الصورة أو الفيديو أكبر من 20 ميغابايت، اختر ملفًا أصغر.";return;}
     var submit=document.getElementById("newsPublishBtn");submit.disabled=true;
     try{
-      if(newsEditingId)await SiteStore.updateNews(newsEditingId,{text:text,link_url:link,badge:badge});
-      else await SiteStore.insertNews({text:text,link_url:link,badge:badge,active:true});
+      var mediaType=newsMediaType(mediaUrl,mediaFile);
+      if(mediaFile){mediaUrl=await SiteStore.upload(mediaFile,"news");}
+      var payload={text:text,link_url:link,badge:badge,media_url:mediaUrl,media_type:mediaType};
+      if(newsEditingId)await SiteStore.updateNews(newsEditingId,payload);
+      else{payload.active=true;await SiteStore.insertNews(payload);}
       resetNewsForm();await loadNewsAdmin();
       ok.textContent="تم النشر في الشريط، ويظهر الآن في الصفحة الرئيسية.";
     }catch(ex){err.textContent=arabicError(ex,"تعذّر نشر المستجدّ، حاول مرة أخرى.");}

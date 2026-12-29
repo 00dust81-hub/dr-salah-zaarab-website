@@ -905,3 +905,11 @@ a.news-ticker-text:hover{color:#174d4c;text-decoration:underline}
 .comment-form h3{font-family:"Amiri",serif;color:#123e35;font-size:21px;margin:0 0 4px}
 .comment-send-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#174d4c,#2f7f78);color:#fff;border:1px solid #c8944d}
 .comment-send-btn svg{width:18px;height:18px}
+
+.news-media-wrap{margin-top:14px}
+.news-media{border-radius:16px;overflow:hidden;border:1px solid #dfd5bd;box-shadow:0 14px 34px rgba(16,37,49,.14);background:#102531;aspect-ratio:16/9;max-height:460px}
+.news-media img,.news-media video,.news-media iframe{width:100%;height:100%;display:block;object-fit:cover;border:0}
+.news-media-preview{margin-top:10px;max-width:520px}
+.news-admin-thumb{max-width:320px;margin:10px 0}
+.news-admin-thumb .news-media{max-height:180px}
+@media(max-width:640px){.news-media{border-radius:12px;max-height:300px}.news-media-wrap{margin-top:10px}}
