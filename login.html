@@ -6,7 +6,7 @@
 <link rel="icon" href="icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261229-site3"></head>
+<link rel="stylesheet" href="style.css?v=20261229-supa1"></head>
 <body class="dash-page">
 <header class="dash-lightbar">
 <a class="dash-brand" href="index.html"><img src="icon.webp" alt=""><span>الدكتور صلاح زعرب<small>الموقع الرسمي</small></span></a>
@@ -94,7 +94,7 @@
 <div class="dash-stats" id="dashStats"></div>
 <h3 class="dash-shortcuts-title">اختصارات الأقسام</h3>
 <div class="dash-shortcuts" id="dashShortcuts"></div>
-<p class="note dash-local-note">تظهر المنشورات المضافة هنا في أقسام الموقع على هذا الجهاز والمتصفح.</p>
+<p class="note dash-local-note">تُحفظ المنشورات المضافة هنا في قاعدة بيانات الموقع وتظهر لجميع الزوار.</p>
 </div>
 
 <div id="dashSection" hidden>
@@ -110,7 +110,7 @@
 <div class="pub-field pub-full"><label for="pFile">الصورة أو الملف (اختياري)</label>
 <label class="file-drop" id="fileDrop" for="pFile">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-<span>اسحب الصورة أو الملف هنا أو اضغط للاختيار (بحد أقصى 2MB)</span>
+<span>اسحب الصورة أو الملف هنا أو اضغط للاختيار (بحد أقصى 20MB)</span>
 <span class="file-preview" id="filePreview" hidden></span>
 </label>
 <input id="pFile" type="file" accept="image/*,.pdf,.mp3,.mp4,audio/*,video/*" hidden>
@@ -138,5 +138,5 @@
 </div>
 </main>
 <footer class="dash-footer"><small>© 2026 جميع الحقوق محفوظة — الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</small></footer>
-<script src="content.js?v=20261229-site2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js?v=20261229-supa1"></script><script src="content.js?v=20261229-supa1"></script>
 <script>(function(){function fixCounts(){document.querySelectorAll('#drawerList .count').forEach(function(el){var m=el.textContent.match(/\d+/);if(m&&el.textContent.trim()!==m[0]){el.textContent=m[0];el.title=m[0]+' منشور';el.setAttribute('aria-label',m[0]+' منشور')}})}var list=document.getElementById('drawerList');if(list&&window.MutationObserver){new MutationObserver(fixCounts).observe(list,{childList:true,subtree:true})}fixCounts()})();</script></body></html>
