@@ -842,3 +842,11 @@ html,body{overflow-x:clip}
 .post-full .post-img{width:100%;border-radius:14px;border:1px solid #dfe6e1}
 .post-full audio,.post-full video{width:100%}
 @media(max-width:640px){.post-stats{gap:6px 12px;font-size:13px}.watch-actions{width:100%}.watch-action{flex:1 1 auto;justify-content:center;padding:9px 10px}.post-card{padding:16px}}
+
+/* ===== interact2: readable card stats + reader hides list ===== */
+[hidden]{display:none!important}
+.post-stats{font-size:15.5px;gap:8px 18px;color:#5a6b6e}
+.post-stats>span{gap:6px}
+.post-stats svg{width:20px;height:20px;flex:none}
+.post-stats b{font-size:16.5px;line-height:1;color:#123e35}
+@media(max-width:640px){.post-stats{font-size:14.5px;gap:7px 14px}.post-stats b{font-size:15.5px}.post-stats svg{width:19px;height:19px}}
