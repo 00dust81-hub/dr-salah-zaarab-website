@@ -403,3 +403,10 @@ footer.sz-lower-redesign .sz-pill{min-height:44px;padding:10px 16px}
 footer.sz-lower-redesign .footer-bottom{justify-content:center;text-align:center;padding-inline:16px;padding-bottom:64px}
 footer.sz-lower-redesign .back-top{bottom:16px;right:16px;width:40px;height:40px}
 }
+
+/* ===== Emerald lower final fixes (main/footer only) ===== */
+main.sz-lower-redesign .home-people h2{border-bottom:none}
+main.sz-lower-redesign .home-people .sz-gold-line{display:none!important}
+footer.sz-lower-redesign .footer-bottom{justify-content:center;align-items:center;text-align:center;gap:6px 18px}
+footer.sz-lower-redesign .footer-bottom a:before{content:"•";margin-inline-end:18px;color:rgba(238,248,251,.45);font-weight:400}
+@media(max-width:640px){footer.sz-lower-redesign .footer-bottom a:before{content:none}}
