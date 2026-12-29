@@ -382,3 +382,24 @@ footer.sz-lower-redesign .back-top{position:fixed;right:24px;left:auto;bottom:24
 footer.sz-lower-redesign .back-top svg{width:20px;height:20px}
 footer.sz-lower-redesign .back-top.show{opacity:1;pointer-events:auto;transform:none}
 @media(max-width:760px){main.sz-lower-redesign{padding:22px 10px 32px}main.sz-lower-redesign .sz-shell{padding:22px 14px}main.sz-lower-redesign .book-carousel{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}main.sz-lower-redesign .carousel-btn{width:40px;height:40px}main.sz-lower-redesign .bookstrip{padding-inline:4px}main.sz-lower-redesign .bookcard{flex-basis:calc((100% - 16px)/2);min-width:132px}main.sz-lower-redesign .sz-head{justify-content:center;text-align:center}footer.sz-lower-redesign .footer-bottom{justify-content:center;text-align:center;padding-inline:64px}}
+
+/* ===== Emerald lower finishing touches (main/footer only) ===== */
+main.sz-lower-redesign h2,main.sz-lower-redesign .home-sections h2,main.sz-lower-redesign #sections h2{padding-bottom:12px}
+main.sz-lower-redesign h2:after{content:"";display:block;width:54px;height:3px;margin-top:8px;margin-inline-start:0;border-radius:99px;background:linear-gradient(90deg,#c8944d,#f6ead9)}
+main.sz-lower-redesign .sz-head-center h2:after{margin-inline:auto}
+main.sz-lower-redesign section.home-people{background:transparent;background-image:none;color:inherit}
+main.sz-lower-redesign .home-people .sz-gold-line{display:none}
+main.sz-lower-redesign,footer.sz-lower-redesign{overflow-x:clip}
+@media(max-width:640px){
+main.sz-lower-redesign #books .book-carousel{grid-template-columns:minmax(0,1fr);gap:0}
+main.sz-lower-redesign #books .carousel-btn{display:none}
+main.sz-lower-redesign #books .bookstrip{grid-column:1;padding-inline:12px;-webkit-overflow-scrolling:touch}
+main.sz-lower-redesign #books .bookcard{flex-basis:calc((100% - 12px)/2);min-width:0}
+main.sz-lower-redesign #sections .tiles{grid-template-columns:repeat(2,1fr);gap:12px}
+main.sz-lower-redesign #sections .tile{padding:16px 12px;min-width:0}
+main.sz-lower-redesign #sections .tile b,main.sz-lower-redesign #sections .tile small{overflow-wrap:break-word}
+footer.sz-lower-redesign .sz-contact-row{flex-wrap:wrap;justify-content:center;gap:10px}
+footer.sz-lower-redesign .sz-pill{min-height:44px;padding:10px 16px}
+footer.sz-lower-redesign .footer-bottom{justify-content:center;text-align:center;padding-inline:16px;padding-bottom:64px}
+footer.sz-lower-redesign .back-top{bottom:16px;right:16px;width:40px;height:40px}
+}
