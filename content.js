@@ -91,7 +91,7 @@ function renderArticleReader(){
     if(a.video||a.link)extra=mediaHtml({title:a.title,video:a.video,link:a.link,fileUrl:"",fileData:"",fileType:"",fileName:""})+
       (a.link?'<p class="article-extra-link"><a class="btn" href="'+esc(a.link)+'" target="_blank" rel="noopener">فتح الرابط المرافق</a></p>':"");
     box.innerHTML=backButton()+'<article class="article-full"><span class="article-cat">'+esc(a.cat||"مقالات")+'</span>'+
-      '<h1>'+esc(a.title)+'</h1>'+(a.date?'<div class="article-full-date">'+esc(a.date)+'</div>':"")+img+
+      '<h1>'+esc(a.title)+'</h1><div class="article-full-meta"><span class="article-meta-author">بقلم د. صلاح محروس سعيد زعرب</span>'+(a.date?'<span class="article-meta-sep" aria-hidden="true">•</span><span class="article-meta-date">'+esc(a.date)+'</span>':"")+'</div>'+img+
       '<div class="article-full-body">'+esc(a.body||"").replace(/\n/g,"<br>")+'</div>'+extra+'</article>'+backButton();
   }
   box.querySelectorAll("[data-article-back]").forEach(function(b){
