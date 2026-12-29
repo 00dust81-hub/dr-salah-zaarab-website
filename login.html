@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوابة إدارة الموقع الرسمي | الدكتور صلاح زعرب</title>
-<meta name="description" content="بوابة إدارة الموقع الرسمي للدكتور صلاح محروس سعيد زعرب">
+<title>حسابك في الموقع الرسمي | الدكتور صلاح زعرب</title>
+<meta name="description" content="تسجيل الدخول وإنشاء حساب في الموقع الرسمي للدكتور صلاح محروس سعيد زعرب">
 <link rel="icon" href="icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261229-dash5"></head>
+<link rel="stylesheet" href="style.css?v=20261229-site2"></head>
 <body class="dash-page">
 <header class="dash-lightbar">
 <a class="dash-brand" href="index.html"><img src="icon.webp" alt=""><span>الدكتور صلاح زعرب<small>الموقع الرسمي</small></span></a>
@@ -14,10 +14,15 @@
 </header>
 <main class="dash-main">
 <div class="loginwrap" id="loginWrap">
-<form class="dash-login-card" id="loginForm" novalidate>
-<div class="dash-login-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg></div>
-<h1>بوابة إدارة الموقع الرسمي</h1>
-<p class="dash-login-sub">تسجيل دخول إدارة الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</p>
+<div class="dash-login-card auth-card" id="authCard">
+<div class="dash-login-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
+<h1>حسابك في الموقع الرسمي</h1>
+<p class="dash-login-sub">الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</p>
+<div class="auth-tabs" role="tablist" aria-label="الحساب">
+<button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true">تسجيل الدخول</button>
+<button type="button" class="auth-tab" id="tabRegister" role="tab" aria-selected="false">إنشاء حساب جديد</button>
+</div>
+<form id="loginForm" novalidate>
 <label for="email">البريد الإلكتروني</label>
 <input id="email" type="email" required autocomplete="username" placeholder="name@example.com">
 <label for="password">كلمة المرور</label>
@@ -26,9 +31,37 @@
 <button class="dash-eye" id="togglePass" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
 </div>
 <div class="err" id="loginErr" role="alert"></div>
-<button class="dash-login-btn" type="submit">دخول إلى لوحة التحكم</button>
-<p class="note">عند أول دخول من هذا الجهاز يُثبَّت البريد الإلكتروني وكلمة المرور لإدارة الموقع على هذا الجهاز.</p>
+<button class="dash-login-btn" type="submit">دخول</button>
 </form>
+<form id="registerForm" novalidate hidden>
+<label for="regName">الاسم الكامل</label>
+<input id="regName" type="text" required autocomplete="name" placeholder="الاسم الكامل">
+<label for="regEmail">البريد الإلكتروني</label>
+<input id="regEmail" type="email" required autocomplete="email" placeholder="name@example.com">
+<label for="regPassword">كلمة المرور</label>
+<div class="dash-pass-wrap">
+<input id="regPassword" type="password" required autocomplete="new-password" placeholder="كلمة المرور">
+<button class="dash-eye" id="toggleRegPass" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<div class="err" id="registerErr" role="alert"></div>
+<button class="dash-login-btn" type="submit">إنشاء الحساب</button>
+</form>
+</div>
+
+<div class="member-panel" id="memberPanel" hidden>
+<div class="member-card">
+<h2 id="memberWelcome">مرحباً بك</h2>
+<p class="member-sub">حسابك في الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</p>
+<div class="member-profile"><h3>ملفي الشخصي</h3><p><b>الاسم:</b> <span id="memberName"></span></p><p><b>البريد الإلكتروني:</b> <span id="memberEmail" dir="ltr"></span></p></div>
+<h3 class="member-h">روابط سريعة</h3>
+<nav class="member-links" aria-label="روابط سريعة">
+<a href="books.html">تصفح الكتب والمؤلفات</a><a href="articles.html">تصفح المقالات</a><a href="lectures.html">تصفح المحاضرات</a>
+</nav>
+<h3 class="member-h">المفضلة</h3>
+<div class="member-favs" id="memberFavs"></div>
+<button class="dash-login-btn member-logout" id="memberLogout" type="button">تسجيل الخروج</button>
+</div>
+</div>
 
 <div class="panel" id="panel">
 <aside class="dash-drawer" id="dashDrawer" aria-hidden="true" aria-label="أقسام الموقع">
@@ -105,5 +138,5 @@
 </div>
 </main>
 <footer class="dash-footer"><small>© 2026 جميع الحقوق محفوظة — الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</small></footer>
-<script src="content.js?v=20261229-dash2"></script>
+<script src="content.js?v=20261229-site2"></script>
 <script>(function(){function fixCounts(){document.querySelectorAll('#drawerList .count').forEach(function(el){var m=el.textContent.match(/\d+/);if(m&&el.textContent.trim()!==m[0]){el.textContent=m[0];el.title=m[0]+' منشور';el.setAttribute('aria-label',m[0]+' منشور')}})}var list=document.getElementById('drawerList');if(list&&window.MutationObserver){new MutationObserver(fixCounts).observe(list,{childList:true,subtree:true})}fixCounts()})();</script></body></html>

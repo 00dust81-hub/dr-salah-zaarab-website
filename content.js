@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-var POSTS="salah_site_posts_v1",OWNER="salah_site_owner_v1",SESSION="salah_site_session_v1";
+var POSTS="salah_site_posts_v1",OWNER="salah_site_owner_v1",SESSION="salah_site_session_v1",MEMBERS="salah_site_members_v1",MEMBER_SESSION="salah_site_member_session_v1";
 var MAX_FILE=2*1024*1024;
 function ico(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
 var SECTIONS=[
@@ -22,6 +22,47 @@ var SECTIONS=[
 function load(){try{return JSON.parse(localStorage.getItem(POSTS))||[]}catch(e){return[]}}
 function save(p){localStorage.setItem(POSTS,JSON.stringify(p))}
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var DEFAULT_ARTICLES=[
+ {title:"وقفات تربوية مع سورة الحجرات",cat:"تربية قرآنية",body:"تأخذنا سورة الحجرات في رحلة تربوية رفيعة لبناء المجتمع المؤمن على أسس الأدب مع الله ورسوله، وحسن الظن، وإصلاح ذات البين، حتى تستقيم العلاقات وتسمو الأخلاق."},
+ {title:"معاني الثبات والأمل في آيات القرآن الكريم",cat:"خواطر إيمانية",body:"في آيات القرآن الكريم نور يهدي القلوب في أوقات الشدة، ومعانٍ عظيمة للثبات على الحق وحسن الظن بالله، تفتح للإنسان باب الأمل والطمأنينة مهما اشتدت الابتلاءات."}
+];
+function articleCard(a){
+  var eye=ico('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>');
+  return '<article class="article-card"><span class="article-cat">'+esc(a.cat||"مقالات")+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.body||"")+'</p>'+
+   '<a class="article-read" href="articles.html">اقرأ المقال ←<span class="article-eye" aria-hidden="true">'+eye+'</span></a></article>';
+}
+function combinedArticles(){
+  var local=load().filter(function(p){return p.section==="articles"||p.section==="people"})
+    .map(function(p){return{title:p.title,cat:p.section==="people"?"مقالات الناس":"المقالات",body:p.body||""}});
+  var seen={};local.forEach(function(a){seen[a.title]=1});
+  return local.concat(DEFAULT_ARTICLES.filter(function(a){return !seen[a.title]}));
+}
+function renderArticles(){
+  var home=document.querySelector("[data-home-articles]");
+  if(home)home.innerHTML=combinedArticles().slice(0,4).map(articleCard).join("");
+  var grid=document.querySelector("[data-articles-grid]");
+  if(grid)grid.innerHTML=combinedArticles().map(articleCard).join("");
+}
+function initSiteDrawer(){
+  var drawer=document.getElementById("siteDrawer");if(!drawer)return;
+  var backdrop=document.querySelector(".site-drawer-backdrop");
+  var openBtn=document.querySelector("[data-site-drawer-open]");
+  function open(){drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");
+    if(backdrop)backdrop.hidden=false;document.body.classList.add("site-drawer-open");
+    if(openBtn)openBtn.setAttribute("aria-expanded","true");}
+  function close(){drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");
+    if(backdrop)backdrop.hidden=true;document.body.classList.remove("site-drawer-open");
+    if(openBtn)openBtn.setAttribute("aria-expanded","false");}
+  if(openBtn)openBtn.addEventListener("click",open);
+  drawer.querySelectorAll("[data-site-drawer-close]").forEach(function(b){b.addEventListener("click",close)});
+  if(backdrop)backdrop.addEventListener("click",close);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+  var page=(location.pathname.split("/").pop()||"index.html");
+  drawer.querySelectorAll(".site-drawer-item").forEach(function(a){
+    if(a.getAttribute("href")===page)a.classList.add("active");
+    a.addEventListener("click",close);
+  });
+}
 function ytId(url){
   var m=String(url||"").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
   return m?m[1]:"";
@@ -44,6 +85,7 @@ function postHtml(p){
     (p.body?'<p>'+esc(p.body).replace(/\n/g,"<br>")+'</p>':"")+mediaHtml(p)+link+'</article>';
 }
 function render(){
+  renderArticles();
   var posts=load();
   document.querySelectorAll(".local-posts").forEach(function(box){
     var sec=box.getAttribute("data-section");
@@ -63,9 +105,10 @@ async function hash(text){
 /* ---------- Dashboard ---------- */
 var currentSection=null,editingIndex=-1;
 function showPanel(on){
-  var panel=document.getElementById("panel"),form=document.getElementById("loginForm");
+  var panel=document.getElementById("panel"),form=document.getElementById("authCard");
   if(panel)panel.classList.toggle("open",!!on);
   if(form)form.style.display=on?"none":"";
+  var mp=document.getElementById("memberPanel");if(mp&&on)mp.hidden=true;
   var wrap=document.getElementById("loginWrap");
   if(wrap)wrap.classList.toggle("wide",!!on);
   document.body.classList.toggle("panel-open",!!on);
@@ -133,6 +176,14 @@ function openSection(key){
   document.getElementById("secHint").textContent=s.hint+"، ويظهر المنشور في صفحة «"+s.name+"» بالموقع على هذا الجهاز";
   var title=document.getElementById("dashTitle");if(title)title.textContent=s.name;
   var postsTitle=document.getElementById("secPostsTitle");if(postsTitle)postsTitle.textContent="المنشورات الحالية في قسم "+s.name;
+  var toggleReg=document.getElementById("toggleRegPass");
+  if(toggleReg)toggleReg.onclick=function(){
+    var pw=document.getElementById("regPassword");if(!pw)return;
+    var show=pw.type==="password";
+    pw.type=show?"text":"password";
+    toggleReg.setAttribute("aria-pressed",show?"true":"false");
+    toggleReg.setAttribute("aria-label",show?"إخفاء كلمة المرور":"إظهار كلمة المرور");
+  };
   var search=document.getElementById("postSearch");if(search)search.value="";
   resetEdit();buildDrawer();
   document.getElementById("postOk").textContent="";
@@ -205,24 +256,108 @@ function renderSecPosts(){
     };
   });
 }
+function loadMembers(){try{return JSON.parse(localStorage.getItem(MEMBERS))||{}}catch(e){return{}}}
+function saveMembers(m){localStorage.setItem(MEMBERS,JSON.stringify(m))}
+var FAV_ITEMS=[
+ {key:"books",name:"الكتب والمؤلفات",href:"books.html"},
+ {key:"articles",name:"المقالات والكتابات العلمية",href:"articles.html"},
+ {key:"lectures",name:"المحاضرات",href:"lectures.html"},
+ {key:"sermons",name:"الخطب",href:"sermons.html"}
+];
+function showMember(email){
+  var members=loadMembers(),m=members[email];if(!m)return false;
+  var auth=document.getElementById("authCard"),mp=document.getElementById("memberPanel"),panel=document.getElementById("panel");
+  if(auth)auth.style.display="none";
+  if(panel)panel.classList.remove("open");
+  if(mp)mp.hidden=false;
+  document.body.classList.remove("panel-open");
+  var w=document.getElementById("memberWelcome");if(w)w.textContent="مرحباً بك، "+m.name;
+  var n=document.getElementById("memberName");if(n)n.textContent=m.name;
+  var e=document.getElementById("memberEmail");if(e)e.textContent=email;
+  renderFavs(email);
+  window.scrollTo({top:0});
+  return true;
+}
+function renderFavs(email){
+  var box=document.getElementById("memberFavs");if(!box)return;
+  var members=loadMembers(),m=members[email]||{},favs=m.favs||[];
+  box.innerHTML=FAV_ITEMS.map(function(it){
+    var on=favs.indexOf(it.key)>-1;
+    return '<div class="member-fav"><a href="'+it.href+'">'+it.name+'</a>'+
+     '<button type="button" class="fav-btn'+(on?" on":"")+'" data-fav="'+it.key+'" aria-pressed="'+on+'">'+(on?"محفوظة في المفضلة":"حفظ في المفضلة")+'</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-fav]").forEach(function(b){
+    b.onclick=function(){
+      var ms=loadMembers(),mm=ms[email];if(!mm)return;
+      mm.favs=mm.favs||[];var k=b.getAttribute("data-fav"),i=mm.favs.indexOf(k);
+      if(i>-1)mm.favs.splice(i,1);else mm.favs.push(k);
+      saveMembers(ms);renderFavs(email);
+    };
+  });
+}
 document.addEventListener("DOMContentLoaded",function(){
   render();
+  initSiteDrawer();
   var form=document.getElementById("loginForm");
   if(sessionStorage.getItem(SESSION)==="1"&&document.getElementById("panel"))showPanel(true);
+  else{
+    var ms=localStorage.getItem(MEMBER_SESSION);
+    if(ms&&document.getElementById("memberPanel"))showMember(ms);
+  }
+  var tabL=document.getElementById("tabLogin"),tabR=document.getElementById("tabRegister");
+  var regForm=document.getElementById("registerForm");
+  function setTab(reg){
+    if(tabL){tabL.classList.toggle("active",!reg);tabL.setAttribute("aria-selected",reg?"false":"true");}
+    if(tabR){tabR.classList.toggle("active",reg);tabR.setAttribute("aria-selected",reg?"true":"false");}
+    if(form)form.hidden=!!reg;
+    if(regForm)regForm.hidden=!reg;
+  }
+  if(tabL)tabL.onclick=function(){setTab(false)};
+  if(tabR)tabR.onclick=function(){setTab(true)};
   if(form)form.addEventListener("submit",async function(e){
     e.preventDefault();
     var email=document.getElementById("email").value.trim().toLowerCase();
     var pass=document.getElementById("password").value;
     var err=document.getElementById("loginErr");err.textContent="";
+    if(!email||!pass){err.textContent="أدخل البريد الإلكتروني وكلمة المرور.";return;}
     var digest=await hash(email+"|"+pass);
     var owner=null;try{owner=JSON.parse(localStorage.getItem(OWNER))}catch(x){}
+    if(owner&&owner.email===email&&owner.hash===digest){
+      sessionStorage.setItem(SESSION,"1");showPanel(true);return;
+    }
+    var members=loadMembers();
+    if(members[email]){
+      if(members[email].hash!==digest){err.textContent="البريد الإلكتروني أو كلمة المرور غير صحيحة.";return;}
+      localStorage.setItem(MEMBER_SESSION,email);showMember(email);return;
+    }
     if(!owner){
       localStorage.setItem(OWNER,JSON.stringify({email:email,hash:digest}));
-    }else if(owner.email!==email||owner.hash!==digest){
-      err.textContent="البريد الإلكتروني أو كلمة المرور غير صحيحة.";return;
+      sessionStorage.setItem(SESSION,"1");showPanel(true);return;
     }
-    sessionStorage.setItem(SESSION,"1");showPanel(true);
+    err.textContent="لا يوجد حساب بهذا البريد الإلكتروني. أنشئ حساباً جديداً من تبويب إنشاء حساب جديد.";
   });
+  if(regForm)regForm.addEventListener("submit",async function(e){
+    e.preventDefault();
+    var name=document.getElementById("regName").value.trim();
+    var email=document.getElementById("regEmail").value.trim().toLowerCase();
+    var pass=document.getElementById("regPassword").value;
+    var err=document.getElementById("registerErr");err.textContent="";
+    if(!name||!email||!pass){err.textContent="أكمل الاسم الكامل والبريد الإلكتروني وكلمة المرور.";return;}
+    if(pass.length<6){err.textContent="كلمة المرور قصيرة، اختر ستة أحرف على الأقل.";return;}
+    var members=loadMembers();
+    if(members[email]){err.textContent="يوجد حساب بهذا البريد الإلكتروني، سجّل الدخول به.";return;}
+    members[email]={name:name,hash:await hash(email+"|"+pass),favs:[]};
+    saveMembers(members);
+    localStorage.setItem(MEMBER_SESSION,email);
+    showMember(email);
+  });
+  var mlo=document.getElementById("memberLogout");
+  if(mlo)mlo.onclick=function(){
+    localStorage.removeItem(MEMBER_SESSION);
+    var mp=document.getElementById("memberPanel");if(mp)mp.hidden=true;
+    var auth=document.getElementById("authCard");if(auth)auth.style.display="";
+    setTab(false);
+  };
   var back=document.getElementById("backToDash");
   if(back)back.onclick=showDashHome;
   var overview=document.getElementById("dashOverview");
