@@ -44,25 +44,97 @@ async function fetchPosts(){
 }
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var DEFAULT_ARTICLES=[
- {title:"وقفات تربوية مع سورة الحجرات",cat:"تربية قرآنية",body:"تأخذنا سورة الحجرات في رحلة تربوية رفيعة لبناء المجتمع المؤمن على أسس الأدب مع الله ورسوله، وحسن الظن، وإصلاح ذات البين، حتى تستقيم العلاقات وتسمو الأخلاق."},
- {title:"معاني الثبات والأمل في آيات القرآن الكريم",cat:"خواطر إيمانية",body:"في آيات القرآن الكريم نور يهدي القلوب في أوقات الشدة، ومعانٍ عظيمة للثبات على الحق وحسن الظن بالله، تفتح للإنسان باب الأمل والطمأنينة مهما اشتدت الابتلاءات."}
+ {id:"default-hujurat",title:"وقفات تربوية مع سورة الحجرات",cat:"تربية قرآنية",date:"",image:"",body:"تأخذنا سورة الحجرات في رحلة تربوية رفيعة لبناء المجتمع المؤمن على أسس الأدب مع الله ورسوله، وحسن الظن، وإصلاح ذات البين، حتى تستقيم العلاقات وتسمو الأخلاق.\n\nتعلّمنا السورة أن الكلمة مسؤولية، وأن التثبت قبل نقل الأخبار حماية للمجتمع من الفتنة، وأن الإصلاح بين الناس عبادة عظيمة تفتح أبواب المودة وتغلق أبواب الشقاق.\n\nوفي ختام هذه الوقفات يبقى الدرس الأكبر أن تقوى الله هي ميزان التفاضل الحقيقي، وأن حسن الخلق ثمرة الإيمان الصادق في الحياة اليومية."},
+ {id:"default-thabat",title:"معاني الثبات والأمل في آيات القرآن الكريم",cat:"خواطر إيمانية",date:"",image:"",body:"في آيات القرآن الكريم نور يهدي القلوب في أوقات الشدة، ومعانٍ عظيمة للثبات على الحق وحسن الظن بالله، تفتح للإنسان باب الأمل والطمأنينة مهما اشتدت الابتلاءات.\n\nيذكّرنا القرآن أن مع العسر يسرًا، وأن الصبر مفتاح الفرج، وأن القلوب إذا تعلقت بالله لم تنكسر أمام تقلبات الدنيا.\n\nفالثبات ليس جمودًا، بل يقين راسخ وعمل صالح ورضا بقضاء الله، والأمل وقود المؤمن في طريقه إلى ربه."}
 ];
+function articleImage(p){
+  var src=p.fileUrl||p.fileData||"",type=p.fileType||"";
+  if(!src)return "";
+  if(/^image\//.test(type)||/^data:image\//.test(src)||/\.(png|jpe?g|webp|gif|avif)(\?|#|$)/i.test(src))return src;
+  return "";
+}
+function articleHref(a){return "articles.html?article="+encodeURIComponent(a.id)}
 function articleCard(a){
   var eye=ico('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>');
-  return '<article class="article-card"><span class="article-cat">'+esc(a.cat||"مقالات")+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.body||"")+'</p>'+
-   '<a class="article-read" href="articles.html">اقرأ المقال ←<span class="article-eye" aria-hidden="true">'+eye+'</span></a></article>';
+  var href=articleHref(a);
+  var media=a.image?'<span class="article-card-media"><img src="'+esc(a.image)+'" alt="'+esc(a.title)+'" loading="lazy"></span>'
+    :'<span class="article-card-media article-card-decor" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#174d4c"/><path d="M40 180V84a120 120 0 0 1 240 0v96" fill="none" stroke="#c8944d" stroke-opacity=".55" stroke-width="2"/><g fill="none" stroke="#e8cf9a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M104 34h88l34 34v78H104zM192 34v34h34"/><path d="M128 92h64M128 114h44"/></g></svg></span>';
+  return '<article class="article-card" data-article-href="'+esc(href)+'">'+media+'<span class="article-cat">'+esc(a.cat||"مقالات")+'</span>'+
+   '<h3><a href="'+esc(href)+'">'+esc(a.title)+'</a></h3><p>'+esc(a.body||"")+'</p>'+
+   (a.date?'<span class="article-date">'+esc(a.date)+'</span>':"")+
+   '<a class="article-read" href="'+esc(href)+'">اقرأ المقال ←<span class="article-eye" aria-hidden="true">'+eye+'</span></a></article>';
 }
 function combinedArticles(){
   var local=activePosts().filter(function(p){return p.section==="articles"||p.section==="people"})
-    .map(function(p){return{title:p.title,cat:p.section==="people"?"مقالات الناس":"المقالات",body:p.body||""}});
-  var seen={};local.forEach(function(a){seen[a.title]=1});
-  return local.concat(DEFAULT_ARTICLES.filter(function(a){return !seen[a.title]}));
+    .map(function(p){return{id:String(p.id||p.title),title:p.title,cat:p.section==="people"?"مقالات الناس":"المقالات",body:p.body||"",date:p.date||"",image:articleImage(p),video:p.video||"",link:p.link||""}});
+  var seen={};local.forEach(function(a){seen[a.title]=1;seen[a.id]=1});
+  return local.concat(DEFAULT_ARTICLES.filter(function(a){return !seen[a.title]&&!seen[a.id]}));
 }
-function renderArticles(){
-  var home=document.querySelector("[data-home-articles]");
-  if(home)home.innerHTML=combinedArticles().slice(0,4).map(articleCard).join("");
+function backButton(){
+  return '<button type="button" class="article-back" data-article-back><span aria-hidden="true">→</span> العودة للخلف</button>';
+}
+function renderArticleReader(){
+  var box=document.getElementById("articleReader");if(!box)return;
+  var id=new URLSearchParams(location.search).get("article");
   var grid=document.querySelector("[data-articles-grid]");
-  if(grid)grid.innerHTML=combinedArticles().map(articleCard).join("");
+  var head=document.querySelector(".pagehead");
+  if(!id){box.hidden=true;box.innerHTML="";if(grid)grid.hidden=false;if(head)head.hidden=false;return;}
+  var a=combinedArticles().filter(function(x){return String(x.id)===id})[0];
+  box.hidden=false;if(grid)grid.hidden=true;if(head)head.hidden=true;
+  if(!a){
+    box.innerHTML=backButton()+'<div class="article-notfound"><h1>'+(sb&&!remoteLoaded?"جارٍ تحميل المقال…":"المقال غير موجود")+'</h1>'+
+      (sb&&!remoteLoaded?"":'<p>ربما حُذف هذا المقال أو تغيّر رابطه.</p>')+'</div>'+backButton();
+  }else{
+    document.title=a.title+" | الموقع الرسمي للدكتور صلاح زعرب";
+    var img=a.image?'<figure class="article-reader-media"><button type="button" class="article-reader-imgbtn" data-lightbox="'+esc(a.image)+'" aria-label="عرض الصورة بحجمها الكامل"><img src="'+esc(a.image)+'" alt="'+esc(a.title)+'"></button></figure>':"";
+    var extra="";
+    if(a.video||a.link)extra=mediaHtml({title:a.title,video:a.video,link:a.link,fileUrl:"",fileData:"",fileType:"",fileName:""})+
+      (a.link?'<p class="article-extra-link"><a class="btn" href="'+esc(a.link)+'" target="_blank" rel="noopener">فتح الرابط المرافق</a></p>':"");
+    box.innerHTML=backButton()+'<article class="article-full"><span class="article-cat">'+esc(a.cat||"مقالات")+'</span>'+
+      '<h1>'+esc(a.title)+'</h1>'+(a.date?'<div class="article-full-date">'+esc(a.date)+'</div>':"")+img+
+      '<div class="article-full-body">'+esc(a.body||"").replace(/\n/g,"<br>")+'</div>'+extra+'</article>'+backButton();
+  }
+  box.querySelectorAll("[data-article-back]").forEach(function(b){
+    b.onclick=function(){if(history.length>1)history.back();else location.href="articles.html";};
+  });
+  box.querySelectorAll("[data-lightbox]").forEach(function(b){
+    b.onclick=function(){openLightbox(b.getAttribute("data-lightbox"));};
+  });
+  window.scrollTo({top:0});
+}
+function openLightbox(src){
+  closeLightbox();
+  var lb=document.createElement("div");lb.className="article-lightbox";lb.id="articleLightbox";
+  lb.innerHTML='<button type="button" class="article-lightbox-close" aria-label="إغلاق المعاينة">'+
+    ico('<path d="m6 6 12 12M18 6 6 18"/>')+'</button><img src="'+esc(src)+'" alt="">';
+  document.body.appendChild(lb);document.body.classList.add("lightbox-open");
+  lb.addEventListener("click",function(e){if(e.target===lb||e.target.closest(".article-lightbox-close"))closeLightbox();});
+}
+function closeLightbox(){
+  var lb=document.getElementById("articleLightbox");if(lb)lb.remove();
+  document.body.classList.remove("lightbox-open");
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbox();});
+function renderArticles(){
+  var all=combinedArticles();
+  var home=document.querySelector("[data-home-articles]");
+  if(home){
+    var shown=all.slice(0,4);
+    home.className=home.className.replace(/\bcount-\d\b/g,"").trim()+" count-"+shown.length;
+    home.innerHTML=shown.map(articleCard).join("");
+  }
+  var grid=document.querySelector("[data-articles-grid]");
+  if(grid)grid.innerHTML=all.map(articleCard).join("");
+  document.querySelectorAll("[data-article-href]").forEach(function(card){
+    card.onclick=function(e){if(!e.target.closest("a"))location.href=card.getAttribute("data-article-href");};
+  });
+  renderArticleReader();
+}
+function initBackTop(){
+  document.querySelectorAll("footer .back-top").forEach(function(bt){
+    addEventListener("scroll",function(){bt.classList.toggle("show",scrollY>600)},{passive:true});
+    bt.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})});
+  });
 }
 function initSiteDrawer(){
   var drawer=document.getElementById("siteDrawer");if(!drawer)return;
@@ -369,7 +441,7 @@ async function initAuth(){
 }
 document.addEventListener("DOMContentLoaded",function(){
   render();
-  initSiteDrawer();
+  initSiteDrawer();initBackTop();
   fetchPosts();
   initAuth();
   var form=document.getElementById("loginForm");
