@@ -77,17 +77,32 @@ function readerInteractionHtml(p){
   '<span>'+ico('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')+esc(p.date||"")+'</span>'+
   (p.category?'<span class="article-cat">'+esc(p.category)+'</span>':"")+'</div>'+
   '<div class="watch-actions">'+
-  '<button type="button" class="watch-action" id="likeBtn" aria-pressed="false">'+STAT_ICONS.likes+'<span>إعجاب</span><b id="likeCount">'+fmtNum(p.likes)+'</b></button>'+
-  '<button type="button" class="watch-action" id="shareBtn">'+STAT_ICONS.shares+'<span>مشاركة</span><b id="shareCount">'+fmtNum(p.shares)+'</b></button>'+
-  '<button type="button" class="watch-action" id="commentsBtn">'+STAT_ICONS.comments+'<span>التعليقات</span><b id="commentCount">٠</b></button>'+
-  '</div></div><div class="watch-toast" id="watchToast" role="status" hidden></div>';
+  '<button type="button" class="watch-action like-action" id="likeBtn" aria-pressed="false">'+STAT_ICONS.likes+'<span>إعجاب</span><b class="action-count" id="likeCount">'+fmtNum(p.likes)+'</b></button>'+
+  '<button type="button" class="watch-action share-action" id="shareBtn" aria-haspopup="dialog">'+STAT_ICONS.shares+'<span>مشاركة</span><b class="action-count" id="shareCount">'+fmtNum(p.shares)+'</b></button>'+
+  '<button type="button" class="watch-action comment-action" id="commentsBtn">'+STAT_ICONS.comments+'<span>تعليق</span><b class="action-count" id="commentCount">٠</b></button>'+
+  '</div></div>'+shareModalHtml()+'<div class="watch-toast" id="watchToast" role="status" hidden></div>';
+}
+function shareModalHtml(){
+ var wa=ico('<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C10 16.3 7.7 14 7.2 9c-.2-1.5.8-2.7 2.3-3l1 2.5z"/>');
+ var fb=ico('<path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v6H13v-6h2.5l.5-3.5h-3V9a1 1 0 0 1 1-1z"/>');
+ var tg=ico('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>');
+ var cp=ico('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>');
+ return '<div class="share-modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-label="مشاركة">'+
+  '<div class="share-modal-card"><div class="share-modal-head"><h3>مشاركة</h3>'+
+  '<button type="button" class="share-modal-close" id="shareModalClose" aria-label="إغلاق نافذة المشاركة">'+ico('<path d="m6 6 12 12M18 6 6 18"/>')+'</button></div>'+
+  '<div class="share-options">'+
+  '<button type="button" class="share-option share-wa" data-share="whatsapp">'+wa+'<span>واتساب</span></button>'+
+  '<button type="button" class="share-option share-fb" data-share="facebook">'+fb+'<span>فيسبوك</span></button>'+
+  '<button type="button" class="share-option share-tg" data-share="telegram">'+tg+'<span>تليجرام</span></button>'+
+  '<button type="button" class="share-option share-copy" data-share="copy">'+cp+'<span>نسخ الرابط</span></button>'+
+  '</div></div></div>';
 }
 function commentsHtml(){
- return '<section class="watch-comments" id="commentsSection"><h2>التعليقات (<span id="commentsTotal">٠</span>)</h2>'+
-  '<form id="commentForm" class="comment-form"><label for="commentName">الاسم</label><input id="commentName" required maxlength="100" placeholder="اسمك الكريم">'+
+ return '<section class="watch-comments" id="commentsSection"><div class="comments-head"><h2>التعليقات</h2><span class="comments-total-badge" id="commentsTotal">٠</span></div>'+
+  '<div id="commentsList" class="comments-list"><p class="watch-loading">جارٍ تحميل التعليقات…</p></div>'+
+  '<form id="commentForm" class="comment-form"><h3>إضافة تعليق جديد</h3><label for="commentName">الاسم</label><input id="commentName" required maxlength="100" placeholder="اسمك الكريم">'+
   '<label for="commentBody">التعليق</label><textarea id="commentBody" rows="3" required maxlength="2000" placeholder="اكتب تعليقًا طيبًا نافعًا"></textarea>'+
-  '<div class="err" id="commentErr" role="alert"></div><button class="btn publish-btn" type="submit">نشر التعليق</button></form>'+
-  '<div id="commentsList" class="comments-list"><p class="watch-loading">جارٍ تحميل التعليقات…</p></div></section>';
+  '<div class="err" id="commentErr" role="alert"></div><button class="btn publish-btn comment-send-btn" type="submit">'+ico('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>')+'<span>إرسال التعليق</span></button></form></section>';
 }
 var SiteStore={
   async listPosts(){var r=await sb.from("posts").select("*").order("created_at",{ascending:false});if(r.error)throw r.error;return (r.data||[]).map(normalizePost)},
@@ -121,6 +136,11 @@ var SiteStore={
   async insertPost(data){var r=await sb.from("posts").insert(data).select("*").single();if(r.error)throw r.error;return normalizePost(r.data)},
   async profiles(){var r=await sb.from("profiles").select("*").order("created_at",{ascending:false});if(r.error)throw r.error;return r.data||[]},
   async likes(){var r=await sb.from("post_likes").select("*");if(r.error)throw r.error;return r.data||[]},
+  async listNews(activeOnly){var q=sb.from("news_ticker").select("*").order("created_at",{ascending:false});
+    if(activeOnly)q=q.eq("active",true);var r=await q;if(r.error)throw r.error;return r.data||[]},
+  async insertNews(data){var r=await sb.from("news_ticker").insert(data).select("*").single();if(r.error)throw r.error;return r.data},
+  async updateNews(id,data){var r=await sb.from("news_ticker").update(data).eq("id",id).select("*").single();if(r.error)throw r.error;return r.data},
+  async deleteNews(id){var r=await sb.from("news_ticker").delete().eq("id",id);if(r.error)throw r.error},
   async upload(file,folder){var ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"")||"bin";
     var path=folder+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,10)+"."+ext;
     var up=await sb.storage.from("media").upload(path,file,{contentType:file.type||undefined,upsert:false});
@@ -209,7 +229,7 @@ function closeLightbox(){
   var lb=document.getElementById("articleLightbox");if(lb)lb.remove();
   document.body.classList.remove("lightbox-open");
 }
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbox();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeLightbox();var sm=document.getElementById("shareModal");if(sm)sm.hidden=true;}});
 function renderArticles(){
   var all=combinedArticles();
   var home=document.querySelector("[data-home-articles]");
@@ -309,7 +329,8 @@ function showDashHome(){
   currentSection=null;
   var home=document.getElementById("dashHome"),sec=document.getElementById("dashSection");
   if(home)home.hidden=false; if(sec)sec.hidden=true;
-  var sp=document.getElementById("dashStatsPanel");if(sp)sp.hidden=true;statsOpen=false;buildDrawer();
+  var sp=document.getElementById("dashStatsPanel");if(sp)sp.hidden=true;statsOpen=false;
+  var np=document.getElementById("dashNewsPanel");if(np)np.hidden=true;newsOpen=false;buildDrawer();
   var c=counts(),total=activePosts().length;
   var title=document.getElementById("dashTitle");if(title)title.textContent="نظرة عامة";
   var stats=document.getElementById("dashStats");
@@ -342,6 +363,8 @@ function buildDrawer(c){
   if(ov)ov.classList.toggle("active",!currentSection&&!statsOpen);
   var stb=document.getElementById("dashStatsBtn");
   if(stb)stb.classList.toggle("active",!!statsOpen);
+  var nwb=document.getElementById("dashNewsBtn");
+  if(nwb)nwb.classList.toggle("active",!!newsOpen);
 }
 function openDrawer(){
   buildDrawer();
@@ -363,6 +386,7 @@ function openSection(key){
   document.getElementById("dashHome").hidden=true;
   document.getElementById("dashSection").hidden=false;
   var sp2=document.getElementById("dashStatsPanel");if(sp2)sp2.hidden=true;statsOpen=false;
+  var np2=document.getElementById("dashNewsPanel");if(np2)np2.hidden=true;newsOpen=false;
   var tf=document.getElementById("thumbField"),cf=document.getElementById("categoryField");
   if(tf)tf.hidden=s.key!=="video";if(cf)cf.hidden=s.key!=="video";
   document.getElementById("secIcon").innerHTML=s.icon;
@@ -801,7 +825,9 @@ function bindWatch(post){
   if(dt)dt.onclick=function(){var p=document.getElementById("watchDescText");var c=p.classList.toggle("clamped");
     dt.textContent=c?"عرض المزيد":"عرض أقل";};
   var cb=document.getElementById("commentsBtn");
-  if(cb)cb.onclick=function(){var s=document.getElementById("commentsSection");if(s)s.scrollIntoView({behavior:"smooth"})};
+  if(cb)cb.onclick=function(){var s=document.getElementById("commentsSection");
+    if(s)s.scrollIntoView({behavior:"smooth"});
+    setTimeout(function(){var ta=document.getElementById("commentBody");if(ta)ta.focus({preventScroll:true});},650);};
   var lb=document.getElementById("likeBtn");
   if(lb&&sb&&isRealPost(post))sb.auth.getSession().then(async function(r){
     if(r.data&&r.data.session){try{watchState.liked=await SiteStore.myLike(post.id,r.data.session.user.id);
@@ -822,22 +848,43 @@ function bindWatch(post){
       watchState.liked=!!liked;
       post.likes=(count!==null&&count!==undefined)?+count:Math.max(0,post.likes+(watchState.liked?1:-1));
       lb.classList.toggle("on",watchState.liked);lb.setAttribute("aria-pressed",watchState.liked?"true":"false");
+      if(watchState.liked){lb.classList.remove("pop");void lb.offsetWidth;lb.classList.add("pop");}
       document.getElementById("likeCount").textContent=fmtNum(post.likes);
     }catch(e){toast(arabicError(e,"تعذّر تسجيل الإعجاب، حاول مرة أخرى."));}
     finally{lb.disabled=false;}
   };
   var sh=document.getElementById("shareBtn");
-  if(sh)sh.onclick=async function(){
-    var url=location.href,shared=false;
-    try{
-      if(navigator.share){await navigator.share({title:post.title,text:post.title,url:url});shared=true;}
-      else if(navigator.clipboard){await navigator.clipboard.writeText(url);shared=true;toast(post.section==="video"?"تم نسخ رابط الفيديو":"تم نسخ رابط المنشور");}
-    }catch(e){if(e&&e.name==="AbortError")return;
-      try{await navigator.clipboard.writeText(url);shared=true;toast(post.section==="video"?"تم نسخ رابط الفيديو":"تم نسخ رابط المنشور");}catch(x){}}
-    if(shared&&sb&&isRealPost(post)){try{var v=await SiteStore.incrementShares(post.id);
+  var shareModal=document.getElementById("shareModal");
+  function closeShare(){if(shareModal)shareModal.hidden=true;}
+  async function countShare(){
+    if(sb&&isRealPost(post)){try{var v=await SiteStore.incrementShares(post.id);
       post.shares=(typeof v==="number")?v:(post.shares+1);
-      document.getElementById("shareCount").textContent=fmtNum(post.shares);}catch(e){}}
-  };
+      var el=document.getElementById("shareCount");if(el)el.textContent=fmtNum(post.shares);}catch(e){}}
+  }
+  if(sh)sh.onclick=function(){if(shareModal)shareModal.hidden=false;};
+  if(shareModal){
+    shareModal.addEventListener("click",function(e){if(e.target===shareModal)closeShare();});
+    var sc=document.getElementById("shareModalClose");if(sc)sc.onclick=closeShare;
+    shareModal.querySelectorAll("[data-share]").forEach(function(b){
+      b.onclick=async function(){
+        var url=location.href,title=post.title||"";
+        var kind=b.getAttribute("data-share");
+        if(kind==="copy"){
+          try{await navigator.clipboard.writeText(url);
+            toast(post.section==="video"?"تم نسخ رابط الفيديو بنجاح":"تم نسخ رابط المنشور بنجاح");
+            await countShare();
+          }catch(e){toast("تعذّر نسخ الرابط، انسخه من شريط العنوان.");}
+          closeShare();return;
+        }
+        var target="";
+        if(kind==="whatsapp")target="https://wa.me/?text="+encodeURIComponent(title+"\n"+url);
+        else if(kind==="facebook")target="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url);
+        else if(kind==="telegram")target="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(title);
+        if(target)window.open(target,"_blank","noopener");
+        await countShare();closeShare();
+      };
+    });
+  }
   var form=document.getElementById("commentForm");
   if(form){
     if(sb)sb.auth.getSession().then(async function(r){
@@ -860,7 +907,7 @@ function bindWatch(post){
         var c=await SiteStore.addComment(post.id,name,body,uid);
         watchState.comments.unshift(c);commentCountMap[post.id]=(commentCountMap[post.id]||0)+1;renderComments();
         document.getElementById("commentBody").value="";
-        toast("تم نشر تعليقك، جزاك الله خيرًا.");
+        toast("تم نشر تعليقك بنجاح");
       }catch(ex){err.textContent=arabicError(ex,"تعذّر نشر التعليق، حاول مرة أخرى.");}
       finally{btn.disabled=false;}
     });
@@ -949,6 +996,7 @@ async function openStats(){
   document.getElementById("dashHome").hidden=true;
   document.getElementById("dashSection").hidden=true;
   document.getElementById("dashStatsPanel").hidden=false;
+  var np3=document.getElementById("dashNewsPanel");if(np3)np3.hidden=true;newsOpen=false;
   var t=document.getElementById("dashTitle");if(t)t.textContent="الإحصائيات والتفاعل";
   buildDrawer();window.scrollTo({top:0});
   if(sb){
@@ -1025,8 +1073,134 @@ function renderStatsComments(postId){
     };});
   box.scrollIntoView({behavior:"smooth"});
 }
+
+/* ---------- News ticker (جديد اليوم) ---------- */
+var newsOpen=false,newsItems=[],newsEditingId=null;
+var NEWS_DEFAULT={text:"مرحبًا بكم في الموقع الرسمي للدكتور صلاح محروس سعيد زعرب — تصفحوا أحدث المؤلفات والمقالات",link_url:"articles.html",badge:"جديد اليوم"};
+async function renderNewsTicker(){
+  var box=document.querySelector("[data-news-ticker]");if(!box)return;
+  var items=[NEWS_DEFAULT];
+  if(sb){try{var rows=await SiteStore.listNews(true);if(rows.length)items=rows;}catch(e){}}
+  var idx=0,timer=null;
+  var badgeEl=box.querySelector("[data-news-badge]"),textEl=box.querySelector("[data-news-text]"),nav=box.querySelector("[data-news-nav]");
+  function show(i){
+    idx=(i+items.length)%items.length;var it=items[idx];
+    if(badgeEl)badgeEl.textContent=it.badge||"جديد اليوم";
+    if(textEl){textEl.textContent=it.text||"";
+      if(it.link_url){textEl.setAttribute("href",it.link_url);textEl.removeAttribute("aria-disabled");}
+      else{textEl.removeAttribute("href");}}
+    if(nav)nav.hidden=items.length<2;
+  }
+  function start(){stop();if(items.length>1)timer=setInterval(function(){show(idx+1)},5000);}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  var prev=box.querySelector("[data-news-prev]"),next=box.querySelector("[data-news-next]");
+  if(prev)prev.onclick=function(){show(idx-1);start();};
+  if(next)next.onclick=function(){show(idx+1);start();};
+  box.addEventListener("mouseenter",stop);box.addEventListener("mouseleave",start);
+  box.addEventListener("focusin",stop);box.addEventListener("focusout",start);
+  show(0);start();
+}
+async function refreshNewsBadge(){
+  var el=document.getElementById("newsActiveCount");if(!el||!sb)return;
+  try{var rows=await SiteStore.listNews(true);
+    el.textContent=fmtNum(rows.length);el.hidden=!rows.length;
+  }catch(e){el.hidden=true;}
+}
+async function openNews(){
+  newsOpen=true;statsOpen=false;currentSection=null;closeDrawer();
+  document.getElementById("dashHome").hidden=true;
+  document.getElementById("dashSection").hidden=true;
+  var sp=document.getElementById("dashStatsPanel");if(sp)sp.hidden=true;
+  var np=document.getElementById("dashNewsPanel");if(np)np.hidden=false;
+  var t=document.getElementById("dashTitle");if(t)t.textContent="جديد اليوم (الشريط الإخباري)";
+  buildDrawer();window.scrollTo({top:0});
+  await loadNewsAdmin();
+}
+async function loadNewsAdmin(){
+  var list=document.getElementById("newsList");if(!list)return;
+  if(!sb){list.innerHTML='<p class="watch-empty-side">تعذّر الاتصال بقاعدة البيانات.</p>';return;}
+  try{newsItems=await SiteStore.listNews(false);}catch(e){
+    list.innerHTML='<p class="watch-empty-side">'+esc(arabicError(e,"تعذّر تحميل المستجدات، حاول مرة أخرى."))+'</p>';return;}
+  renderNewsAdmin();refreshNewsBadge();
+}
+function renderNewsAdmin(){
+  var list=document.getElementById("newsList");if(!list)return;
+  list.innerHTML=newsItems.length?newsItems.map(function(n){
+    return '<div class="post news-admin-item"><div class="post-badges"><span class="news-badge-chip">'+esc(n.badge||"جديد اليوم")+'</span>'+
+     '<span>'+(n.active?"مفعّل ويظهر في الشريط":"مخفي")+'</span>'+
+     (n.created_at?'<span>'+esc(arabicDate(n.created_at))+'</span>':"")+'</div>'+
+     '<p>'+esc(n.text||"")+'</p>'+
+     (n.link_url?'<p><a class="btn" href="'+esc(n.link_url)+'" target="_blank" rel="noopener">فتح الرابط</a></p>':"")+
+     '<div class="post-actions">'+
+     '<button class="edit-btn" type="button" data-news-toggle="'+esc(n.id)+'">'+(n.active?"إخفاء":"تفعيل")+'</button>'+
+     '<button class="edit-btn" type="button" data-news-edit="'+esc(n.id)+'">تعديل</button>'+
+     '<button class="del-btn" type="button" data-news-del="'+esc(n.id)+'">حذف</button></div></div>';
+  }).join(""):'<div class="empty"><p>لا توجد مستجدات بعد، أضف أول مستجدّ من النموذج أعلاه.</p></div>';
+  list.querySelectorAll("[data-news-toggle]").forEach(function(b){b.onclick=async function(){
+    var n=newsItems.filter(function(x){return String(x.id)===b.getAttribute("data-news-toggle")})[0];if(!n)return;
+    b.disabled=true;
+    try{await SiteStore.updateNews(n.id,{active:!n.active});await loadNewsAdmin();}
+    catch(e){newsAdminError(e);}finally{b.disabled=false;}
+  };});
+  list.querySelectorAll("[data-news-edit]").forEach(function(b){b.onclick=function(){
+    var n=newsItems.filter(function(x){return String(x.id)===b.getAttribute("data-news-edit")})[0];if(!n)return;
+    newsEditingId=n.id;
+    document.getElementById("newsText").value=n.text||"";
+    document.getElementById("newsLink").value=n.link_url||"";
+    document.getElementById("newsBadge").value=n.badge||"جديد اليوم";
+    document.getElementById("newsFormTitle").textContent="تعديل المستجدّ";
+    document.querySelector("#newsPublishBtn span").textContent="حفظ التعديل";
+    document.getElementById("newsCancelEdit").hidden=false;
+    document.getElementById("newsForm").scrollIntoView({behavior:"smooth"});
+    document.getElementById("newsText").focus();
+  };});
+  list.querySelectorAll("[data-news-del]").forEach(function(b){b.onclick=async function(){
+    if(!confirm("هل تريد حذف هذا المستجدّ من الشريط؟"))return;
+    b.disabled=true;
+    try{await SiteStore.deleteNews(b.getAttribute("data-news-del"));
+      if(String(newsEditingId)===b.getAttribute("data-news-del"))resetNewsForm();
+      await loadNewsAdmin();
+    }catch(e){newsAdminError(e);}finally{b.disabled=false;}
+  };});
+}
+function newsAdminError(e){
+  var err=document.getElementById("newsErr");
+  if(err)err.textContent=arabicError(e,"تعذّر تنفيذ الإجراء، حاول مرة أخرى.");
+}
+function resetNewsForm(){
+  newsEditingId=null;
+  var f=document.getElementById("newsForm");if(f)f.reset();
+  var t=document.getElementById("newsFormTitle");if(t)t.textContent="إضافة مستجدّ جديد";
+  var sp=document.querySelector("#newsPublishBtn span");if(sp)sp.textContent="نشر في الشريط الآن";
+  var c=document.getElementById("newsCancelEdit");if(c)c.hidden=true;
+}
+function bindNewsAdmin(){
+  var btn=document.getElementById("dashNewsBtn");if(btn)btn.onclick=openNews;
+  var cancel=document.getElementById("newsCancelEdit");
+  if(cancel)cancel.onclick=resetNewsForm;
+  var form=document.getElementById("newsForm");if(!form)return;
+  form.addEventListener("submit",async function(e){
+    e.preventDefault();
+    var text=document.getElementById("newsText").value.trim();
+    var link=document.getElementById("newsLink").value.trim();
+    var badge=document.getElementById("newsBadge").value;
+    var err=document.getElementById("newsErr"),ok=document.getElementById("newsOk");
+    err.textContent="";ok.textContent="";
+    if(!text){err.textContent="أدخل نص الخبر أو الإعلان.";return;}
+    if(!sb){err.textContent="تعذّر الاتصال بقاعدة البيانات.";return;}
+    var submit=document.getElementById("newsPublishBtn");submit.disabled=true;
+    try{
+      if(newsEditingId)await SiteStore.updateNews(newsEditingId,{text:text,link_url:link,badge:badge});
+      else await SiteStore.insertNews({text:text,link_url:link,badge:badge,active:true});
+      resetNewsForm();await loadNewsAdmin();
+      ok.textContent="تم النشر في الشريط، ويظهر الآن في الصفحة الرئيسية.";
+    }catch(ex){err.textContent=arabicError(ex,"تعذّر نشر المستجدّ، حاول مرة أخرى.");}
+    finally{submit.disabled=false;}
+  });
+  refreshNewsBadge();
+}
 document.addEventListener("DOMContentLoaded",function(){
-  renderWatch();renderPostReader();
+  renderWatch();renderPostReader();renderNewsTicker();bindNewsAdmin();
   var sbBtn=document.getElementById("dashStatsBtn");
   if(sbBtn)sbBtn.onclick=openStats;
   ["statsSearch","statsFilter","statsSort"].forEach(function(id){
