@@ -3,25 +3,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تسجيل الدخول | الموقع الرسمي للدكتور صلاح زعرب</title>
 <meta name="description" content="تسجيل دخول صاحب الموقع">
-<link rel="icon" href="icon.webp"><link rel="stylesheet" href="style.css?v=20261229-hero2"></head>
+<link rel="icon" href="icon.webp"><link rel="stylesheet" href="style.css?v=20261229-panel1"></head>
 <body><header class="topbar"><a class="brand" href="index.html"><img src="icon.webp" alt=""><span>د. صلاح زعرب<small>الموقع الرسمي</small></span></a>
 <button class="burger" aria-label="القائمة" onclick="document.body.classList.toggle('menu-open')">☰</button>
 <nav class="mainnav"><a href="index.html">الرئيسية</a><a href="bio.html">السيرة الذاتية</a><a href="lectures.html">المحاضرات</a><a href="sermons.html">الخطب</a><a href="lessons.html">الدروس والسلاسل</a><a href="articles.html">المقالات</a><a href="books.html">الكتب والمؤلفات</a><a href="fatwas.html">الفتاوى</a><a href="audio.html">الصوتيات</a><a href="video.html">المرئيات</a><a href="news.html">الأخبار والمواعيد</a><a href="photos.html">الصور</a><a href="faq.html">الأسئلة الشائعة</a><a href="contact.html">اتصل بنا</a><a href="login.html">تسجيل الدخول</a></nav></header><main><div class="pagehead"><span class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-3.5 3-5.5 7-5.5M17 11l5 5M20 14l2-2"/></svg></span><h1>تسجيل الدخول</h1><p>دخول صاحب الموقع</p></div>
-<div class="loginwrap">
+<div class="loginwrap" id="loginWrap">
 <form class="card" id="loginForm"><label for="email">البريد الإلكتروني</label><input id="email" type="email" required autocomplete="username" placeholder="name@example.com">
 <label for="password">كلمة المرور</label><input id="password" type="password" required autocomplete="current-password" placeholder="كلمة المرور">
 <div class="err" id="loginErr"></div><button class="btn" type="submit">دخول</button>
 <p class="note">أول دخول من هذا الجهاز يثبّت بريدك وكلمة مرورك للوحة التحكم على هذا الجهاز.</p></form>
-<div class="card panel" id="panel"><h2>لوحة التحكم</h2>
-<form id="postForm"><label>القسم</label><select id="pSection">
-<option value="lectures">المحاضرات</option><option value="sermons">الخطب</option><option value="lessons">الدروس والسلاسل</option><option value="articles">المقالات / مقالات الناس</option><option value="books">الكتب والمؤلفات</option><option value="fatwas">الفتاوى</option><option value="audio">الصوتيات</option><option value="video">المرئيات</option><option value="news">الأخبار والمواعيد</option><option value="photos">الصور</option></select>
-<label>العنوان</label><input id="pTitle" required placeholder="عنوان المحتوى">
-<label>النص</label><textarea id="pBody" rows="5" placeholder="اكتب المحتوى هنا"></textarea>
-<label>رابط (اختياري)</label><input id="pLink" type="url" placeholder="https://">
-<div class="ok" id="postOk"></div><button class="btn" type="submit">نشر</button></form>
-<h3 style="color:var(--navy);margin:20px 0 10px">المنشور على هذا الجهاز</h3><div id="myPosts"></div>
-<div class="row"><button class="btn" id="logout" type="button">تسجيل الخروج</button></div>
-<p class="note">النشر هنا يظهر في أقسام الموقع على هذا الجهاز والمتصفح فقط.</p></div>
+<div class="panel" id="panel">
+<div class="dash-head"><div><h2>لوحة التحكم</h2><p>أهلًا بك، اختر قسمًا لإدارته والنشر فيه</p></div>
+<button class="btn logout-btn" id="logout" type="button">تسجيل الخروج</button></div>
+<div id="dashHome">
+<div class="dash-stats" id="dashStats"></div>
+<h3 class="dash-title">أقسام الموقع</h3>
+<div class="dash-grid" id="dashGrid"></div>
+<p class="note">النشر هنا يظهر في أقسام الموقع على هذا الجهاز والمتصفح فقط.</p>
+</div>
+<div id="dashSection" hidden>
+<button class="btn back-btn" id="backToDash" type="button">→ الرجوع للوحة التحكم</button>
+<div class="sec-head"><span class="picon" id="secIcon"></span><div><h2 id="secName"></h2><p id="secHint"></p></div></div>
+<form class="card pubform" id="postForm">
+<h3>نشر جديد</h3>
+<label for="pTitle">العنوان</label><input id="pTitle" required placeholder="عنوان المحتوى">
+<label for="pBody">النص / الوصف</label><textarea id="pBody" rows="5" placeholder="اكتب المحتوى هنا"></textarea>
+<label for="pVideo">رابط فيديو يوتيوب (اختياري)</label><input id="pVideo" type="url" placeholder="https://www.youtube.com/watch?v=...">
+<label for="pLink">رابط آخر (اختياري)</label><input id="pLink" type="url" placeholder="https://">
+<label for="pFile">رفع صورة أو ملف من الجهاز (اختياري)</label>
+<input id="pFile" type="file" accept="image/*,.pdf,.mp3,.mp4,audio/*,video/*">
+<p class="note" style="text-align:right">الحد الأقصى لحجم الملف ٢ ميغابايت لأنه يُحفظ على هذا الجهاز.</p>
+<div class="err" id="postErr"></div><div class="ok" id="postOk"></div>
+<button class="btn publish-btn" type="submit">نشر الآن</button></form>
+<h3 class="dash-title">المنشور في هذا القسم</h3>
+<div id="secPosts"></div>
+</div>
+</div>
 <p style="text-align:center"><a class="btn" href="index.html">← الرجوع للرئيسية</a></p></div></main><footer><nav class="social" aria-label="روابط التواصل">
 <a class="fb" href="https://www.facebook.com/share/1RgeLAYv9o/" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg><span>فيسبوك</span></a>
 <a class="yt" href="https://youtube.com/@dr.salahzoruop" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg><span>يوتيوب</span></a>
