@@ -169,3 +169,12 @@ body.drawer-open{overflow:hidden}
 .drawer-item b{display:block;color:var(--navy);font-size:15.5px}
 .drawer-item small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
 .drawer-item .count{flex:none;background:var(--navy);color:var(--gold2);border-radius:999px;padding:2px 11px;font-size:11.5px;font-weight:700}
+
+/* Library hero background + flowing gold (2026-12-29) */
+.hero{background:linear-gradient(rgba(10,18,38,.58),rgba(10,18,38,.72)),url("assets/library-bg.webp") center/cover no-repeat!important}
+@media(max-width:899px){.hero{background-image:linear-gradient(rgba(10,18,38,.58),rgba(10,18,38,.74)),url("assets/library-bg-small.webp")!important}}
+@keyframes goldflow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero .frame{border:none!important;padding:4px!important;background:linear-gradient(120deg,#8a6400,#f2d24b,#fff3b0,#d99a00,#8a6400)!important;background-size:300% 300%!important;animation:goldflow 6s ease-in-out infinite!important}
+.hero .frame img{border-radius:196px 196px 18px 18px!important}
+.heroactions a{background:linear-gradient(120deg,#d99a00,#ffe873,#f2c93c,#fff3b0,#d99a00)!important;background-size:280% 280%!important;animation:goldflow 5s ease-in-out infinite!important}
+@media(prefers-reduced-motion:reduce){.hero .frame,.heroactions a{animation:none!important}}
