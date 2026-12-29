@@ -70,7 +70,7 @@ function showPanel(on){
   if(wrap)wrap.classList.toggle("wide",!!on);
   var head=document.querySelector(".pagehead");
   if(head)head.style.display=on?"none":"";
-  if(on)showDashHome();
+  if(on)showDashHome(); else closeDrawer();
 }
 function counts(){
   var c={};load().forEach(function(p){c[p.section]=(c[p.section]||0)+1});return c;
@@ -84,18 +84,36 @@ function showDashHome(){
   if(stats)stats.innerHTML='<div class="stat"><b>'+total+'</b><span>منشور على هذا الجهاز</span></div>'+
     '<div class="stat"><b>'+SECTIONS.length+'</b><span>قسمًا في الموقع</span></div>'+
     '<div class="stat"><b>'+SECTIONS.filter(function(s){return c[s.key]}).length+'</b><span>قسمًا فيه محتوى</span></div>';
-  var grid=document.getElementById("dashGrid");
-  if(grid)grid.innerHTML=SECTIONS.map(function(s){
-    return '<button type="button" class="dash-tile" data-open="'+s.key+'"><span class="ticon">'+s.icon+'</span><b>'+s.name+'</b><small>'+s.hint+'</small><span class="count">'+(c[s.key]||0)+' منشور</span></button>';
+  buildDrawer(c);
+  window.scrollTo({top:0});
+}
+function buildDrawer(c){
+  c=c||counts();
+  var list=document.getElementById("drawerList");if(!list)return;
+  list.innerHTML=SECTIONS.map(function(s){
+    return '<button type="button" class="drawer-item'+(currentSection&&currentSection.key===s.key?' active':'')+'" data-open="'+s.key+'"><span class="dicon">'+s.icon+'</span><span class="dtext"><b>'+s.name+'</b><small>'+s.hint+'</small></span><span class="count">'+(c[s.key]||0)+' منشور</span></button>';
   }).join("");
-  if(grid)grid.querySelectorAll("[data-open]").forEach(function(b){
+  list.querySelectorAll("[data-open]").forEach(function(b){
     b.onclick=function(){openSection(b.getAttribute("data-open"))};
   });
-  window.scrollTo({top:0});
+}
+function openDrawer(){
+  buildDrawer();
+  var d=document.getElementById("dashDrawer"),o=document.getElementById("drawerOverlay");
+  if(d){d.classList.add("open");d.setAttribute("aria-hidden","false")}
+  if(o)o.hidden=false;
+  document.body.classList.add("drawer-open");
+}
+function closeDrawer(){
+  var d=document.getElementById("dashDrawer"),o=document.getElementById("drawerOverlay");
+  if(d){d.classList.remove("open");d.setAttribute("aria-hidden","true")}
+  if(o)o.hidden=true;
+  document.body.classList.remove("drawer-open");
 }
 function openSection(key){
   var s=SECTIONS.filter(function(x){return x.key===key})[0];if(!s)return;
   currentSection=s;
+  closeDrawer();
   document.getElementById("dashHome").hidden=true;
   document.getElementById("dashSection").hidden=false;
   document.getElementById("secIcon").innerHTML=s.icon;
@@ -142,6 +160,10 @@ document.addEventListener("DOMContentLoaded",function(){
   });
   var back=document.getElementById("backToDash");
   if(back)back.onclick=showDashHome;
+  document.querySelectorAll("[data-drawer-open]").forEach(function(b){b.onclick=openDrawer});
+  var dc=document.getElementById("drawerClose");if(dc)dc.onclick=closeDrawer;
+  var dov=document.getElementById("drawerOverlay");if(dov)dov.onclick=closeDrawer;
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer()});
   var pf=document.getElementById("postForm");
   if(pf)pf.addEventListener("submit",function(e){
     e.preventDefault();
