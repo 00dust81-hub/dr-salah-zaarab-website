@@ -6,7 +6,7 @@
 <link rel="icon" href="icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261229-covers2"></head>
+<link rel="stylesheet" href="style.css?v=20261229-video1"></head>
 <body class="dash-page">
 <header class="dash-lightbar">
 <a class="dash-brand" href="index.html"><img src="icon.webp" alt=""><span>الدكتور صلاح زعرب<small>الموقع الرسمي</small></span></a>
@@ -70,6 +70,7 @@
 <button class="drawer-close" id="drawerClose" type="button" aria-label="إغلاق القائمة"><span class="ui-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></span></button>
 </div>
 <button type="button" class="drawer-item drawer-overview active" id="dashOverview"><span class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="dtext"><b>نظرة عامة / الرئيسية</b></span></button>
+<button type="button" class="drawer-item drawer-stats-item" id="dashStatsBtn"><span class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="dtext"><b>الإحصائيات والتفاعل</b></span></button>
 <p class="drawer-sub">أقسام الموقع</p>
 <div class="drawer-list" id="drawerList"></div>
 <div class="drawer-foot">
@@ -107,6 +108,10 @@
 <div class="pub-field pub-full"><label for="pBody">النص / الوصف</label><textarea id="pBody" rows="6" placeholder="اكتب المحتوى هنا"></textarea></div>
 <div class="pub-field"><label for="pVideo">رابط فيديو يوتيوب (اختياري)</label><input id="pVideo" type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
 <div class="pub-field"><label for="pLink">رابط إضافي (اختياري)</label><input id="pLink" type="url" placeholder="https://"></div>
+<div class="pub-field" id="categoryField" hidden><label for="pCategory">التصنيف</label><input id="pCategory" placeholder="مثال: محاضرات، خطب، دروس"></div>
+<div class="pub-field pub-full" id="thumbField" hidden><label for="pThumb">صورة واجهة الفيديو (الصورة المصغّرة)</label>
+<label class="file-drop thumb-drop" id="thumbDrop" for="pThumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-5 4 4 3-3 6 4"/></svg><span>ارفع صورة واجهة مخصّصة، أو اتركها فارغة لاستخراجها تلقائيًا من رابط يوتيوب</span><span class="file-preview thumb-preview" id="thumbPreview" hidden></span></label>
+<input id="pThumb" type="file" accept="image/*" hidden></div>
 <div class="pub-field pub-full"><label for="pFile">الصورة أو الملف (اختياري)</label>
 <label class="file-drop" id="fileDrop" for="pFile">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
@@ -132,11 +137,23 @@
 </div>
 <div id="secPosts"></div>
 </div>
+<div id="dashStatsPanel" hidden>
+<div class="dash-welcome"><h3>الإحصائيات والتفاعل</h3><p>متابعة مشاهدات المحتوى وإعجاباته ومشاركاته وتعليقاته والمستخدمين المسجّلين</p></div>
+<div class="dash-stats stats-kpis" id="statsKpis"></div>
+<div class="sec-posts-card stats-card"><div class="sec-posts-head"><h3 class="dash-title">التفاعل لكل منشور</h3></div>
+<div class="stats-controls"><input id="statsSearch" type="search" placeholder="بحث بالعنوان" aria-label="بحث بالعنوان">
+<select id="statsFilter" aria-label="تصفية"><option value="all">الكل</option><option value="video">الفيديوهات</option><option value="articles">المقالات وباقي الأقسام</option></select>
+<select id="statsSort" aria-label="ترتيب"><option value="views">الأكثر مشاهدة</option><option value="likes">الأكثر إعجابًا</option><option value="comments">الأكثر تعليقًا</option><option value="newest">الأحدث</option></select></div>
+<div class="stats-table-wrap"><table class="stats-table"><thead><tr><th>المنشور</th><th>القسم</th><th>تاريخ النشر</th><th>المشاهدات</th><th>الإعجابات</th><th>المشاركات</th><th>التعليقات</th><th>إجراءات</th></tr></thead><tbody id="statsRows"></tbody></table></div>
+<div id="statsComments"></div></div>
+<div class="sec-posts-card stats-card"><div class="sec-posts-head"><h3 class="dash-title">المستخدمون المسجّلون</h3></div>
+<div class="stats-table-wrap"><table class="stats-table"><thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>تاريخ التسجيل</th><th>التعليقات</th><th>الإعجابات</th></tr></thead><tbody id="statsUsers"></tbody></table></div></div>
+</div>
 </div>
 </div>
 </div>
 </div>
 </main>
 <footer class="dash-footer"><small>© 2026 جميع الحقوق محفوظة — الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</small></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js?v=20261229-covers2"></script><script src="content.js?v=20261229-covers2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js?v=20261229-video1"></script><script src="content.js?v=20261229-video1"></script>
 <script>(function(){function fixCounts(){document.querySelectorAll('#drawerList .count').forEach(function(el){var m=el.textContent.match(/\d+/);if(m&&el.textContent.trim()!==m[0]){el.textContent=m[0];el.title=m[0]+' منشور';el.setAttribute('aria-label',m[0]+' منشور')}})}var list=document.getElementById('drawerList');if(list&&window.MutationObserver){new MutationObserver(fixCounts).observe(list,{childList:true,subtree:true})}fixCounts()})();</script></body></html>
