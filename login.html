@@ -1,50 +1,108 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تسجيل الدخول | الموقع الرسمي للدكتور صلاح زعرب</title>
-<meta name="description" content="تسجيل دخول صاحب الموقع">
-<link rel="icon" href="icon.webp"><link rel="stylesheet" href="style.css?v=20261229-panel4"></head>
-<body><header class="topbar"><a class="brand" href="index.html"><img src="icon.webp" alt=""><span>د. صلاح زعرب<small>الموقع الرسمي</small></span></a>
-<button class="burger" aria-label="القائمة" onclick="document.body.classList.toggle('menu-open')">☰</button>
-<nav class="mainnav"><a href="index.html">الرئيسية</a><a href="bio.html">السيرة الذاتية</a><a href="lectures.html">المحاضرات</a><a href="sermons.html">الخطب</a><a href="lessons.html">الدروس والسلاسل</a><a href="articles.html">المقالات</a><a href="books.html">الكتب والمؤلفات</a><a href="fatwas.html">الفتاوى</a><a href="audio.html">الصوتيات</a><a href="video.html">المرئيات</a><a href="news.html">الأخبار والمواعيد</a><a href="photos.html">الصور</a><a href="faq.html">الأسئلة الشائعة</a><a href="contact.html">اتصل بنا</a><a href="login.html">تسجيل الدخول</a></nav></header><main><div class="pagehead"><span class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-3.5 3-5.5 7-5.5M17 11l5 5M20 14l2-2"/></svg></span><h1>تسجيل الدخول</h1><p>دخول صاحب الموقع</p></div>
+<title>بوابة إدارة الموقع الرسمي | الدكتور صلاح زعرب</title>
+<meta name="description" content="بوابة إدارة الموقع الرسمي للدكتور صلاح محروس سعيد زعرب">
+<link rel="icon" href="icon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261229-dash1"></head>
+<body class="dash-page">
+<header class="dash-lightbar">
+<a class="dash-brand" href="index.html"><img src="icon.webp" alt=""><span>الدكتور صلاح زعرب<small>الموقع الرسمي</small></span></a>
+<a class="dash-back-home" href="index.html">العودة إلى الرئيسية ←</a>
+</header>
+<main class="dash-main">
 <div class="loginwrap" id="loginWrap">
-<form class="card" id="loginForm"><label for="email">البريد الإلكتروني</label><input id="email" type="email" required autocomplete="username" placeholder="name@example.com">
-<label for="password">كلمة المرور</label><input id="password" type="password" required autocomplete="current-password" placeholder="كلمة المرور">
-<div class="err" id="loginErr"></div><button class="btn" type="submit">دخول</button>
-<p class="note">أول دخول من هذا الجهاز يثبّت بريدك وكلمة مرورك للوحة التحكم على هذا الجهاز.</p></form>
-<div class="panel" id="panel">
-<div class="dash-head"><div><h2>✦ لوحة التحكم ✦</h2><p>أهلًا بك، اختر قسمًا لإدارته والنشر فيه</p></div>
-<div class="dash-actions"><button class="btn drawer-btn" type="button" data-drawer-open aria-haspopup="true">☰ أقسام الموقع</button><button class="btn logout-btn" id="logout" type="button">تسجيل الخروج</button></div></div>
-<div id="dashHome">
-<div class="dash-stats" id="dashStats"><div class="stat"><b>0</b><span>منشور على هذا الجهاز</span></div><div class="stat"><b>14</b><span>قسمًا في الموقع</span></div><div class="stat"><b>0</b><span>قسمًا فيه محتوى</span></div></div>
-<div class="dash-welcome"><div class="wicon">☰</div><h3>اختر قسمًا من القائمة الجانبية</h3>
-<p>اضغط زر «☰ أقسام الموقع» على جنب، فتطلع لك كل أقسام الموقع مرتبة، خذ القسم اللي بدك إياه وانشر فيه.</p>
-<button class="btn drawer-btn big" type="button" data-drawer-open>☰ أقسام الموقع</button></div>
-<p class="note">النشر هنا يظهر في أقسام الموقع على هذا الجهاز والمتصفح فقط.</p>
+<form class="dash-login-card" id="loginForm" novalidate>
+<div class="dash-login-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg></div>
+<h1>بوابة إدارة الموقع الرسمي</h1>
+<p class="dash-login-sub">تسجيل دخول إدارة الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</p>
+<label for="email">البريد الإلكتروني</label>
+<input id="email" type="email" required autocomplete="username" placeholder="name@example.com">
+<label for="password">كلمة المرور</label>
+<div class="dash-pass-wrap">
+<input id="password" type="password" required autocomplete="current-password" placeholder="كلمة المرور">
+<button class="dash-eye" id="togglePass" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
 </div>
+<div class="err" id="loginErr" role="alert"></div>
+<button class="dash-login-btn" type="submit">دخول إلى لوحة التحكم</button>
+<p class="note">عند أول دخول من هذا الجهاز يُثبَّت البريد الإلكتروني وكلمة المرور لإدارة الموقع على هذا الجهاز.</p>
+</form>
+
+<div class="panel" id="panel">
+<aside class="dash-drawer" id="dashDrawer" aria-hidden="true" aria-label="أقسام الموقع">
+<div class="drawer-head">
+<div><h3>لوحة إدارة الموقع</h3><span class="drawer-badge">الموقع الرسمي</span></div>
+<button class="drawer-close" id="drawerClose" type="button" aria-label="إغلاق القائمة">✕</button>
+</div>
+<button type="button" class="drawer-item drawer-overview active" id="dashOverview"><span class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="dtext"><b>نظرة عامة / الرئيسية</b></span></button>
+<p class="drawer-sub">أقسام الموقع</p>
+<div class="drawer-list" id="drawerList"></div>
+<div class="drawer-foot">
+<a class="drawer-foot-btn" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>معاينة الموقع</a>
+<button class="drawer-foot-btn danger" id="logout" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>تسجيل الخروج</button>
+</div>
+</aside>
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+
+<div class="dash-work">
+<div class="dash-workbar">
+<button class="dash-menu-btn" type="button" data-drawer-open aria-label="فتح قائمة الأقسام">☰</button>
+<h2 id="dashTitle">نظرة عامة</h2>
+<span class="dash-status"><i></i>متصل بالإدارة</span>
+</div>
+
+<div id="dashHome">
+<div class="dash-welcome">
+<h3>مرحباً بك في لوحة إدارة المحتوى</h3>
+<p>اختر القسم المطلوب من القائمة الجانبية لإضافة المنشورات أو إدارتها بسهولة</p>
+</div>
+<div class="dash-stats" id="dashStats"></div>
+<h3 class="dash-shortcuts-title">اختصارات الأقسام</h3>
+<div class="dash-shortcuts" id="dashShortcuts"></div>
+<p class="note dash-local-note">تظهر المنشورات المضافة هنا في أقسام الموقع على هذا الجهاز والمتصفح.</p>
+</div>
+
 <div id="dashSection" hidden>
-<div class="sec-actions"><button class="btn back-btn" id="backToDash" type="button">→ الرجوع للوحة التحكم</button><button class="btn drawer-btn" type="button" data-drawer-open>☰ أقسام الموقع</button></div>
+<div class="sec-actions"><button class="btn back-btn" id="backToDash" type="button">→ العودة إلى نظرة عامة</button></div>
 <div class="sec-head"><span class="picon" id="secIcon"></span><div><h2 id="secName"></h2><p id="secHint"></p></div></div>
 <form class="card pubform" id="postForm">
-<h3>نشر جديد</h3>
-<label for="pTitle">العنوان</label><input id="pTitle" required placeholder="عنوان المحتوى">
-<label for="pBody">النص / الوصف</label><textarea id="pBody" rows="5" placeholder="اكتب المحتوى هنا"></textarea>
-<label for="pVideo">رابط فيديو يوتيوب (اختياري)</label><input id="pVideo" type="url" placeholder="https://www.youtube.com/watch?v=...">
-<label for="pLink">رابط آخر (اختياري)</label><input id="pLink" type="url" placeholder="https://">
-<label for="pFile">رفع صورة أو ملف من الجهاز (اختياري)</label>
-<input id="pFile" type="file" accept="image/*,.pdf,.mp3,.mp4,audio/*,video/*">
-<p class="note" style="text-align:right">الحد الأقصى لحجم الملف ٢ ميغابايت لأنه يُحفظ على هذا الجهاز.</p>
-<div class="err" id="postErr"></div><div class="ok" id="postOk"></div>
-<button class="btn publish-btn" type="submit">نشر الآن</button></form>
-<h3 class="dash-title">المنشور في هذا القسم</h3>
+<h3 id="postFormTitle">إضافة محتوى جديد</h3>
+<div class="pub-grid">
+<div class="pub-field pub-full"><label for="pTitle">العنوان</label><input id="pTitle" required placeholder="عنوان المحتوى"></div>
+<div class="pub-field pub-full"><label for="pBody">النص / الوصف</label><textarea id="pBody" rows="6" placeholder="اكتب المحتوى هنا"></textarea></div>
+<div class="pub-field"><label for="pVideo">رابط فيديو يوتيوب (اختياري)</label><input id="pVideo" type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
+<div class="pub-field"><label for="pLink">رابط إضافي (اختياري)</label><input id="pLink" type="url" placeholder="https://"></div>
+<div class="pub-field pub-full"><label for="pFile">الصورة أو الملف (اختياري)</label>
+<label class="file-drop" id="fileDrop" for="pFile">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+<span>اسحب الصورة أو الملف هنا أو اضغط للاختيار (بحد أقصى 2MB)</span>
+<span class="file-preview" id="filePreview" hidden></span>
+</label>
+<input id="pFile" type="file" accept="image/*,.pdf,.mp3,.mp4,audio/*,video/*" hidden>
+</div>
+</div>
+<div class="err" id="postErr" role="alert"></div><div class="ok" id="postOk" role="status"></div>
+<div class="pub-actions">
+<button class="btn publish-btn" id="publishBtn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><span>نشر الآن</span></button>
+<button class="btn cancel-edit-btn" id="cancelEdit" type="button" hidden>إلغاء التعديل</button>
+</div>
+</form>
+<div class="sec-posts-card">
+<div class="sec-posts-head">
+<h3 class="dash-title" id="secPostsTitle">المنشورات الحالية في هذا القسم</h3>
+<div class="post-search-wrap">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<input id="postSearch" type="search" placeholder="بحث في المنشورات بالعنوان" aria-label="بحث في المنشورات بالعنوان">
+</div>
+</div>
 <div id="secPosts"></div>
 </div>
 </div>
-<div class="drawer-overlay" id="drawerOverlay" hidden></div><aside class="dash-drawer" id="dashDrawer" aria-hidden="true" aria-label="أقسام الموقع"><div class="drawer-head"><h3>❖ أقسام الموقع ❖</h3><button class="drawer-close" id="drawerClose" type="button" aria-label="إغلاق القائمة">✕</button></div><p class="drawer-sub">اختر قسمًا لفتح صفحة النشر الخاصة به</p><div class="drawer-list" id="drawerList"><button type="button" class="drawer-item" data-open="lectures"><span class="dicon">✦</span><b>المحاضرات</b><span class="count">0 منشور</span></button><button type="button" class="drawer-item" data-open="sermons"><span class="dicon">✦</span><b>الخطب</b><span class="count">0 منشور</span></button><button type="button" class="drawer-item" data-open="lessons"><span class="dicon">✦</span><b>الدروس والسلاسل</b><span class="count">0 منشور</span></button><button type="button" class="drawer-item" data-open="articles"><span class="dicon">✦</span><b>المقالات</b><span class="count">0 منشور</span></button><button type="button" class="drawer-item" data-open="people"><span class="dicon">✦</span><b>مقالات الناس</b><span class="count">0 منشور</span></button><button type="button" class="drawer-item" data-open="books"><span class="dicon">✦</span><b>الكتب والمؤلفات</b><span class="count">0 منشور</span></button><button type="button" class="drawer-item" data-open="fatwas"><span class="dicon">✦</span><b>الفتاوى</b><span class="count">0 منشور</span></button><button type="button" class="drawer-item" data-open="audio"><span class="dicon">✦</span><b>الصوتيات</b><span class="count">0 منشور</span></button><button type="button" class="drawer-item" data-open="video"><span class="dicon">✦</span><b>المرئيات</b><span class="count">0 منشور</span></button><button type="button" class="drawer-item" data-open="news"><span class="dicon">✦</span><b>الأخبار والمواعيد</b><span class="count">0 منشور</span></button><button type="button" class="drawer-item" data-open="photos"><span class="dicon">✦</span><b>الصور</b><span class="count">0 منشور</span></button><button type="button" class="drawer-item" data-open="faq"><span class="dicon">✦</span><b>الأسئلة الشائعة</b><span class="count">0 منشور</span></button><button type="button" class="drawer-item" data-open="bio"><span class="dicon">✦</span><b>السيرة الذاتية</b><span class="count">0 منشور</span></button><button type="button" class="drawer-item" data-open="contact"><span class="dicon">✦</span><b>اتصل بنا</b><span class="count">0 منشور</span></button></div></aside>
-<p style="text-align:center"><a class="btn" href="index.html">← الرجوع للرئيسية</a></p></div></main><footer><nav class="social" aria-label="روابط التواصل">
-<a class="fb" href="https://www.facebook.com/share/1RgeLAYv9o/" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg><span>فيسبوك</span></a>
-<a class="yt" href="https://youtube.com/@dr.salahzoruop" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg><span>يوتيوب</span></a>
-<a class="tt" href="https://vt.tiktok.com/ZStMF42x3/" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v3c-1.5 0-2.9-.5-3.9-1.3v6.2c0 3.4-2.4 5.5-5.4 5.5A5.3 5.3 0 0 1 6 14.7c0-3 2.4-5.3 5.6-5.1v3.1c-1.4-.3-2.6.6-2.6 2 0 1.2.9 2.1 2.1 2.1 1.4 0 2.4-1 2.4-2.7V3h3.1z"/></svg><span>تيك توك</span></a>
-<a class="wa" href="https://wa.me/972599624258" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg><span>واتساب</span></a>
-</nav><div class="fname">الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</div><small>تصميم وتنفيذ: دكتور صلاح زعرب</small></footer>
-<script>var lastY=0;addEventListener('scroll',function(){var y=scrollY;document.querySelector('.topbar').classList.toggle('hide',y>140&&y>lastY&&!document.body.classList.contains('menu-open'));lastY=y},{passive:true})</script><script src="content.js?v=20261229-panel3"></script></body></html>
+</div>
+</div>
+</div>
+</main>
+<footer class="dash-footer"><small>© 2026 جميع الحقوق محفوظة — الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</small></footer>
+<script src="content.js?v=20261229-dash1"></script></body></html>
