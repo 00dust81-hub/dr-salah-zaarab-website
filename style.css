@@ -319,10 +319,10 @@ main.sz-lower-redesign .sz-head{display:flex;align-items:flex-end;justify-conten
 main.sz-lower-redesign .sz-head-center{justify-content:center;text-align:center}
 main.sz-lower-redesign .sz-all-link{color:#174d4c;font-weight:800;font-size:15.5px;padding:9px 16px;border:1px solid #dfe6e1;border-radius:999px;background:#fffdf8;transition:.2s}
 main.sz-lower-redesign .sz-all-link:hover{background:#174d4c;color:#fff;border-color:#174d4c}
-main.sz-lower-redesign .book-carousel{position:relative}
-main.sz-lower-redesign .bookstrip{display:flex;gap:16px;overflow-x:auto;padding:14px 52px 18px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
+main.sz-lower-redesign .book-carousel{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}
+main.sz-lower-redesign .bookstrip{display:flex;gap:16px;overflow-x:auto;min-width:0;padding:14px 4px 18px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
 main.sz-lower-redesign .bookstrip::-webkit-scrollbar{display:none}
-main.sz-lower-redesign .bookcard{position:relative;flex:0 0 calc((100% - 104px - 64px)/5);min-width:168px;min-height:262px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;text-align:center;padding:24px 18px 20px;color:#fffdf8;background:linear-gradient(155deg,#174d4c,#102531);border:1px solid rgba(200,148,77,.55);border-radius:12px;box-shadow:inset -14px 0 22px rgba(0,0,0,.38),inset -3px 0 0 rgba(200,148,77,.5),0 6px 12px rgba(93,81,50,.05);transition:transform .2s,box-shadow .2s,border-color .2s}
+main.sz-lower-redesign .bookcard{position:relative;flex:0 0 calc((100% - 64px)/5);min-width:168px;min-height:262px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;text-align:center;padding:24px 18px 20px;color:#fffdf8;background:linear-gradient(155deg,#174d4c,#102531);border:1px solid rgba(200,148,77,.55);border-radius:12px;box-shadow:inset -14px 0 22px rgba(0,0,0,.38),inset -3px 0 0 rgba(200,148,77,.5),0 6px 12px rgba(93,81,50,.05);transition:transform .2s,box-shadow .2s,border-color .2s}
 main.sz-lower-redesign .bookcard:before{content:"";position:absolute;inset:9px;border:1px solid rgba(200,148,77,.65);border-radius:8px;pointer-events:none}
 main.sz-lower-redesign .bookcard:hover{transform:translateY(-6px);border-color:rgba(200,148,77,.42);box-shadow:inset -14px 0 22px rgba(0,0,0,.38),0 10px 18px rgba(21,52,69,.08),0 0 20px rgba(200,148,77,.28)}
 main.sz-lower-redesign .book-no{position:relative;z-index:1;width:auto;height:auto;padding:3px 14px;border-radius:999px;background:#f6ead9;color:#8a5624;border:1px solid rgba(200,148,77,.5);font-family:Tajawal,sans-serif;font-size:13px;font-weight:800;box-shadow:none}
@@ -331,10 +331,11 @@ main.sz-lower-redesign .book-foot{position:relative;z-index:1;display:flex;flex-
 main.sz-lower-redesign .sz-eye{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#e7f2f1;color:#174d4c}
 main.sz-lower-redesign .sz-eye svg{width:20px;height:20px}
 main.sz-lower-redesign .book-author{color:#f6ead9;font-size:13px;font-weight:700}
-main.sz-lower-redesign .carousel-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:999px;border:1px solid #dfe6e1;background:#fffdf8;color:#174d4c;box-shadow:0 6px 12px rgba(93,81,50,.08);display:flex;align-items:center;justify-content:center;cursor:pointer}
+main.sz-lower-redesign .carousel-btn{position:static;transform:none;z-index:3;flex:none;width:44px;height:44px;border-radius:999px;border:1px solid #dfe6e1;background:#fffdf8;color:#174d4c;box-shadow:0 6px 12px rgba(93,81,50,.08);display:flex;align-items:center;justify-content:center;cursor:pointer}
 main.sz-lower-redesign .carousel-btn:hover{background:#174d4c;color:#fff}
-main.sz-lower-redesign .carousel-prev{inset-inline-start:0}
-main.sz-lower-redesign .carousel-next{inset-inline-end:0}
+main.sz-lower-redesign .carousel-prev{grid-column:1}
+main.sz-lower-redesign .bookstrip{grid-column:2}
+main.sz-lower-redesign .carousel-next{grid-column:3}
 main.sz-lower-redesign .sz-dots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:4px}
 main.sz-lower-redesign .sz-dot{width:8px;height:8px;padding:0;border:none;border-radius:999px;background:#c9d6cf;cursor:pointer;transition:.25s}
 main.sz-lower-redesign .sz-dot.active{width:26px;background:#174d4c}
@@ -380,4 +381,4 @@ footer.sz-lower-redesign .footer-bottom a{color:#7ee0dc;font-weight:800}
 footer.sz-lower-redesign .back-top{position:fixed;right:24px;left:auto;bottom:24px;z-index:60;width:44px;height:44px;border-radius:50%;border:1.5px solid #c8944d;background:#174d4c;color:#f6ead9;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 18px rgba(21,52,69,.25);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s}
 footer.sz-lower-redesign .back-top svg{width:20px;height:20px}
 footer.sz-lower-redesign .back-top.show{opacity:1;pointer-events:auto;transform:none}
-@media(max-width:760px){main.sz-lower-redesign{padding:22px 10px 32px}main.sz-lower-redesign .sz-shell{padding:22px 14px}main.sz-lower-redesign .bookstrip{padding-inline:48px}main.sz-lower-redesign .bookcard{flex-basis:calc((100% - 96px - 16px)/2);min-width:150px}main.sz-lower-redesign .sz-head{justify-content:center;text-align:center}footer.sz-lower-redesign .footer-bottom{justify-content:center;text-align:center;padding-inline:64px}}
+@media(max-width:760px){main.sz-lower-redesign{padding:22px 10px 32px}main.sz-lower-redesign .sz-shell{padding:22px 14px}main.sz-lower-redesign .book-carousel{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}main.sz-lower-redesign .carousel-btn{width:40px;height:40px}main.sz-lower-redesign .bookstrip{padding-inline:4px}main.sz-lower-redesign .bookcard{flex-basis:calc((100% - 16px)/2);min-width:132px}main.sz-lower-redesign .sz-head{justify-content:center;text-align:center}footer.sz-lower-redesign .footer-bottom{justify-content:center;text-align:center;padding-inline:64px}}
