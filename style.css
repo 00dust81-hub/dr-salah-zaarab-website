@@ -573,3 +573,10 @@ body.dash-page.panel-open .dash-main{padding:0}
 .dash-page .dash-welcome{padding:24px 20px}
 .dash-page .loginwrap .publish-btn{flex:1;justify-content:center}
 }
+/* Final sidebar title guard (dash5): highest specificity, last in file */
+body.dash-page #panel #dashDrawer .drawer-head{position:relative;display:block;width:100%;max-width:100%;box-sizing:border-box;overflow:visible;padding-inline:0}
+body.dash-page #panel #dashDrawer .drawer-head>div{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-align:center;overflow:visible}
+body.dash-page #panel #dashDrawer .drawer-head h3{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:0 0 7px;padding-inline:24px;font-size:17px;line-height:1.8;letter-spacing:0;text-align:center;white-space:normal;overflow:visible;overflow-wrap:break-word;word-break:normal;text-overflow:clip;transform:none}
+body.dash-page #panel #dashDrawer .drawer-badge{margin-inline:auto}
+body.dash-page #panel #dashDrawer .drawer-close{position:absolute;top:0;inset-inline-end:0}
+@media(min-width:992px){body.dash-page #panel #dashDrawer .drawer-close{display:none!important}}
