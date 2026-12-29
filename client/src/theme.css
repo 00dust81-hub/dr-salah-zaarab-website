@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f6f0e3;
+  --surface: #fffdf7;
+  --surface-2: #efe5d0;
+  --text: #2b211a;
+  --dim: #7a6a58;
+  --border: #ddcdaa;
+  --accent: #5a3d2b;
+  --on-accent: #fdf6e3;
+  --gold: #b98a2f;
+  --gold-bright: #d9b45c;
+  --navy: #22303f;
+  --navy-2: #2e4154;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #171310;
+    --surface: #221c17;
+    --surface-2: #2c241c;
+    --text: #f0e6d2;
+    --dim: #b3a284;
+    --border: #4a3b2a;
+    --accent: #d9b45c;
+    --on-accent: #2b211a;
+    --gold: #d9b45c;
+    --gold-bright: #e8cc85;
+    --navy: #141d27;
+    --navy-2: #1d2a39;
+  }
+}
+
+html {
+  direction: rtl;
+}
+
+body {
+  overflow-x: clip;
+  font-family: Tahoma, "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.font-display {
+  font-family: Amiri, "Traditional Arabic", "Scheherazade New", Georgia, serif;
+}
+
+/* Subtle eight-point-star geometric pattern, drawn inline (no image load). */
+.pattern-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d9b45c' stroke-opacity='0.16'%3E%3Cpath d='M36 6 L44 28 L66 36 L44 44 L36 66 L28 44 L6 36 L28 28 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.pattern-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%235a3d2b' stroke-opacity='0.07'%3E%3Cpath d='M36 6 L44 28 L66 36 L44 44 L36 66 L28 44 L6 36 L28 28 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.gold-frame {
+  border: 1px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 3px var(--surface),
+    inset 0 0 0 4px var(--border);
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "description": "A personal official website for a sheikh with biography, lectures, sermons, articles, books, fatwas, audio, video, news and contact sections.",
+  "entry": "client/dist/index.html",
+  "name": "الموقع الرسمي للشيخ",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "lmwq-lrsmy-llshykh"
+}
