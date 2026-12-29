@@ -1,119 +1,61 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</title>
-<meta name="description" content="الموقع الرسمي للدكتور صلاح محروس سعيد زعرب — إمام وخطيب بوزارة الأوقاف والشؤون الدينية. السيرة الذاتية والمؤلفات والمحاضرات والدروس.">
-<link rel="icon" href="icon.webp">
-<style>
-:root{--navy:#14213d;--navy2:#1d2f52;--gold:#c9a227;--gold2:#e6c65c;--cream:#faf6ec;--ink:#22262e;--muted:#5b6270}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.9}
-a{color:inherit;text-decoration:none}
-.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%,#273d68 100%);color:#fff;padding:44px 20px 52px;text-align:center}
-.hero .frame{width:190px;height:240px;margin:0 auto 22px;border:3px solid var(--gold);border-radius:95px 95px 18px 18px;overflow:hidden;background:#0e1830}
-.hero img{width:100%;height:100%;object-fit:cover;display:block}
-.hero .kicker{color:var(--gold2);font-size:15px;letter-spacing:.5px}
-.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.5;margin:6px 0 4px}
-.hero .title{color:#dbe3f2;font-size:clamp(16px,3.5vw,20px)}
-.hero .bio{max-width:760px;margin:16px auto 0;color:#eef1f8;font-size:16px}
-.social{display:flex;gap:14px;justify-content:center;margin-top:26px;flex-wrap:wrap}
-.social a{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;border:2px solid rgba(255,255,255,.35)}
-.social .fb{background:#1877f2}.social .yt{background:#ff0000}.social .tt{background:#111}.social .wa{background:#25d366}
-main{max-width:980px;margin:0 auto;padding:34px 18px 10px}
-h2{color:var(--navy);font-size:clamp(22px,4.5vw,30px);border-bottom:3px solid var(--gold);display:inline-block;padding-bottom:4px;margin-bottom:18px}
-section{margin-bottom:42px}
-.sections{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
-.sections div{background:#fff;border:1px solid #e7ddc4;border-top:4px solid var(--gold);border-radius:14px;padding:20px 10px;text-align:center;font-weight:700;color:var(--navy);font-size:17px}
-.card{background:#fff;border:1px solid #e7ddc4;border-radius:16px;padding:24px}
-.card p{margin-bottom:12px}
-.card ul{padding-right:22px}
-.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;list-style:none}
-.books li{background:#fff;border:1px solid #e7ddc4;border-radius:12px;padding:14px 16px;font-weight:600;color:var(--navy)}
-.books li span{color:var(--gold);font-weight:800;margin-left:6px}
-footer{background:var(--navy);color:#dbe3f2;text-align:center;padding:30px 18px;margin-top:20px}
-footer .social{margin:0 0 16px}
-footer small{color:#9fb0cc}
-</style>
-</head>
-<body>
-<header class="hero">
-  <div class="frame"><img src="client/src/assets/sheikh.jpg" srcset="client/src/assets/sheikh-small.jpg 480w, client/src/assets/sheikh.jpg 960w" sizes="190px" alt="الدكتور صلاح محروس سعيد زعرب" fetchpriority="high"></div>
-  <div class="kicker">الموقع الرسمي</div>
-  <h1>د. صلاح محروس سعيد زعرب</h1>
-  <div class="title">إمام وخطيب بوزارة الأوقاف والشؤون الدينية</div>
-  <p class="bio">عالم وداعية فلسطيني، حافظ للقرآن الكريم ومجاز بالعديد من الأسانيد والإجازات العلمية، حاصل على دكتوراه الفقه المقارن ودكتوراه الدراسات الإسلامية، وله ستة عشر مؤلفًا في الشريعة والفكر الإسلامي، ويتابعه أكثر من مليون متابع عبر منصاته المختلفة.</p>
-  <nav class="social" aria-label="روابط التواصل">
-    <a class="fb" href="https://www.facebook.com/share/1RgeLAYv9o/" target="_blank" rel="noopener">فيسبوك</a>
-    <a class="yt" href="https://youtube.com/@dr.salahzoruop" target="_blank" rel="noopener">يوتيوب</a>
-    <a class="tt" href="https://vt.tiktok.com/ZStMF42x3/" target="_blank" rel="noopener">تيك توك</a>
-    <a class="wa" href="https://wa.me/972599624258" target="_blank" rel="noopener">واتساب</a>
-  </nav>
+<meta name="description" content="الموقع الرسمي للدكتور صلاح محروس سعيد زعرب — إمام وخطيب بوزارة الأوقاف والشؤون الدينية. السيرة الذاتية والمؤلفات والمحاضرات والدروس والخطب والفتاوى.">
+<link rel="icon" href="icon.webp"><link rel="stylesheet" href="style.css"></head>
+<body><header class="topbar"><a class="brand" href="index.html"><img src="icon.webp" alt=""><span>د. صلاح زعرب<small>الموقع الرسمي</small></span></a>
+<button class="burger" aria-label="القائمة" onclick="document.body.classList.toggle('menu-open')">☰</button>
+<nav class="mainnav"><a href="index.html">الرئيسية</a><a href="bio.html">السيرة الذاتية</a><a href="lectures.html">المحاضرات</a><a href="sermons.html">الخطب</a><a href="lessons.html">الدروس والسلاسل</a><a href="articles.html">المقالات</a><a href="books.html">الكتب والمؤلفات</a><a href="fatwas.html">الفتاوى</a><a href="audio.html">الصوتيات</a><a href="video.html">المرئيات</a><a href="news.html">الأخبار والمواعيد</a><a href="photos.html">الصور</a><a href="faq.html">الأسئلة الشائعة</a><a href="contact.html">اتصل بنا</a><a href="login.html">تسجيل الدخول</a></nav></header><header class="hero">
+<div class="frame"><img src="client/src/assets/sheikh.jpg" srcset="client/src/assets/sheikh-small.jpg 480w, client/src/assets/sheikh.jpg 960w" sizes="190px" alt="الدكتور صلاح محروس سعيد زعرب" fetchpriority="high"></div>
+<div class="kicker">الموقع الرسمي</div>
+<h1>د. صلاح محروس سعيد زعرب</h1>
+<div class="title">إمام وخطيب بوزارة الأوقاف والشؤون الدينية</div>
+<p class="bio">عالم وداعية فلسطيني، حافظ للقرآن الكريم ومجاز بالعديد من الأسانيد والإجازات العلمية، حاصل على دكتوراه الفقه المقارن ودكتوراه الدراسات الإسلامية، وله ستة عشر مؤلفًا في الشريعة والفكر الإسلامي، ويتابعه أكثر من مليون متابع عبر منصاته المختلفة.</p>
+<nav class="social" aria-label="روابط التواصل">
+<a class="fb" href="https://www.facebook.com/share/1RgeLAYv9o/" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg><span>فيسبوك</span></a>
+<a class="yt" href="https://youtube.com/@dr.salahzoruop" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg><span>يوتيوب</span></a>
+<a class="tt" href="https://vt.tiktok.com/ZStMF42x3/" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v3c-1.5 0-2.9-.5-3.9-1.3v6.2c0 3.4-2.4 5.5-5.4 5.5A5.3 5.3 0 0 1 6 14.7c0-3 2.4-5.3 5.6-5.1v3.1c-1.4-.3-2.6.6-2.6 2 0 1.2.9 2.1 2.1 2.1 1.4 0 2.4-1 2.4-2.7V3h3.1z"/></svg><span>تيك توك</span></a>
+<a class="wa" href="https://wa.me/972599624258" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg><span>واتساب</span></a>
+</nav>
 </header>
 <main>
-  <section>
-    <h2>أقسام الموقع</h2>
-    <div class="sections">
-      <div>السيرة الذاتية</div><div>المحاضرات</div><div>الخطب</div><div>الدروس</div>
-      <div>المقالات</div><div>الكتب والمؤلفات</div><div>الفتاوى</div><div>الصوتيات</div>
-      <div>المرئيات</div><div>الأخبار والمواعيد</div><div>الصور</div><div>الأسئلة الشائعة</div>
-    </div>
-  </section>
-  <section>
-    <h2>السيرة الذاتية</h2>
-    <div class="card">
-      <p><strong>الاسم:</strong> د. صلاح محروس سعيد زعرب &nbsp;|&nbsp; <strong>تاريخ الميلاد:</strong> 14 / 4 / 1985 &nbsp;|&nbsp; <strong>الجنسية:</strong> فلسطيني &nbsp;|&nbsp; <strong>المهنة:</strong> إمام وخطيب بوزارة الأوقاف والشؤون الدينية.</p>
-      <p><strong>المؤهلات العلمية:</strong></p>
-      <ul>
-        <li>بكالوريوس الدعوة الإسلامية – كلية الدعوة الإسلامية، دير البلح.</li>
-        <li>ماجستير الفقه المقارن – جامعة الأزهر.</li>
-        <li>دكتوراه الفقه المقارن – جامعة طرابلس، لبنان.</li>
-        <li>دكتوراه الدراسات الإسلامية – جامعة المقاصد، بيروت.</li>
-        <li>دبلوم التسويق وإدارة المشروعات – جامعة لندن، بريطانيا.</li>
-        <li>حافظ للقرآن الكريم ومجاز بالعديد من الأسانيد والإجازات العلمية.</li>
-      </ul>
-      <p style="margin-top:12px"><strong>الخبرات والاعتمادات:</strong> مدرب دولي معتمد حاصل على الاعتماد الدولي من المجلس الأمريكي، ومدرب معتمد وعضو شريك استراتيجي لدى مؤسسة السلام.</p>
-      <p><strong>الأنشطة العلمية والإعلامية:</strong> يلقي العديد من المحاضرات والدروس العلمية في مجالات الشريعة والفكر الإسلامي، وله العديد من البرامج الدعوية، ويتمتع بحضور واسع ونشط عبر منصات التواصل الاجتماعي حيث يتابعه أكثر من مليون متابع عبر منصاته المختلفة.</p>
-    </div>
-  </section>
-  <section>
-    <h2>المؤلفات العلمية</h2>
-    <ol class="books">
-      <li><span>1</span>الكافية في إتقان سورة الفاتحة</li>
-      <li><span>2</span>الوصايا التسع في سورة الحجرات</li>
-      <li><span>3</span>يوميات نازح</li>
-      <li><span>4</span>رسائل من آيات القرآن</li>
-      <li><span>5</span>فإنك بأعيننا</li>
-      <li><span>6</span>رسائل إلى المشتاقون</li>
-      <li><span>7</span>برنامج تصحيح مفاهيم</li>
-      <li><span>8</span>نفي الولاء وفضح البلاء (مئة مسألة عن التطبيع)</li>
-      <li><span>9</span>القاعدة القرآنية</li>
-      <li><span>10</span>تحفة الفرقان</li>
-      <li><span>11</span>أسرار التواصل وقوة الاتصال</li>
-      <li><span>12</span>الاحتجاج السلمي ومشروعيته في الفقه الإسلامي</li>
-      <li><span>13</span>سورة يوسف عليه السلام من الكيد إلى المجد</li>
-      <li><span>14</span>الكون كله يسبح بحمد الله</li>
-      <li><span>15</span>ابدأ من الصفر واهتم ببناء نفسك</li>
-      <li><span>16</span>وجدت نفسي</li>
-    </ol>
-  </section>
-  <section>
-    <h2>تواصل معنا وتابعنا</h2>
-    <div class="card">
-      <p>تابع الدكتور صلاح زعرب على منصاته، أو تواصل معه مباشرة عبر واتساب:</p>
-      <nav class="social" aria-label="روابط التواصل" style="justify-content:flex-start">
-        <a class="fb" href="https://www.facebook.com/share/1RgeLAYv9o/" target="_blank" rel="noopener">فيسبوك</a>
-        <a class="yt" href="https://youtube.com/@dr.salahzoruop" target="_blank" rel="noopener">يوتيوب</a>
-        <a class="tt" href="https://vt.tiktok.com/ZStMF42x3/" target="_blank" rel="noopener">تيك توك</a>
-        <a class="wa" href="https://wa.me/972599624258" target="_blank" rel="noopener">واتساب</a>
-      </nav>
-    </div>
-  </section>
-</main>
-<footer>
-  <div>الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</div>
-  <small>تصميم وتنفيذ: دكتور صلاح زعرب</small>
-</footer>
-</body>
-</html>
+<section><h2>أقسام الموقع</h2><div class="tiles"><a class="tile" href="bio.html"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><b>السيرة الذاتية</b><small>تعرف على الشيخ وسيرته العلمية</small></a><a class="tile" href="lectures.html"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5 21h14M7 21v-6a5 5 0 0 1 10 0v6"/><circle cx="12" cy="9" r="2"/></svg></span><b>المحاضرات</b><small>محاضرات علمية ودعوية</small></a><a class="tile" href="sermons.html"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M6 21V10l6-6 6 6v11M10 21v-5h4v5"/></svg></span><b>الخطب</b><small>خطب الجمعة والمناسبات</small></a><a class="tile" href="lessons.html"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h14"/></svg></span><b>الدروس والسلاسل</b><small>دروس وسلاسل علمية</small></a><a class="tile" href="articles.html"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6zM9 12h7M9 16h7"/></svg></span><b>المقالات</b><small>مقالات وكتابات</small></a><a class="tile" href="books.html"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h13a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2zM5 19a2 2 0 0 1 2-2h12"/></svg></span><b>الكتب والمؤلفات</b><small>مؤلفات الشيخ العلمية</small></a><a class="tile" href="fatwas.html"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M12 6H5m7 0h7M5 6l-2 6a3.5 3.5 0 0 0 7 0L8 6M19 6l-2 6a3.5 3.5 0 0 0 7 0l-3-6" transform="scale(.92) translate(1,0)"/></svg></span><b>الفتاوى</b><small>فتاوى وأسئلة شرعية</small></a><a class="tile" href="audio.html"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-4h4l5-5v14l-5-5zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></span><b>الصوتيات</b><small>تسجيلات صوتية</small></a><a class="tile" href="video.html"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><b>المرئيات</b><small>مقاطع وبرامج مرئية</small></a><a class="tile" href="news.html"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>الأخبار والمواعيد</b><small>أخبار ومواعيد الدروس</small></a><a class="tile" href="photos.html"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg></span><b>الصور</b><small>معرض الصور</small></a><a class="tile" href="faq.html"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span><b>الأسئلة الشائعة</b><small>أسئلة تتكرر وإجاباتها</small></a><a class="tile" href="contact.html"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><b>اتصل بنا</b><small>تواصل معنا مباشرة</small></a><a class="tile" href="login.html"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-3.5 3-5.5 7-5.5M17 11l5 5M20 14l2-2"/></svg></span><b>تسجيل الدخول</b><small>دخول صاحب الموقع</small></a></div></section>
+<section><h2>السيرة الذاتية</h2><div class="card">
+<div class="data">
+<div><b>الاسم</b>د. صلاح محروس سعيد زعرب</div>
+<div><b>تاريخ الميلاد</b>14 / 4 / 1985</div>
+<div><b>الجنسية</b>فلسطيني</div>
+<div><b>المهنة</b>إمام وخطيب بوزارة الأوقاف والشؤون الدينية</div>
+</div>
+<h3>المؤهلات العلمية</h3>
+<ul>
+<li>بكالوريوس الدعوة الإسلامية – كلية الدعوة الإسلامية، دير البلح.</li>
+<li>ماجستير الفقه المقارن – جامعة الأزهر.</li>
+<li>دكتوراه الفقه المقارن – جامعة طرابلس، لبنان.</li>
+<li>دكتوراه الدراسات الإسلامية – جامعة المقاصد، بيروت.</li>
+<li>دبلوم التسويق وإدارة المشروعات – جامعة لندن، بريطانيا.</li>
+<li>حافظ للقرآن الكريم ومجاز بالعديد من الأسانيد والإجازات العلمية.</li>
+</ul>
+<h3>الخبرات والاعتمادات</h3>
+<ul>
+<li>مدرب دولي معتمد حاصل على الاعتماد الدولي من المجلس الأمريكي.</li>
+<li>مدرب معتمد وعضو شريك استراتيجي لدى مؤسسة السلام.</li>
+</ul>
+<h3>الأنشطة العلمية والإعلامية</h3>
+<p>يلقي العديد من المحاضرات والدروس العلمية في مجالات الشريعة والفكر الإسلامي، وله العديد من البرامج الدعوية، ويتمتع بحضور واسع ونشط عبر منصات التواصل الاجتماعي حيث يتابعه أكثر من مليون متابع عبر منصاته المختلفة.</p>
+</div><p style="text-align:center"><a class="btn" href="bio.html">اقرأ السيرة الكاملة</a></p></section>
+<section><h2>المؤلفات العلمية</h2><ol class="books"><li><span>1</span>الكافية في إتقان سورة الفاتحة</li><li><span>2</span>الوصايا التسع في سورة الحجرات</li><li><span>3</span>يوميات نازح</li><li><span>4</span>رسائل من آيات القرآن</li><li><span>5</span>فإنك بأعيننا</li><li><span>6</span>رسائل إلى المشتاقون</li><li><span>7</span>برنامج تصحيح مفاهيم</li><li><span>8</span>نفي الولاء وفضح البلاء (مئة مسألة عن التطبيع)</li><li><span>9</span>القاعدة القرآنية</li><li><span>10</span>تحفة الفرقان</li><li><span>11</span>أسرار التواصل وقوة الاتصال</li><li><span>12</span>الاحتجاج السلمي ومشروعيته في الفقه الإسلامي</li><li><span>13</span>سورة يوسف عليه السلام من الكيد إلى المجد</li><li><span>14</span>الكون كله يسبح بحمد الله</li><li><span>15</span>ابدأ من الصفر واهتم ببناء نفسك</li><li><span>16</span>وجدت نفسي</li></ol></section>
+<section><h2>تواصل معنا وتابعنا</h2><div class="card"><p>تابع الدكتور صلاح زعرب على منصاته، أو تواصل معه مباشرة عبر واتساب:</p><nav class="social" aria-label="روابط التواصل">
+<a class="fb" href="https://www.facebook.com/share/1RgeLAYv9o/" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg><span>فيسبوك</span></a>
+<a class="yt" href="https://youtube.com/@dr.salahzoruop" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg><span>يوتيوب</span></a>
+<a class="tt" href="https://vt.tiktok.com/ZStMF42x3/" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v3c-1.5 0-2.9-.5-3.9-1.3v6.2c0 3.4-2.4 5.5-5.4 5.5A5.3 5.3 0 0 1 6 14.7c0-3 2.4-5.3 5.6-5.1v3.1c-1.4-.3-2.6.6-2.6 2 0 1.2.9 2.1 2.1 2.1 1.4 0 2.4-1 2.4-2.7V3h3.1z"/></svg><span>تيك توك</span></a>
+<a class="wa" href="https://wa.me/972599624258" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg><span>واتساب</span></a>
+</nav></div></section>
+</main><footer><nav class="social" aria-label="روابط التواصل">
+<a class="fb" href="https://www.facebook.com/share/1RgeLAYv9o/" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg><span>فيسبوك</span></a>
+<a class="yt" href="https://youtube.com/@dr.salahzoruop" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg><span>يوتيوب</span></a>
+<a class="tt" href="https://vt.tiktok.com/ZStMF42x3/" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v3c-1.5 0-2.9-.5-3.9-1.3v6.2c0 3.4-2.4 5.5-5.4 5.5A5.3 5.3 0 0 1 6 14.7c0-3 2.4-5.3 5.6-5.1v3.1c-1.4-.3-2.6.6-2.6 2 0 1.2.9 2.1 2.1 2.1 1.4 0 2.4-1 2.4-2.7V3h3.1z"/></svg><span>تيك توك</span></a>
+<a class="wa" href="https://wa.me/972599624258" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg><span>واتساب</span></a>
+</nav><div class="fname">الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</div><small>تصميم وتنفيذ: دكتور صلاح زعرب</small></footer>
+<script>var lastY=0;addEventListener('scroll',function(){var y=scrollY;document.querySelector('.topbar').classList.toggle('hide',y>140&&y>lastY&&!document.body.classList.contains('menu-open'));lastY=y},{passive:true})</script></body></html>
