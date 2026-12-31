@@ -6,7 +6,7 @@
 <link rel="icon" href="icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=newsmedia1"></head>
+<link rel="stylesheet" href="style.css?v=events-courses1"></head>
 <body class="dash-page">
 <header class="dash-lightbar">
 <a class="dash-brand" href="index.html"><img src="icon.webp" alt=""><span>الدكتور صلاح زعرب<small>الموقع الرسمي</small></span></a>
@@ -71,7 +71,8 @@
 </div>
 <button type="button" class="drawer-item drawer-overview active" id="dashOverview"><span class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="dtext"><b>نظرة عامة / الرئيسية</b></span></button>
 <button type="button" class="drawer-item drawer-stats-item" id="dashStatsBtn"><span class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="dtext"><b>الإحصائيات والتفاعل</b></span></button>
-<button type="button" class="drawer-item drawer-news-item" id="dashNewsBtn"><span class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><span class="dtext"><b>جديد اليوم (الشريط الإخباري)</b></span><span class="news-red-badge" id="newsActiveCount" hidden>٠</span></button>
+<button type="button" class="drawer-item drawer-news-item" id="dashNewsBtn"><span class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><span class="dtext"><b>أحداث ومستجدات الموقع (الشريط المتحرك)</b></span><span class="news-red-badge" id="newsActiveCount" hidden>٠</span></button>
+<button type="button" class="drawer-item drawer-covers-item" id="dashCoversBtn"><span class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg></span><span class="dtext"><b>إدارة وتغيير صور الأقسام</b></span></button>
 <p class="drawer-sub">أقسام الموقع</p>
 <div class="drawer-list" id="drawerList"></div>
 <div class="drawer-foot">
@@ -100,7 +101,7 @@
 </div>
 
 <div id="dashNewsPanel" hidden>
-<div class="dash-welcome"><h3>جديد اليوم (الشريط الإخباري)</h3><p>المستجدات المنشورة هنا تظهر فورًا في الشريط الأحمر أعلى «أقسام الموقع» في الصفحة الرئيسية</p></div>
+<div class="dash-welcome"><h3>أحداث ومستجدات الموقع (الشريط المتحرك)</h3><p>المستجدات المنشورة هنا تظهر فورًا في شريط الأحداث المتحرك أسفل قسم البداية وأعلى «أقسام الموقع» في الصفحة الرئيسية</p></div>
 <form class="card pubform" id="newsForm">
 <h3 id="newsFormTitle">إضافة مستجدّ جديد</h3>
 <div class="pub-grid">
@@ -118,6 +119,11 @@
 </form>
 <div class="sec-posts-card"><div class="sec-posts-head"><h3 class="dash-title">المستجدات الحالية في الشريط</h3></div><div id="newsList"><p class="watch-loading">جارٍ تحميل المستجدات…</p></div></div>
 </div>
+<div id="dashCoversPanel" hidden>
+<div class="dash-welcome"><h3>إدارة وتغيير صور الأقسام</h3><p>ارفع صورة خاصة لكل قسم أو استبدلها، وستظهر فورًا في بطاقات «أقسام الموقع» بالصفحة الرئيسية. عند عدم الرفع تبقى الصورة الاحتياطية الأنيقة.</p></div>
+<div id="sectionCoversAdmin" class="section-covers-admin"><p class="watch-loading">جارٍ تحميل صور الأقسام…</p></div>
+<div class="err" id="coversErr" role="alert"></div><div class="ok" id="coversOk" role="status"></div>
+</div>
 <div id="dashSection" hidden>
 <div class="sec-actions"><button class="btn back-btn" id="backToDash" type="button">→ العودة إلى نظرة عامة</button></div>
 <div class="sec-head"><span class="picon" id="secIcon"></span><div><h2 id="secName"></h2><p id="secHint"></p></div></div>
@@ -126,7 +132,7 @@
 <div class="pub-grid">
 <div class="pub-field pub-full"><label for="pTitle">العنوان</label><input id="pTitle" required placeholder="عنوان المحتوى"></div>
 <div class="pub-field pub-full"><label for="pBody">النص / الوصف</label><textarea id="pBody" rows="6" placeholder="اكتب المحتوى هنا"></textarea></div>
-<div class="pub-field"><label for="pVideo">رابط فيديو يوتيوب (اختياري)</label><input id="pVideo" type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
+<div class="pub-field"><label for="pVideo">رابط الفيديو: يوتيوب أو Vimeo أو Google Drive أو MP4/WebM (اختياري)</label><input id="pVideo" type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
 <div class="pub-field"><label for="pLink">رابط إضافي (اختياري)</label><input id="pLink" type="url" placeholder="https://"></div>
 <div class="pub-field" id="categoryField" hidden><label for="pCategory">التصنيف</label><input id="pCategory" placeholder="مثال: محاضرات، خطب، دروس"></div>
 <div class="pub-field pub-full" id="thumbField" hidden><label for="pThumb">صورة واجهة الفيديو (الصورة المصغّرة)</label>
@@ -175,5 +181,5 @@
 </div>
 </main>
 <footer class="dash-footer"><small>© 2026 جميع الحقوق محفوظة — الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</small></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js?v=20261229-ticker1"></script><script src="content.js?v=newsmedia1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js?v=20261229-ticker1"></script><script src="content.js?v=events-courses1"></script>
 <script>(function(){function fixCounts(){document.querySelectorAll('#drawerList .count').forEach(function(el){var m=el.textContent.match(/\d+/);if(m&&el.textContent.trim()!==m[0]){el.textContent=m[0];el.title=m[0]+' منشور';el.setAttribute('aria-label',m[0]+' منشور')}})}var list=document.getElementById('drawerList');if(list&&window.MutationObserver){new MutationObserver(fixCounts).observe(list,{childList:true,subtree:true})}fixCounts()})();</script></body></html>

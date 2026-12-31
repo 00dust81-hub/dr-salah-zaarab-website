@@ -913,3 +913,42 @@ a.news-ticker-text:hover{color:#174d4c;text-decoration:underline}
 .news-admin-thumb{max-width:320px;margin:10px 0}
 .news-admin-thumb .news-media{max-height:180px}
 @media(max-width:640px){.news-media{border-radius:12px;max-height:300px}.news-media-wrap{margin-top:10px}}
+
+
+/* ===== Events banner, section cover images, course cards (below hero only) ===== */
+.events-banner{overflow:hidden}
+.events-banner-badge{background:linear-gradient(135deg,#174d4c,#102531);color:#fffdf8;border:1px solid rgba(200,148,77,.55)}
+.events-marquee{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(to left,transparent,#000 28px,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(to left,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.events-track{display:flex;width:max-content;animation:eventsMarquee var(--events-duration,36s) linear infinite;will-change:transform}
+.events-group{display:flex;align-items:center;flex:none}
+.events-item{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;color:#163e36;text-decoration:none;font-family:Tajawal,sans-serif;font-size:16px;line-height:1.7;padding:4px 8px}
+a.events-item:hover{color:#174d4c;text-decoration:underline}
+.events-item-badge{background:#f0f4ed;color:#174d4c;border:1px solid #dfe6e1;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:800}
+.events-sep{width:7px;height:7px;flex:none;border-radius:50%;background:#c8944d;margin:0 14px;box-shadow:0 0 0 4px rgba(200,148,77,.14)}
+.events-banner:hover .events-track,.events-banner:focus-within .events-track,.events-banner.events-paused .events-track{animation-play-state:paused}
+@keyframes eventsMarquee{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media(max-width:640px){.events-banner{flex-wrap:nowrap}.events-banner-badge{padding:7px 10px;font-size:13px}.events-item{font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){.events-track{animation:none}.events-marquee{overflow-x:auto}}
+main.sz-lower-redesign #sections .tile-cover{aspect-ratio:16/10;height:auto}
+main.sz-lower-redesign #sections .tile-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .35s ease}
+main.sz-lower-redesign #sections .tile:hover .tile-cover-img{transform:scale(1.04)}
+.section-covers-admin{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.section-cover-admin-card{background:#fffdf8;border:1px solid #dfe6e1;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.section-cover-admin-preview{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#174d4c,#102531);display:flex;align-items:center;justify-content:center;color:#e8cf9a}
+.section-cover-admin-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.section-cover-admin-fallback svg{width:54px;height:54px}
+.section-cover-admin-card h3{font-family:Amiri,serif;color:#163e36;margin:0}
+.section-cover-upload{text-align:center;cursor:pointer}
+.course-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:700px){.course-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.course-grid{grid-template-columns:repeat(3,1fr)}}
+.course-card .video-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#102531}
+.course-card .video-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.course-card:hover .video-thumb img{transform:scale(1.04)}
+.video-duration{position:absolute;inset-inline-start:10px;bottom:10px;background:rgba(16,37,49,.88);color:#fffdf8;border:1px solid rgba(200,148,77,.55);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800}
+.course-excerpt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#5f6d72;line-height:1.8;margin:0}
+.watch-player{width:100%;aspect-ratio:16/9}
+.watch-player iframe,.watch-player video{width:100%;height:100%}
+.watch-external{margin:10px 0 0}
+.watch-external-btn{display:inline-flex}
+@media(max-width:640px){.course-grid{gap:14px}.watch-actions{flex-wrap:wrap}}
