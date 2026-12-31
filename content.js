@@ -8,7 +8,7 @@ var commentCountMap={},seedingDefaults=false,seedCheckDone=false;
 function ico(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
 var SECTIONS=[
  {key:"lectures",name:"المحاضرات",hint:"انشر محاضرة بنص أو فيديو",icon:ico('<path d="M12 3v3M5 21h14M6 21v-8a6 6 0 0 1 12 0v8"/><circle cx="12" cy="10" r="2"/>')},
- {key:"sermons",name:"الخطب",hint:"انشر خطبة جمعة أو موعظة",icon:ico('<path d="M4 21h16M6 21V10l6-6 6 6v11M10 21v-6h4v6"/>')},
+ {key:"sermons",name:"الخطب",hint:"انشر خطبة جمعة أو موعظة",icon:ico('<path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>')},
  {key:"lessons",name:"الدروس والسلاسل",hint:"انشر درسًا أو سلسلة علمية",icon:ico('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>')},
  {key:"articles",name:"المقالات",hint:"انشر مقالًا جديدًا",icon:ico('<path d="M6 2h9l5 5v15H6z"/><path d="M9 12h6M9 16h6M9 8h3"/>')},
  {key:"people",name:"مقالات الناس",hint:"مقالات تظهر في الرئيسية",icon:ico('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5a3.5 3.5 0 0 1 0 6.6M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/>')},
@@ -47,13 +47,13 @@ async function fetchPosts(){
 }
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
-function arabicDate(v){try{return new Date(v).toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})}catch(e){return String(v||"")}}
-function fmtNum(n){try{return (+n||0).toLocaleString("ar-EG")}catch(e){return String(+n||0)}}
+function arabicDate(v){try{return new Date(v).toLocaleDateString("ar-EG-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}catch(e){return String(v||"")}}
+function fmtNum(n){try{return (+n||0).toLocaleString("ar-EG-u-nu-latn")}catch(e){return String(+n||0)}}
 function ytThumb(url){var id=ytId(url);return id?"https://img.youtube.com/vi/"+id+"/maxresdefault.jpg":""}
 function thumbFallback(el){if(el&&el.src.indexOf("maxresdefault")>-1)el.src=el.src.replace("maxresdefault","hqdefault")}
 function postThumb(p){return p.thumbnail||ytThumb(p.video)||articleImage(p)||""}
 var SECTION_PAGES={lectures:"lectures.html",sermons:"sermons.html",lessons:"lessons.html",articles:"articles.html",people:"articles.html",books:"books.html",fatwas:"fatwas.html",audio:"audio.html",video:"video.html",news:"news.html",photos:"photos.html",faq:"faq.html",bio:"bio.html",contact:"contact.html"};
-var SECTION_PHOTOS={bio:"https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=800&q=70",lectures:"https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=70",sermons:"https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=800&q=70",lessons:"https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=800&q=70",articles:"https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=70",books:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=70",fatwas:"https://images.unsplash.com/photo-1466442929976-97f336a657be?auto=format&fit=crop&w=800&q=70",audio:"https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=70",video:"https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=70",news:"https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=800&q=70",photos:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=70",faq:"https://images.unsplash.com/photo-1512314889357-e157c22f938d?auto=format&fit=crop&w=800&q=70"};
+var SECTION_PHOTOS={bio:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=70",lectures:"https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=70",sermons:"https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=800&q=70",lessons:"https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=800&q=70",articles:"https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=800&q=70",books:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=70",fatwas:"https://images.unsplash.com/photo-1466442929976-97f336a657be?auto=format&fit=crop&w=800&q=70",audio:"https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=70",video:"https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=70",news:"https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=800&q=70",photos:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=70",faq:"https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=800&q=70"};
 function sectionPhoto(k){return SECTION_PHOTOS[k]||SECTION_PHOTOS.news}
 function postHref(p){
  if(p.section==="articles"||p.section==="people")return articleHref(p);
@@ -154,7 +154,7 @@ var SiteStore={
 function normalizeComment(c){return{id:c.id,postId:c.post_id,name:c.author_name||c.name||c.full_name||"زائر كريم",
  body:c.body||c.content||c.text||"",userId:c.user_id||c.author_id||null,createdAt:c.created_at||""}}
 var DEFAULT_ARTICLES=[
- {id:"default-hujurat",title:"وقفات تربوية مع سورة الحجرات",cat:"تربية قرآنية",date:"29 ديسمبر 2026",image:"https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=70",body:"تأخذنا سورة الحجرات في رحلة تربوية رفيعة لبناء المجتمع المؤمن على أسس الأدب مع الله ورسوله، وحسن الظن، وإصلاح ذات البين، حتى تستقيم العلاقات وتسمو الأخلاق.\n\nتعلّمنا السورة أن الكلمة مسؤولية، وأن التثبت قبل نقل الأخبار حماية للمجتمع من الفتنة، وأن الإصلاح بين الناس عبادة عظيمة تفتح أبواب المودة وتغلق أبواب الشقاق.\n\nوفي ختام هذه الوقفات يبقى الدرس الأكبر أن تقوى الله هي ميزان التفاضل الحقيقي، وأن حسن الخلق ثمرة الإيمان الصادق في الحياة اليومية."},
+ {id:"default-hujurat",title:"وقفات تربوية مع سورة الحجرات",cat:"تربية قرآنية",date:"29 ديسمبر 2026",image:"https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=800&q=70",body:"تأخذنا سورة الحجرات في رحلة تربوية رفيعة لبناء المجتمع المؤمن على أسس الأدب مع الله ورسوله، وحسن الظن، وإصلاح ذات البين، حتى تستقيم العلاقات وتسمو الأخلاق.\n\nتعلّمنا السورة أن الكلمة مسؤولية، وأن التثبت قبل نقل الأخبار حماية للمجتمع من الفتنة، وأن الإصلاح بين الناس عبادة عظيمة تفتح أبواب المودة وتغلق أبواب الشقاق.\n\nوفي ختام هذه الوقفات يبقى الدرس الأكبر أن تقوى الله هي ميزان التفاضل الحقيقي، وأن حسن الخلق ثمرة الإيمان الصادق في الحياة اليومية."},
  {id:"default-thabat",title:"معاني الثبات والأمل في آيات القرآن الكريم",cat:"خواطر إيمانية",date:"29 ديسمبر 2026",image:"https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=800&q=70",body:"في آيات القرآن الكريم نور يهدي القلوب في أوقات الشدة، ومعانٍ عظيمة للثبات على الحق وحسن الظن بالله، تفتح للإنسان باب الأمل والطمأنينة مهما اشتدت الابتلاءات.\n\nيذكّرنا القرآن أن مع العسر يسرًا، وأن الصبر مفتاح الفرج، وأن القلوب إذا تعلقت بالله لم تنكسر أمام تقلبات الدنيا.\n\nفالثبات ليس جمودًا، بل يقين راسخ وعمل صالح ورضا بقضاء الله، والأمل وقود المؤمن في طريقه إلى ربه."}
 ];
 function articleImage(p){
@@ -164,10 +164,13 @@ function articleImage(p){
   return "";
 }
 function articleHref(a){return "articles.html?article="+encodeURIComponent(a.id)}
-function articleCard(a){
+var ARTICLE_FALLBACKS=["https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=800&q=70","https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=800&q=70","https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=800&q=70","https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=70"];
+function articleCard(a,idx){
   var eye=ico('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>');
   var href=articleHref(a);
-  var media='<span class="article-card-media"><img src="'+esc(a.image||sectionPhoto("articles"))+'" alt="'+esc(a.title)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+sectionPhoto("articles")+'\'"></span>';
+  var fallback=ARTICLE_FALLBACKS[(idx||0)%ARTICLE_FALLBACKS.length];
+  var faceCls=/التنمية البشرية/.test(a.title||"")?' class="article-focus-face"':"";
+  var media='<span class="article-card-media"><img'+faceCls+' src="'+esc(a.image||fallback)+'" alt="'+esc(a.title)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+fallback+'\'"></span>';
   return '<article class="article-card" data-article-href="'+esc(href)+'">'+media+'<span class="article-cat">'+esc(a.cat||"مقالات")+'</span>'+
    '<h3><a href="'+esc(href)+'">'+esc(a.title)+'</a></h3><p>'+esc(a.body||"")+'</p>'+
    (a.date?'<span class="article-date">'+esc(a.date)+'</span>':"")+postStats(a)+
@@ -824,15 +827,15 @@ function suggestedCard(p){
   var thumb=postThumb(p);
   return '<a class="suggested-item" href="watch.html?id='+encodeURIComponent(p.id)+'">'+
    '<span class="suggested-thumb">'+(thumb?'<img src="'+esc(thumb)+'" alt="" loading="lazy" onerror="this.onerror=null;if(this.src.indexOf(\'maxresdefault\')>-1)this.src=this.src.replace(\'maxresdefault\',\'hqdefault\');else this.src=\''+sectionPhoto("video")+'\'">':(function(){var vs=videoSource(p);return vs&&vs.kind==="video"?'<video class="video-thumb-frame" muted playsinline preload="metadata" src="'+esc(vs.src)+'#t=0.5" poster="'+esc(sectionPhoto(p.section))+'" aria-hidden="true"></video>':'<img src="'+esc(sectionPhoto(p.section))+'" alt="" loading="lazy">';})())+'</span>'+
-   '<span class="suggested-text"><b>'+esc(p.title)+'</b><small>'+fmtNum(p.views)+' مشاهدة • '+fmtNum(p.likes)+' إعجاب • '+esc(p.date)+'</small></span></a>';
+   '<span class="suggested-text"><b>'+esc(p.title)+'</b><small>'+fmtNum(p.views)+' مشاهدة • '+fmtNum(p.likes)+' إعجاب • <span class="suggested-date">'+esc(p.date)+'</span></small></span></a>';
 }
 async function renderWatch(){
   var root=document.getElementById("watchRoot");if(!root)return;
   var id=new URLSearchParams(location.search).get("id");
-  if(!id){root.innerHTML='<div class="empty elegant-empty"><p>لم تُحدَّد المادة المرئية المطلوبة.</p><div class="empty-actions"><a class="btn" href="video.html">العودة إلى المرئيات</a></div></div>';return;}
+  if(!id){root.innerHTML='<div class="empty elegant-empty"><p>لم تُحدَّد المادة المرئية المطلوبة.</p></div>';return;}
   var post=activePosts().filter(function(p){return String(p.id)===String(id)})[0]||null;
   if(!post&&sb){try{post=await SiteStore.getPost(id)}catch(e){}}
-  if(!post){root.innerHTML='<div class="empty elegant-empty"><p>المادة المرئية غير موجودة أو حُذفت.</p><div class="empty-actions"><a class="btn" href="video.html">العودة إلى المرئيات</a></div></div>';return;}
+  if(!post){root.innerHTML='<div class="empty elegant-empty"><p>المادة المرئية غير موجودة أو حُذفت.</p></div>';return;}
   watchState.post=post;
   document.title=post.title+" | الموقع الرسمي للدكتور صلاح زعرب";
   var player=playerHtml(post),source=videoSource(post);
@@ -969,7 +972,7 @@ function renderComments(){
   ["commentCount","commentsTotal"].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=fmtNum(n)});
   list.innerHTML=n?watchState.comments.map(function(c){
     var initial=(c.name||"ز").trim().charAt(0)||"ز";
-    var when=c.createdAt?new Date(c.createdAt).toLocaleString("ar-EG",{day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit"}):"";
+    var when=c.createdAt?new Date(c.createdAt).toLocaleString("ar-EG-u-nu-latn",{day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit"}):"";
     return '<article class="comment-card"><span class="comment-avatar" aria-hidden="true">'+esc(initial)+'</span>'+
      '<div><div class="comment-head"><b>'+esc(c.name)+'</b><small>'+esc(when)+'</small></div>'+
      '<p>'+esc(c.body).replace(/\n/g,"<br>")+'</p></div></article>';
@@ -1135,7 +1138,7 @@ function visualEventMedia(it){
   if(type==="video"||/\.(mp4|webm|mov)(\?|#|$)/i.test(url))return '<video src="'+esc(url)+'" autoplay muted loop playsinline preload="metadata"></video><span class="visual-event-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>';
   if(yid)return '<img src="https://img.youtube.com/vi/'+esc(yid)+'/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="visual-event-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>';
   var src=url||it.image_url||sectionPhoto("news");
-  return '<img src="'+esc(src)+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=800&q=70\'">';
+  return '<img src="'+esc(src)+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=800&q=70\'">';
 }
 function bindVisualEvents(box){
   var viewport=box.querySelector("[data-events-viewport]"),track=box.querySelector("[data-events-track]");if(!viewport||!track)return;
@@ -1170,8 +1173,11 @@ async function renderNewsTicker(){
       media_url:directVideo?p.fileUrl:(p.video||""),media_type:directVideo?"video":"",
       image_url:postThumb(p)||sectionPhoto(SECTION_COVER_PAGES[p.section]||"news")};});
   var seen={},merged=[];
-  items.concat(latest).forEach(function(it){var k=(it.text||"")+"|"+(it.link_url||"");if(it.text&&!seen[k]){seen[k]=1;merged.push(it)}});
-  if(!merged.length)merged=[{text:NEWS_DEFAULT.text,link_url:NEWS_DEFAULT.link_url,badge:"مستجدات",image_url:sectionPhoto("articles")}];
+  items.concat(latest).forEach(function(it){var k=String(it.text||"").replace(/\s+/g," ").trim();if(it.text&&!seen[k]){seen[k]=1;merged.push(it)}});
+  var fallbacks=[{text:"تصفح الكتب والمؤلفات الستة عشر",link_url:"books.html",badge:"المؤلفات",image_url:sectionPhoto("books")},
+   {text:"أحدث المقالات والكتابات العلمية",link_url:"articles.html",badge:"المقالات",image_url:sectionPhoto("articles")},
+   {text:"الدروس والسلاسل العلمية المصوّرة",link_url:"lessons.html",badge:"الدروس",image_url:sectionPhoto("lessons")}];
+  for(var fi=0;merged.length<3&&fi<fallbacks.length;fi++){if(!seen[fallbacks[fi].text]){seen[fallbacks[fi].text]=1;merged.push(fallbacks[fi])}}
   merged=merged.slice(0,10);
   var track=box.querySelector("[data-events-track]");
   function card(it,hidden){
@@ -1395,12 +1401,12 @@ function szAssistantAnswer(q){
   function find(sec){var words=n.split(/\s+/).filter(function(w){return w.length>2});
     return posts.filter(function(p){return (!sec||p.section===sec)&&words.some(function(w){return szNorm(p.title).indexOf(w)>-1})});}
   var book=SZ_BOOKS.filter(function(b){return szNorm(b).split(/\s+/).some(function(w){return w.length>3&&n.indexOf(w)>-1})})[0];
-  if(/واتس|تواصل|اتصال|رقم|هاتف/.test(n))return 'يمكنكم التواصل المباشر مع الدكتور صلاح زعرب عبر واتساب، أو من صفحة اتصل بنا.<span class="sz-assist-actions"><a class="sz-assist-btn wa" href="https://wa.me/972599624258" target="_blank" rel="noopener">واتساب المباشر</a><a class="sz-assist-btn" href="contact.html">اتصل بنا</a></span>';
+  if(/واتس|تواصل|اتصال|رقم|هاتف/.test(n))return 'يمكنكم التواصل المباشر مع الدكتور صلاح زعرب عبر واتساب، أو من صفحة اتصل بنا.<span class="sz-assist-actions"><a class="sz-assist-btn wa" href="https://wa.me/972599624258" target="_blank" rel="noopener">واتساب مباشر</a><a class="sz-assist-btn" href="contact.html">اتصل بنا</a></span>';
   if(/كتاب|كتب|مؤلف/.test(n)||book){
     var bp=find("books");
-    return (book?'من مؤلفات الدكتور صلاح زعرب كتاب «'+esc(book)+'»، وهو ضمن مؤلفاته الستة عشر. ':'للدكتور صلاح زعرب ستة عشر كتابًا ومؤلفًا في الشريعة والفكر والتربية. ')
+    return (book?'من مؤلفات الدكتور صلاح زعرب كتاب «'+esc(book)+'»، وهو ضمن مؤلفاته الستة عشر (' + SZ_BOOKS.length + ' كتابًا). ':'للدكتور صلاح زعرب ستة عشر مؤلفًا (' + SZ_BOOKS.length + ' كتابًا) في الشريعة والفكر والتربية. ')
       +'تجدون القائمة الكاملة في صفحة الكتب والمؤلفات.'+(bp.length?links(bp):"")
-      +'<span class="sz-assist-actions"><a class="sz-assist-btn" href="books.html">تصفح الكتب الستة عشر</a></span>';}
+      +'<span class="sz-assist-actions"><a class="sz-assist-btn" href="books.html">تصفح الكتب الستة عشر (' + SZ_BOOKS.length + ')</a></span>';}
   if(/فتو|حكم|يجوز|حلال|حرام/.test(n)){var fp=find("fatwas");var allF=posts.filter(function(p){return p.section==="fatwas"});
     return 'في قسم الفتاوى تجدون إجابات الدكتور صلاح زعرب عن الأسئلة الشرعية، ومنها:'+links(fp.length?fp:allF)
       +'<span class="sz-assist-actions"><a class="sz-assist-btn" href="fatwas.html">قسم الفتاوى</a><a class="sz-assist-btn wa" href="https://wa.me/972599624258" target="_blank" rel="noopener">اسأل عبر واتساب</a></span>';}
@@ -1411,12 +1417,12 @@ function szAssistantAnswer(q){
       +'<span class="sz-assist-actions"><a class="sz-assist-btn" href="lectures.html">المحاضرات</a></span>';}
   if(/مقال|كتابات|بحث|ابحاث/.test(n)){var ap=find("articles");return 'مقالات الدكتور صلاح زعرب وكتاباته العلمية في قسم المقالات، ومنها:'+links(ap.length?ap:posts.filter(function(p){return p.section==="articles"}))
       +'<span class="sz-assist-actions"><a class="sz-assist-btn" href="articles.html">المقالات</a></span>';}
-  if(/سيره|من هو|الدكتور صلاح|الشيخ/.test(n))return 'الدكتور صلاح محروس سعيد زعرب إمام وخطيب بوزارة الأوقاف والشؤون الدينية، وله ستة عشر مؤلفًا ودروس ومحاضرات وفتاوى منشورة في هذا الموقع.<span class="sz-assist-actions"><a class="sz-assist-btn" href="bio.html">السيرة الذاتية</a><a class="sz-assist-btn" href="books.html">المؤلفات</a></span>';
+  if(/سيره|من هو|الدكتور صلاح|الشيخ/.test(n))return 'الدكتور صلاح محروس سعيد زعرب إمام وخطيب بوزارة الأوقاف والشؤون الدينية، وله ستة عشر مؤلفًا (' + SZ_BOOKS.length + ' كتابًا) ودروس ومحاضرات وفتاوى منشورة في هذا الموقع.<span class="sz-assist-actions"><a class="sz-assist-btn" href="bio.html">السيرة الذاتية</a><a class="sz-assist-btn" href="books.html">المؤلفات</a></span>';
   if(/فيديو|مرئي|مشاهده|خطب/.test(n)){var vp=find("");return 'المواد المرئية والخطب والدروس المصوّرة تجدونها في قسم المرئيات، وتُشاهد داخل الموقع:'+links(vp.filter(function(p){return videoSource(p)}).length?vp.filter(function(p){return videoSource(p)}):posts.filter(function(p){return p.section==="video"&&videoSource(p)}))
       +'<span class="sz-assist-actions"><a class="sz-assist-btn" href="video.html">المرئيات</a><a class="sz-assist-btn" href="sermons.html">الخطب</a></span>';}
   var any=find("");
-  if(any.length)return 'وجدت لكم في الموقع ما يتصل بسؤالكم:'+links(any)+'<span class="sz-assist-actions"><a class="sz-assist-btn wa" href="https://wa.me/972599624258" target="_blank" rel="noopener">واتساب المباشر</a></span>';
-  return 'أهلًا بكم في الموقع الرسمي للدكتور صلاح زعرب. أستطيع إرشادكم إلى كتبه الستة عشر ودروسه ومحاضراته وفتاواه ومقالاته ومرئياته؛ اسألوني عن أيٍّ منها، أو تواصلوا مباشرة عبر واتساب.<span class="sz-assist-actions"><a class="sz-assist-btn" href="books.html">الكتب</a><a class="sz-assist-btn" href="lessons.html">الدروس</a><a class="sz-assist-btn" href="fatwas.html">الفتاوى</a><a class="sz-assist-btn wa" href="https://wa.me/972599624258" target="_blank" rel="noopener">واتساب</a></span>';
+  if(any.length)return 'وجدت لكم في الموقع ما يتصل بسؤالكم:'+links(any)+'<span class="sz-assist-actions"><a class="sz-assist-btn wa" href="https://wa.me/972599624258" target="_blank" rel="noopener">واتساب مباشر</a></span>';
+  return 'أهلًا بكم في الموقع الرسمي للدكتور صلاح زعرب. أستطيع إرشادكم إلى كتبه الستة عشر (' + SZ_BOOKS.length + ' كتابًا) ودروسه ومحاضراته وفتاواه ومقالاته ومرئياته؛ اسألوني عن أيٍّ منها، أو تواصلوا مباشرة عبر واتساب.<span class="sz-assist-actions"><a class="sz-assist-btn" href="books.html">الكتب</a><a class="sz-assist-btn" href="lessons.html">الدروس</a><a class="sz-assist-btn" href="fatwas.html">الفتاوى</a><a class="sz-assist-btn wa" href="https://wa.me/972599624258" target="_blank" rel="noopener">واتساب</a></span>';
 }
 function initAssistant(){
   if(document.getElementById("szAssistant"))return;
@@ -1432,7 +1438,8 @@ function initAssistant(){
     +'<form class="sz-assist-form" id="szAssistForm"><input id="szAssistInput" type="text" placeholder="اسألوا عن كتاب أو درس أو فتوى…" aria-label="سؤالكم للمساعد" autocomplete="off"><button type="submit" aria-label="إرسال السؤال">'+ico('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>')+'</button></form></section>';
   document.body.appendChild(wrap);
   var fab=document.getElementById("szAssistFab"),panel=document.getElementById("szAssistPanel"),msgs=document.getElementById("szAssistMsgs");
-  function add(html,who){var d=document.createElement("div");d.className="sz-assist-msg "+who;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+  function add(html,who){var d=document.createElement("div");d.className="sz-assist-msg "+who;d.innerHTML=html;msgs.appendChild(d);
+    if(who==="bot"){msgs.scrollTop=Math.max(0,d.offsetTop-12)}else{msgs.scrollTop=msgs.scrollHeight}}
   function greet(){if(!msgs.children.length)add('السلام عليكم ورحمة الله وبركاته، أهلًا بكم في الموقع الرسمي للدكتور صلاح زعرب. كيف أخدمكم اليوم؟','bot');}
   function toggle(open){panel.hidden=!open;fab.setAttribute("aria-expanded",open?"true":"false");wrap.classList.toggle("open",open);if(open){greet();var i=document.getElementById("szAssistInput");if(i)i.focus({preventScroll:true});}}
   fab.onclick=function(){toggle(panel.hidden)};

@@ -1037,3 +1037,44 @@ footer.sz-lower-redesign .sz-glass-card,footer.home-footer .sz-glass-card{margin
 @media(prefers-reduced-motion:reduce){.sz-assist-fab{transition:none}}
 
 .hero{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+
+/* ===== polish3: books marquee, assistant, sections/events/articles, watch, footer (below hero only) ===== */
+/* Books luxury infinite marquee */
+main.sz-lower-redesign #books .bookstrip{overflow:hidden;padding:14px 0 18px;scroll-snap-type:none;cursor:grab}
+main.sz-lower-redesign #books .book-track{display:flex;width:max-content;will-change:transform;transform:translate3d(0,0,0)}
+main.sz-lower-redesign #books .book-group{display:flex;gap:16px;padding-inline-end:16px;flex:none}
+main.sz-lower-redesign #books .bookcard{flex:0 0 196px;min-width:196px}
+main.sz-lower-redesign #books .sz-eye{display:none!important}
+@media(max-width:640px){
+ main.sz-lower-redesign #books .book-carousel{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}
+ main.sz-lower-redesign #books .carousel-btn{display:flex;width:40px;height:40px}
+ main.sz-lower-redesign #books .bookstrip{grid-column:2;padding-inline:0}
+ main.sz-lower-redesign #books .carousel-prev{grid-column:1}
+ main.sz-lower-redesign #books .carousel-next{grid-column:3}
+ main.sz-lower-redesign #books .bookcard{flex-basis:158px;min-width:158px}
+}
+/* Assistant chips 2 equal rows + title underline spacing */
+.sz-assist-chips{display:grid;grid-template-columns:repeat(2,1fr)}
+.sz-assist-chips button{width:100%}
+.sz-assist-head h2{padding-bottom:8px;position:relative}
+.sz-assist-head h2:after{content:"";display:block;width:54px;height:3px;margin-top:8px;border-radius:99px;background:linear-gradient(90deg,#c8944d,#f6ead9)}
+/* Events / articles framing */
+.visual-event-card img,.visual-event-card video{object-position:top center}
+.course-card .video-thumb img,.course-card .video-thumb .video-thumb-frame{object-position:top center}
+.suggested-thumb img,.suggested-thumb .video-thumb-frame{object-position:top center}
+.article-card-media img.article-focus-face{object-position:center 18%}
+/* Watch page sticky footer + vertical + sidebar */
+body.watch-page{min-height:100dvh;display:flex;flex-direction:column}
+body.watch-page .watch-main{flex:1;width:100%;box-sizing:border-box;padding-bottom:96px}
+.watch-player.vertical{max-width:420px;margin-inline:auto;aspect-ratio:9/16;max-height:none;background:#102531;overflow:hidden;border-radius:16px}
+.watch-player.vertical::before{display:none}
+.watch-player.vertical iframe,.watch-player.vertical video{width:100%;height:100%;object-fit:cover;background:#102531}
+.suggested-date{white-space:nowrap}
+/* Decorative heading lines clear of Arabic descenders */
+main.sz-lower-redesign h2{padding-bottom:10px}
+main.sz-lower-redesign h2:after{margin-top:10px}
+main.sz-lower-redesign .home-people h2:after{width:min(220px,60%)}
+/* Footer centered card, less top space */
+footer.sz-lower-redesign{padding-top:24px}
+footer.sz-lower-redesign .sz-glass-card,footer.home-footer .sz-glass-card{width:min(100%,960px);max-width:960px;margin-inline:auto;box-sizing:border-box}
+@media(prefers-reduced-motion:reduce){main.sz-lower-redesign #books .book-track{transform:none!important}}
