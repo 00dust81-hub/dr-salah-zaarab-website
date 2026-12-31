@@ -167,7 +167,7 @@ function articleHref(a){return "articles.html?article="+encodeURIComponent(a.id)
 function articleCard(a){
   var eye=ico('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>');
   var href=articleHref(a);
-  var media='<span class="article-card-media"><img src="'+esc(a.image||sectionPhoto("articles"))+'" alt="'+esc(a.title)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+url("articles")+'\'"></span>';
+  var media='<span class="article-card-media"><img src="'+esc(a.image||sectionPhoto("articles"))+'" alt="'+esc(a.title)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+sectionPhoto("articles")+'\'"></span>';
   return '<article class="article-card" data-article-href="'+esc(href)+'">'+media+'<span class="article-cat">'+esc(a.cat||"مقالات")+'</span>'+
    '<h3><a href="'+esc(href)+'">'+esc(a.title)+'</a></h3><p>'+esc(a.body||"")+'</p>'+
    (a.date?'<span class="article-date">'+esc(a.date)+'</span>':"")+postStats(a)+
@@ -328,7 +328,7 @@ function renderVideoFilters(box,allVideos){
   host.querySelectorAll("[data-vfilter]").forEach(function(b){b.onclick=function(){window.__szVideoFilter=b.getAttribute("data-vfilter");render();};});
 }
 function render(){
-  renderArticles();
+  try{renderArticles();}catch(e){}
   var posts=activePosts().filter(function(p){return p.section!=="section-covers"});applySectionCovers();
   document.querySelectorAll(".local-posts").forEach(function(box){
     var sec=box.getAttribute("data-section");
@@ -342,7 +342,7 @@ function render(){
         if(f!=="all")shown=shown.filter(function(p){return p.section===f});
         renderVideoFilters(box,allVideos);
       }else if(!mine.some(function(p){return !!videoSource(p)})){
-        shown=mine.concat(allVideos.filter(function(p){return p.section==="video"}));
+        shown=mine.concat(allVideos);
       }
       box.innerHTML=shown.map(function(p,i){return videoSource(p)?videoCard(p,i):postHtml(p)}).join("");
     }else{
@@ -808,7 +808,7 @@ function clearThumbPreview(){var pv=document.getElementById("thumbPreview");if(p
 function videoCard(p,index){
   var thumb=postThumb(p);
   var vs=videoSource(p);
-  var media=thumb?'<img src="'+esc(thumb)+'" alt="'+esc(p.title)+'" loading="lazy" onerror="this.onerror=null;if(this.src.indexOf(\'maxresdefault\')>-1)this.src=this.src.replace(\'maxresdefault\',\'hqdefault\');else this.src=\''+url("video")+'\'">'
+  var media=thumb?'<img src="'+esc(thumb)+'" alt="'+esc(p.title)+'" loading="lazy" onerror="this.onerror=null;if(this.src.indexOf(\'maxresdefault\')>-1)this.src=this.src.replace(\'maxresdefault\',\'hqdefault\');else this.src=\''+sectionPhoto("video")+'\'">'
     :(vs&&vs.kind==="video"?'<video class="video-thumb-frame" muted playsinline preload="metadata" src="'+esc(vs.src)+'#t=0.5" poster="'+esc(sectionPhoto(p.section))+'" aria-hidden="true"></video>'
     :'<img src="'+esc(sectionPhoto(p.section))+'" alt="'+esc(p.title)+'" loading="lazy">');
   var badge=p.category||(p.section==="lessons"?"درس "+fmtNum((index||0)+1):"مادة مرئية");
@@ -823,7 +823,7 @@ function videoCard(p,index){
 function suggestedCard(p){
   var thumb=postThumb(p);
   return '<a class="suggested-item" href="watch.html?id='+encodeURIComponent(p.id)+'">'+
-   '<span class="suggested-thumb">'+(thumb?'<img src="'+esc(thumb)+'" alt="" loading="lazy" onerror="this.onerror=null;if(this.src.indexOf(\'maxresdefault\')>-1)this.src=this.src.replace(\'maxresdefault\',\'hqdefault\');else this.src=\''+url("video")+'\'">':(function(){var vs=videoSource(p);return vs&&vs.kind==="video"?'<video class="video-thumb-frame" muted playsinline preload="metadata" src="'+esc(vs.src)+'#t=0.5" poster="'+esc(sectionPhoto(p.section))+'" aria-hidden="true"></video>':'<img src="'+esc(sectionPhoto(p.section))+'" alt="" loading="lazy">';})())+'</span>'+
+   '<span class="suggested-thumb">'+(thumb?'<img src="'+esc(thumb)+'" alt="" loading="lazy" onerror="this.onerror=null;if(this.src.indexOf(\'maxresdefault\')>-1)this.src=this.src.replace(\'maxresdefault\',\'hqdefault\');else this.src=\''+sectionPhoto("video")+'\'">':(function(){var vs=videoSource(p);return vs&&vs.kind==="video"?'<video class="video-thumb-frame" muted playsinline preload="metadata" src="'+esc(vs.src)+'#t=0.5" poster="'+esc(sectionPhoto(p.section))+'" aria-hidden="true"></video>':'<img src="'+esc(sectionPhoto(p.section))+'" alt="" loading="lazy">';})())+'</span>'+
    '<span class="suggested-text"><b>'+esc(p.title)+'</b><small>'+fmtNum(p.views)+' مشاهدة • '+fmtNum(p.likes)+' إعجاب • '+esc(p.date)+'</small></span></a>';
 }
 async function renderWatch(){
