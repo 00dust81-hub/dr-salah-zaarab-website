@@ -6,7 +6,7 @@
 <link rel="icon" href="icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=polish4"></head>
+<link rel="stylesheet" href="style.css?v=polish5"></head>
 <body class="dash-page">
 <header class="dash-lightbar">
 <a class="dash-brand" href="index.html"><img src="icon.webp" alt=""><span>الدكتور صلاح زعرب<small>الموقع الرسمي</small></span></a>
@@ -71,6 +71,7 @@
 </div>
 <button type="button" class="drawer-item drawer-overview active" id="dashOverview"><span class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="dtext"><b>نظرة عامة / الرئيسية</b></span></button>
 <button type="button" class="drawer-item drawer-stats-item" id="dashStatsBtn"><span class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="dtext"><b>الإحصائيات والتفاعل</b></span></button>
+<button type="button" class="drawer-item" id="dashAssistBtn"><span class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/></svg></span><span class="dtext"><b>إعدادات المساعد الذكي</b></span></button>
 <button type="button" class="drawer-item drawer-news-item" id="dashNewsBtn"><span class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><span class="dtext"><b>أحداث ومستجدات الموقع (الشريط المتحرك)</b></span><span class="news-red-badge" id="newsActiveCount" hidden>٠</span></button>
 <button type="button" class="drawer-item drawer-covers-item" id="dashCoversBtn"><span class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg></span><span class="dtext"><b>إدارة وتغيير صور الأقسام</b></span></button>
 <p class="drawer-sub">أقسام الموقع</p>
@@ -100,6 +101,15 @@
 <p class="note dash-local-note">تُحفظ المنشورات المضافة هنا في قاعدة بيانات الموقع وتظهر لجميع الزوار.</p>
 </div>
 
+<div id="dashAssistPanel" hidden><div class="dash-welcome"><h3>إعدادات المساعد الذكي</h3><p>تعديل قاعدة المعرفة والردود والأزرار السريعة دون تعديل كود</p></div>
+<form class="card pubform" id="assistForm">
+<div class="pub-field pub-full"><label for="assistGreeting">رسالة الترحيب والتعريف</label><textarea id="assistGreeting" rows="3"></textarea></div>
+<div class="pub-field pub-full"><label for="assistBooksText">نص عدد المؤلفات</label><input id="assistBooksText" type="text"></div>
+<div class="pub-field pub-full"><label for="assistChips">الأزرار السريعة (سطر لكل زر: العنوان | السؤال)</label><textarea id="assistChips" rows="5"></textarea></div>
+<div class="pub-field pub-full"><label for="assistExtra">معلومة إضافية في الرد العام</label><textarea id="assistExtra" rows="3"></textarea></div>
+<div class="err" id="assistErr" role="alert"></div><div class="ok" id="assistOk" role="status"></div>
+<button class="btn publish-btn" type="submit"><span>حفظ إعدادات المساعد</span></button></form>
+<div class="sec-posts-card"><div class="sec-posts-head"><h3 class="dash-title">الأسئلة بلا إجابة (دون بيانات شخصية)</h3></div><div id="assistUnanswered"></div></div></div>
 <div id="dashNewsPanel" hidden>
 <div class="dash-welcome"><h3>أحداث ومستجدات الموقع (الشريط المتحرك)</h3><p>المستجدات المنشورة هنا تظهر فورًا في شريط الأحداث المتحرك أسفل قسم البداية وأعلى «أقسام الموقع» في الصفحة الرئيسية</p></div>
 <form class="card pubform" id="newsForm">
@@ -181,5 +191,5 @@
 </div>
 </main>
 <footer class="dash-footer"><small>© 2026 جميع الحقوق محفوظة — الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</small></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js?v=20261229-ticker1"></script><script src="content.js?v=polish4"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js?v=20261229-ticker1"></script><script src="content.js?v=polish5"></script>
 <script>(function(){function fixCounts(){document.querySelectorAll('#drawerList .count').forEach(function(el){var m=el.textContent.match(/\d+/);if(m&&el.textContent.trim()!==m[0]){el.textContent=m[0];el.title=m[0]+' منشور';el.setAttribute('aria-label',m[0]+' منشور')}})}var list=document.getElementById('drawerList');if(list&&window.MutationObserver){new MutationObserver(fixCounts).observe(list,{childList:true,subtree:true})}fixCounts()})();</script></body></html>

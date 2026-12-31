@@ -1078,3 +1078,6 @@ main.sz-lower-redesign .home-people h2:after{width:min(220px,60%)}
 footer.sz-lower-redesign{padding-top:24px}
 footer.sz-lower-redesign .sz-glass-card,footer.home-footer .sz-glass-card{width:min(100%,960px);max-width:960px;margin-inline:auto;box-sizing:border-box}
 @media(prefers-reduced-motion:reduce){main.sz-lower-redesign #books .book-track{transform:none!important}}
+
+/* polish5-assist */
+@media(max-width:640px){.sz-assistant{left:10px;bottom:calc(10px + env(safe-area-inset-bottom))}.sz-assist-fab{padding:9px 13px;font-size:13px}.sz-assist-panel{width:min(92vw,360px);max-height:72dvh}body{padding-bottom:env(safe-area-inset-bottom)}}
