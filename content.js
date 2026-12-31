@@ -1103,30 +1103,59 @@ function newsMediaHtml(it){
   if(type==="video"||/\.(mp4|webm|mov)(\?|$)/i.test(url))return '<div class="news-media"><video src="'+esc(url)+'" controls preload="metadata" playsinline></video></div>';
   return '<div class="news-media"><img src="'+esc(url)+'" alt="صورة المستجدّ" loading="lazy"></div>';
 }
+var visualEventsState={raf:0,offset:0,paused:false,dragging:false,last:0,bound:false};
+function visualEventMedia(it){
+  var url=it.media_url||"",type=it.media_type||"",yid=ytId(url);
+  if(type==="video"||/\.(mp4|webm|mov)(\?|#|$)/i.test(url))return '<video src="'+esc(url)+'" autoplay muted loop playsinline preload="metadata"></video><span class="visual-event-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>';
+  if(yid)return '<img src="https://img.youtube.com/vi/'+esc(yid)+'/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="visual-event-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>';
+  var src=url||it.image_url||"assets/sections/news.svg";
+  return '<img src="'+esc(src)+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'assets/sections/news.svg\'">';
+}
+function bindVisualEvents(box){
+  var viewport=box.querySelector("[data-events-viewport]"),track=box.querySelector("[data-events-track]");if(!viewport||!track)return;
+  cancelAnimationFrame(visualEventsState.raf);visualEventsState.offset=0;visualEventsState.last=0;
+  var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function half(){return Math.max(1,track.scrollWidth/2)}
+  function draw(){var h=half();visualEventsState.offset=((visualEventsState.offset%h)+h)%h;track.style.transform="translate3d("+(-visualEventsState.offset)+"px,0,0)"}
+  function step(ts){if(!visualEventsState.last)visualEventsState.last=ts;var dt=Math.min(50,ts-visualEventsState.last);visualEventsState.last=ts;
+    if(!visualEventsState.paused&&!visualEventsState.dragging&&!reduced)visualEventsState.offset+=dt*0.045;draw();visualEventsState.raf=requestAnimationFrame(step)}
+  visualEventsState.raf=requestAnimationFrame(step);
+  if(visualEventsState.bound)return;visualEventsState.bound=true;
+  var resumeTimer=0,startX=0,startOffset=0,moved=false;
+  function pause(ms){visualEventsState.paused=true;clearTimeout(resumeTimer);if(ms)resumeTimer=setTimeout(function(){visualEventsState.paused=false},ms)}
+  box.addEventListener("mouseenter",function(){pause(0)});box.addEventListener("mouseleave",function(){visualEventsState.paused=false});
+  box.addEventListener("focusin",function(){pause(0)});box.addEventListener("focusout",function(){pause(1200)});
+  viewport.addEventListener("pointerdown",function(e){visualEventsState.dragging=true;moved=false;startX=e.clientX;startOffset=visualEventsState.offset;pause(0);viewport.setPointerCapture&&viewport.setPointerCapture(e.pointerId)});
+  viewport.addEventListener("pointermove",function(e){if(!visualEventsState.dragging)return;var dx=e.clientX-startX;if(Math.abs(dx)>6)moved=true;visualEventsState.offset=startOffset-dx});
+  function endDrag(){visualEventsState.dragging=false;pause(2500);setTimeout(function(){moved=false},80)}
+  viewport.addEventListener("pointerup",endDrag);viewport.addEventListener("pointercancel",endDrag);
+  viewport.addEventListener("click",function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
+  var prev=box.querySelector("[data-events-prev]"),next=box.querySelector("[data-events-next]");
+  if(prev)prev.onclick=function(){visualEventsState.offset-=320;pause(2500)};
+  if(next)next.onclick=function(){visualEventsState.offset+=320;pause(2500)};
+}
 async function renderNewsTicker(){
   var box=document.querySelector("[data-news-ticker]");if(!box)return;
   var items=[];
   if(sb){try{items=await SiteStore.listNews(true)}catch(e){}}
-  var latest=activePosts().filter(function(p){return p.section!=="section-covers"}).slice(0,6).map(function(p){return{text:p.title,link_url:postHref(p),badge:sectionName(p.section),media_url:""}});
+  var latest=activePosts().filter(function(p){return p.section!=="section-covers"}).slice(0,8).map(function(p){
+    var directVideo=/^video\//.test(p.fileType||"")||/\.(mp4|webm|mov)(\?|#|$)/i.test(p.fileUrl||"");
+    return{text:p.title,link_url:postHref(p),badge:p.category||sectionName(p.section),
+      media_url:directVideo?p.fileUrl:(p.video||""),media_type:directVideo?"video":"",
+      image_url:postThumb(p)||("assets/sections/"+(SECTION_COVER_PAGES[p.section]||"news")+".svg")};});
   var seen={},merged=[];
   items.concat(latest).forEach(function(it){var k=(it.text||"")+"|"+(it.link_url||"");if(it.text&&!seen[k]){seen[k]=1;merged.push(it)}});
-  if(!merged.length)merged=[NEWS_DEFAULT];
-  var track=box.querySelector("[data-events-track]"),mediaEl=document.querySelector("[data-news-media]");
-  function itemHtml(it,hidden){
-    var badge=it.badge?'<span class="events-item-badge">'+esc(it.badge)+'</span>':"";
-    var inner=badge+'<span>'+esc(it.text||"")+'</span>';
-    return it.link_url?'<a class="events-item" href="'+esc(it.link_url)+'"'+(hidden?' tabindex="-1" aria-hidden="true"':"")+'>'+inner+'</a>'
-      :'<span class="events-item"'+(hidden?' aria-hidden="true"':"")+'>'+inner+'</span>';
+  if(!merged.length)merged=[{text:NEWS_DEFAULT.text,link_url:NEWS_DEFAULT.link_url,badge:"مستجدات",image_url:"assets/sections/articles.svg"}];
+  merged=merged.slice(0,10);
+  var track=box.querySelector("[data-events-track]");
+  function card(it,hidden){
+    var inner=visualEventMedia(it)+'<span class="visual-event-shade"></span><span class="visual-event-copy"><small>'+esc(it.badge||"حدث")+'</small><b>'+esc(it.text||"")+'</b></span>';
+    return it.link_url?'<a class="visual-event-card" dir="rtl" href="'+esc(it.link_url)+'"'+(hidden?' tabindex="-1" aria-hidden="true"':"")+'>'+inner+'</a>'
+      :'<span class="visual-event-card" dir="rtl"'+(hidden?' aria-hidden="true"':"")+'>'+inner+'</span>';
   }
-  if(track){
-    var one=merged.map(function(it){return itemHtml(it,false)}).join('<span class="events-sep" aria-hidden="true"></span>');
-    track.innerHTML='<div class="events-group">'+one+'</div><div class="events-group" aria-hidden="true">'+merged.map(function(it){return itemHtml(it,true)}).join('<span class="events-sep" aria-hidden="true"></span>')+'</div>';
-    track.style.setProperty("--events-duration",Math.max(24,merged.length*7)+"s");
-  }
-  var firstMedia=merged.filter(function(it){return it.media_url})[0];
-  if(mediaEl){mediaEl.innerHTML=firstMedia?newsMediaHtml(firstMedia):"";mediaEl.hidden=!firstMedia;}
-  ["touchstart","pointerdown"].forEach(function(ev){box.addEventListener(ev,function(){box.classList.add("events-paused")},{passive:true})});
-  ["touchend","touchcancel","pointerup","pointercancel"].forEach(function(ev){box.addEventListener(ev,function(){setTimeout(function(){box.classList.remove("events-paused")},2500)},{passive:true})});
+  if(track){var group=merged.map(function(it){return card(it,false)}).join("");
+    track.innerHTML='<div class="visual-events-group">'+group+'</div><div class="visual-events-group" aria-hidden="true">'+merged.map(function(it){return card(it,true)}).join("")+'</div>';
+    bindVisualEvents(box);}
 }
 async function refreshNewsBadge(){
   var el=document.getElementById("newsActiveCount");if(!el||!sb)return;
@@ -1284,7 +1313,7 @@ function renderSectionCoversAdmin(){
   var keys=Object.keys(SECTION_COVER_PAGES);
   box.innerHTML=keys.map(function(key){
     var sec=SECTIONS.filter(function(x){return x.key===key})[0]||{name:key,icon:""},post=map[key],src=post?(post.thumbnail||articleImage(post)):"";
-    return '<div class="section-cover-admin-card"><div class="section-cover-admin-preview">'+(src?'<img src="'+esc(src)+'" alt="">':'<span class="section-cover-admin-fallback">'+sec.icon+'</span>')+'</div><h3>'+esc(sec.name)+'</h3><label class="btn section-cover-upload">'+(src?"استبدال الصورة":"رفع صورة القسم")+'<input type="file" accept="image/*" data-cover-file="'+key+'" hidden></label>'+(post?'<button type="button" class="del-btn" data-cover-delete="'+esc(post.id)+'">حذف الصورة والعودة للاحتياطية</button>':"")+'</div>';
+    return '<div class="section-cover-admin-card"><div class="section-cover-admin-preview"><img src="'+esc(src||("assets/sections/"+key+".svg"))+'" alt="">'+'</div><h3>'+esc(sec.name)+'</h3><label class="btn section-cover-upload">'+(src?"استبدال الصورة":"رفع صورة القسم")+'<input type="file" accept="image/*" data-cover-file="'+key+'" hidden></label>'+(post?'<button type="button" class="del-btn" data-cover-delete="'+esc(post.id)+'">حذف الصورة والعودة للاحتياطية</button>':"")+'</div>';
   }).join("");
   box.querySelectorAll("[data-cover-file]").forEach(function(input){input.addEventListener("change",async function(){
     var file=input.files&&input.files[0],key=input.getAttribute("data-cover-file");if(!file)return;
