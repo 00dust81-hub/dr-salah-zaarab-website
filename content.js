@@ -362,7 +362,7 @@ function render(){
 var currentSection=null,editingId=null;
 function showPanel(on){
   var panel=document.getElementById("panel"),form=document.getElementById("authCard");
-  if(panel)panel.classList.toggle("open",!!on);
+  if(panel){panel.classList.toggle("open",!!on);panel.hidden=!on;panel.setAttribute("aria-hidden",on?"false":"true");}
   if(form)form.style.display=on?"none":"";
   var mp=document.getElementById("memberPanel");if(mp&&on)mp.hidden=true;
   var wrap=document.getElementById("loginWrap");
@@ -560,7 +560,7 @@ function loadFavs(){
 function showMember(user,profile){
   var auth=document.getElementById("authCard"),mp=document.getElementById("memberPanel"),panel=document.getElementById("panel");
   if(auth)auth.style.display="none";
-  if(panel)panel.classList.remove("open");
+  if(panel){panel.classList.remove("open");panel.hidden=true;panel.setAttribute("aria-hidden","true");}
   if(mp)mp.hidden=false;
   document.body.classList.remove("panel-open");
   var wrap=document.getElementById("loginWrap");if(wrap)wrap.classList.remove("wide");
