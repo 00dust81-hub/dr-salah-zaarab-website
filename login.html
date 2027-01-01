@@ -6,7 +6,7 @@
 <link rel="icon" href="icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=polish5"></head>
+<link rel="stylesheet" href="style.css?v=polish7"></head>
 <body class="dash-page">
 <header class="dash-lightbar">
 <a class="dash-brand" href="index.html"><img src="icon.webp" alt=""><span>الدكتور صلاح زعرب<small>الموقع الرسمي</small></span></a>
@@ -148,6 +148,13 @@
 <div class="pub-field pub-full" id="thumbField" hidden><label for="pThumb">صورة واجهة الفيديو (الصورة المصغّرة)</label>
 <label class="file-drop thumb-drop" id="thumbDrop" for="pThumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-5 4 4 3-3 6 4"/></svg><span>ارفع صورة واجهة مخصّصة، أو اتركها فارغة لاستخراجها تلقائيًا من رابط يوتيوب</span><span class="file-preview thumb-preview" id="thumbPreview" hidden></span></label>
 <input id="pThumb" type="file" accept="image/*" hidden></div>
+<div class="pub-field pub-full book-admin-fields" id="bookFields" hidden>
+<h4>بيانات الكتاب الإلكتروني</h4>
+<div class="pub-grid">
+<div class="pub-field"><label for="pBookPdf">رفع ملف الكتاب PDF إلى التخزين (حتى 20MB)</label><input id="pBookPdf" type="file" accept="application/pdf,.pdf"></div>
+<div class="pub-field"><label for="pBookDrive">أو لصق رابط Google Drive للكتاب</label><input id="pBookDrive" type="url" placeholder="https://drive.google.com/file/d/.../view"></div>
+<div class="pub-field"><label for="pBookCover">رفع صورة غلاف الكتاب</label><input id="pBookCover" type="file" accept="image/*"></div>
+</div><p class="book-admin-note">عند رفع PDF وغلاف معًا يُحفظ الغلاف صورةً للكتاب والملف للتنزيل. رابط Drive يُستخدم زرَّ تنزيل مباشرًا.</p></div>
 <div class="pub-field pub-full"><label for="pFile">الصورة أو الملف (اختياري)</label>
 <label class="file-drop" id="fileDrop" for="pFile">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
@@ -174,13 +181,13 @@
 <div id="secPosts"></div>
 </div>
 <div id="dashStatsPanel" hidden>
-<div class="dash-welcome"><h3>الإحصائيات والتفاعل</h3><p>متابعة مشاهدات المحتوى وإعجاباته ومشاركاته وتعليقاته والمستخدمين المسجّلين</p></div>
-<div class="dash-stats stats-kpis" id="statsKpis"></div>
+<div class="dash-welcome"><h3>الإحصائيات المباشرة</h3><p>زوار الموقع الآن واليوم، وتنزيلات الكتب ومشاهداتها وإعجاباتها وتعليقاتها — تتحدث لحظيًا</p><div class="live-dot-row"><span class="live-dot" aria-hidden="true"></span><span id="statsLiveStatus">جارٍ الاتصال بالإحصائيات المباشرة…</span></div></div>
+<div class="dash-stats stats-kpis live-kpis" id="liveKpis"></div><div class="dash-stats stats-kpis" id="statsKpis"></div>
 <div class="sec-posts-card stats-card"><div class="sec-posts-head"><h3 class="dash-title">التفاعل لكل منشور</h3></div>
 <div class="stats-controls"><input id="statsSearch" type="search" placeholder="بحث بالعنوان" aria-label="بحث بالعنوان">
 <select id="statsFilter" aria-label="تصفية"><option value="all">الكل</option><option value="video">الفيديوهات</option><option value="articles">المقالات وباقي الأقسام</option></select>
-<select id="statsSort" aria-label="ترتيب"><option value="views">الأكثر مشاهدة</option><option value="likes">الأكثر إعجابًا</option><option value="comments">الأكثر تعليقًا</option><option value="newest">الأحدث</option></select></div>
-<div class="stats-table-wrap"><table class="stats-table"><thead><tr><th>المنشور</th><th>القسم</th><th>تاريخ النشر</th><th>المشاهدات</th><th>الإعجابات</th><th>المشاركات</th><th>التعليقات</th><th>إجراءات</th></tr></thead><tbody id="statsRows"></tbody></table></div>
+<select id="statsSort" aria-label="ترتيب"><option value="views">الأكثر مشاهدة</option><option value="likes">الأكثر إعجابًا</option><option value="comments">الأكثر تعليقًا</option><option value="downloads">الأكثر تنزيلًا</option><option value="newest">الأحدث</option></select></div>
+<div class="stats-table-wrap"><table class="stats-table"><thead><tr><th>المنشور</th><th>القسم</th><th>تاريخ النشر</th><th>المشاهدات</th><th>التنزيلات</th><th>الإعجابات</th><th>المشاركات</th><th>التعليقات</th><th>إجراءات</th></tr></thead><tbody id="statsRows"></tbody></table></div>
 <div id="statsComments"></div></div>
 <div class="sec-posts-card stats-card"><div class="sec-posts-head"><h3 class="dash-title">المستخدمون المسجّلون</h3></div>
 <div class="stats-table-wrap"><table class="stats-table"><thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>تاريخ التسجيل</th><th>التعليقات</th><th>الإعجابات</th></tr></thead><tbody id="statsUsers"></tbody></table></div></div>
@@ -191,5 +198,5 @@
 </div>
 </main>
 <footer class="dash-footer"><small>© 2026 جميع الحقوق محفوظة — الموقع الرسمي للدكتور صلاح محروس سعيد زعرب</small></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js?v=20261229-ticker1"></script><script src="content.js?v=polish5"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-client.js?v=20261229-ticker1"></script><script src="content.js?v=polish7"></script>
 <script>(function(){function fixCounts(){document.querySelectorAll('#drawerList .count').forEach(function(el){var m=el.textContent.match(/\d+/);if(m&&el.textContent.trim()!==m[0]){el.textContent=m[0];el.title=m[0]+' منشور';el.setAttribute('aria-label',m[0]+' منشور')}})}var list=document.getElementById('drawerList');if(list&&window.MutationObserver){new MutationObserver(fixCounts).observe(list,{childList:true,subtree:true})}fixCounts()})();</script></body></html>

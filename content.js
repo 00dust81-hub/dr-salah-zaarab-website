@@ -33,7 +33,7 @@ function normalizePost(p){
   link:p.link_url||p.link||"",fileUrl:p.file_url||"",fileData:p.fileData||"",fileName:p.file_name||p.fileName||"",
   fileType:p.file_type||"",authorId:p.author_id||null,
   thumbnail:p.thumbnail_url||p.thumbnail||"",category:p.category||"",
-  views:+p.views||0,likes:+p.likes||0,shares:+p.shares||0,createdAt:p.created_at||"",
+  views:+p.views||0,likes:+p.likes||0,shares:+p.shares||0,downloads:+p.downloads||0,createdAt:p.created_at||"",
   date:p.created_at?arabicDate(p.created_at):(p.date||"")};
 }
 async function fetchPosts(){
@@ -63,19 +63,65 @@ function postHref(p){
  if(videoSource(p))return "watch.html?id="+encodeURIComponent(p.id);
  return "post.html?id="+encodeURIComponent(p.id);
 }
+
+var SZ_BOOK_CATALOG=[
+["الكافية في إتقان سورة الفاتحة","7476bb18-3c85-492b-b9fa-d7c1d88ea86e"],["الوصايا التسع في سورة الحجرات","e04ee7b5-d87b-466b-8206-35a6fe15fa0e"],
+["يوميات نازح","349fdf33-c542-48a4-8235-8056c3ee58e8"],["رسائل من آيات القرآن","3f0cb795-3fc8-4f88-af2b-ff4c78137594"],
+["فإنك بأعيننا","8fd2a27f-84c9-4fce-8636-ce93420dcf3e"],["رسائل إلى المشتاقين","49fbe65a-a18c-40b4-bb07-2de6553642bd"],
+["برنامج تصحيح مفاهيم","88a3e752-a626-44f1-82c0-f68df830e5cc"],["نفي الولاء وفضح البلاء","fc0583ca-c8b0-49ca-941d-bc594d5bb96b"],
+["القاعدة القرآنية","2c1debd6-a3cd-43c9-9df6-59ce719f1106"],["تحفة الفرقان","6acd6d40-1431-4c70-a96a-ca8009802c1d"],
+["أسرار التواصل وقوة الاتصال","fe475425-1ec0-411e-96d4-922f293ccc4e"],["الاحتجاج السلمي ومشروعيته في الفقه الإسلامي","book-12"],
+["سورة يوسف عليه السلام من الكيد إلى المجد","ee661387-d48a-4c80-9f58-eda625b1a1f8"],["الكون كله يسبح بحمد الله","cd44e01f-3244-4924-9b3e-36296663d857"],
+["ابدأ من الصفر واهتم ببناء نفسك","81e057f1-b8fd-49fd-98f2-297820501cd9"],["وجدت نفسي","71c2a08c-ae47-4ab0-aca8-93d8b66b4aee"],
+["ماذا لو كانت هذه آخر صلاة لك","f53f03c5-6536-40e6-956f-cf8b4a1307a3"],["ملاحم غزة ونهاية إسرائيل","c409dac4-0aae-4b41-9b68-4e8c150ede51"],
+["مقبرة القرارات الصغيرة","54eeca38-0ae7-4c34-92c0-173568ba6ce9"]];
+function driveDownloadUrl(url){
+ var m=String(url||"").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*id=)([A-Za-z0-9_-]+)/);
+ return m?"https://drive.google.com/uc?export=download&id="+m[1]:"";
+}
+function bookDownloadUrl(p){
+ var drive=driveDownloadUrl(p.link)||driveDownloadUrl(p.fileUrl);
+ if(drive)return drive;
+ if(p.fileUrl&&(/pdf/i.test(p.fileType||"")||/\.pdf(\?|#|$)/i.test(p.fileUrl)))return p.fileUrl;
+ if(p.link&&/\.pdf(\?|#|$)/i.test(p.link))return p.link;
+ return "";
+}
+function bookCoverUrl(p){return p.thumbnail||articleImage(p)||""}
+function syntheticBook(id){
+ var i=SZ_BOOK_CATALOG.findIndex(function(b){return b[1]===String(id)});
+ if(i<0)return null;
+ return {id:id,section:"books",title:SZ_BOOK_CATALOG[i][0],body:"من مؤلفات الدكتور صلاح محروس سعيد زعرب العلمية. تُرفع النسخة الإلكترونية من هذا الكتاب قريبًا بإذن الله، ويمكن طلب الكتاب عبر واتساب إلى حين رفعها.",
+  video:"",link:"",fileUrl:"",fileData:"",fileName:"",fileType:"",thumbnail:"",category:"الكتب والمؤلفات",views:0,likes:0,shares:0,downloads:0,date:"",createdAt:""};
+}
+function bookDownloadHtml(p){
+ var url=bookDownloadUrl(p);
+ var dlIco=ico('<path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/>');
+ if(url)return '<p class="book-download-row"><a class="book-download-btn" href="'+esc(url)+'" target="_blank" rel="noopener" data-book-download="'+esc(p.id)+'">'+dlIco+'<span>تنزيل الكتاب (PDF)</span></a>'+
+  '<span class="book-download-count">'+fmtNum(p.downloads||0)+' تنزيل</span></p>';
+ var wa="https://wa.me/972599624258?text="+encodeURIComponent("السلام عليكم، أطلب كتاب «"+p.title+"» للدكتور صلاح زعرب");
+ return '<div class="book-pending"><span class="book-pending-badge">قيد رفع النسخة الإلكترونية</span>'+
+  '<a class="book-wa-btn" href="'+esc(wa)+'" target="_blank" rel="noopener">طلب الكتاب عبر واتساب</a></div>';
+}
+function bookCoverHtml(p){
+ var cover=bookCoverUrl(p);
+ if(cover)return '<figure class="book-cover"><img src="'+esc(cover)+'" alt="غلاف كتاب '+esc(p.title)+'" loading="eager"></figure>';
+ return '<div class="book-cover book-cover-default" role="img" aria-label="غلاف كتاب '+esc(p.title)+'"><span class="book-cover-orn" aria-hidden="true">'+ico('<path d="M5 3h13a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2zM5 19a2 2 0 0 1 2-2h12"/>')+'</span><b>'+esc(p.title)+'</b><small>د. صلاح زعرب</small></div>';
+}
 function isRealPost(p){return !!p&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(p.id||""))}
 var STAT_ICONS={
  views:ico('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>'),
  likes:ico('<path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z"/>'),
  shares:ico('<circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5.5" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8l6.6-4M8.2 13.2l6.6 4"/>'),
- comments:ico('<path d="M4 5h16v11H9l-5 4z"/>')};
+ comments:ico('<path d="M4 5h16v11H9l-5 4z"/>'),
+ downloads:ico('<path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/>')};
 function postStats(p){
  var cc=isRealPost(p)?(commentCountMap[p.id]||0):0;
  return '<div class="post-stats" aria-label="إحصائيات التفاعل مع المنشور">'+
   '<span title="المشاهدات">'+STAT_ICONS.views+'<b>'+fmtNum(p.views)+'</b></span>'+
   '<span title="الإعجاب">'+STAT_ICONS.likes+'<b>'+fmtNum(p.likes)+'</b></span>'+
   '<span title="المشاركات">'+STAT_ICONS.shares+'<b>'+fmtNum(p.shares)+'</b></span>'+
-  '<span title="التعليقات">'+STAT_ICONS.comments+'<b>'+fmtNum(cc)+'</b></span></div>';
+  '<span title="التعليقات">'+STAT_ICONS.comments+'<b>'+fmtNum(cc)+'</b></span>'+
+  (p.section==="books"?'<span title="التنزيلات">'+STAT_ICONS.downloads+'<b>'+fmtNum(p.downloads||0)+'</b></span>':"")+'</div>';
 }
 function readerInteractionHtml(p){
  return '<div class="watch-bar reader-bar"><div class="watch-meta">'+
@@ -119,6 +165,13 @@ var SiteStore={
     throw last;},
   incrementViews(id){return this.rpc("increment_post_views",id)},
   incrementShares(id){return this.rpc("increment_post_shares",id)},
+  incrementDownloads(id){return this.rpc("increment_post_downloads",id)},
+  async trackEvent(eventType,postId){
+    var row={page_path:location.pathname.split("/").pop()||"index.html",session_id:szSessionId(),event_type:eventType||"page_view"};
+    if(postId&&isRealPost({id:postId}))row.post_id=postId;
+    var r=await sb.from("page_views").insert(row);if(r.error)throw r.error;return true;},
+  async pageViews(){var r=await sb.from("page_views").select("session_id,event_type,post_id,page_path,created_at").order("created_at",{ascending:false}).limit(10000);
+    if(r.error)throw r.error;return r.data||[]},
   toggleLike(id){return this.rpc("toggle_post_like",id)},
   async listComments(postId){var r=await sb.from("comments").select("*").eq("post_id",postId).order("created_at",{ascending:false});
     if(r.error)throw r.error;return (r.data||[]).map(normalizeComment)},
@@ -442,6 +495,7 @@ function openSection(key){
   var np2=document.getElementById("dashNewsPanel");if(np2)np2.hidden=true;newsOpen=false;var cp=document.getElementById("dashCoversPanel");if(cp)cp.hidden=true;coversOpen=false;
   var tf=document.getElementById("thumbField"),cf=document.getElementById("categoryField");
   if(tf)tf.hidden=!(s.key==="video"||s.key==="lessons"||s.key==="lectures");if(cf)cf.hidden=!(s.key==="video"||s.key==="lessons"||s.key==="lectures");
+  var bf=document.getElementById("bookFields");if(bf)bf.hidden=s.key!=="books";
   document.getElementById("secIcon").innerHTML=s.icon;
   document.getElementById("secName").textContent=s.name;
   document.getElementById("secHint").textContent=s.hint+"، ويظهر المنشور في صفحة «"+s.name+"» لجميع زوار الموقع";
@@ -506,6 +560,7 @@ function renderSecPosts(){
       document.getElementById("pBody").value=post.body||"";
       document.getElementById("pVideo").value=post.video||"";
       document.getElementById("pLink").value=post.link||"";
+      var bd=document.getElementById("pBookDrive");if(bd)bd.value=(post.link&&/drive\.google\.com/.test(post.link))?post.link:"";
       var pc=document.getElementById("pCategory");if(pc)pc.value=post.category||"";
       clearThumbPreview();
       var tp0=document.getElementById("thumbPreview");
@@ -628,6 +683,7 @@ async function initAuth(){
   });
 }
 document.addEventListener("DOMContentLoaded",function(){
+  initAnalytics();
   render();
   initSiteDrawer();initBackTop();
   fetchPosts();
@@ -781,6 +837,26 @@ document.addEventListener("DOMContentLoaded",function(){
       }else if(currentSection.key==="video"&&!data.thumbnail_url){
         data.thumbnail_url=ytThumb(data.video_url)||null;
       }
+      if(currentSection.key==="books"){
+        var driveEl=document.getElementById("pBookDrive");
+        var driveVal=driveEl?driveEl.value.trim():"";
+        if(driveVal)data.link_url=driveVal;
+        var coverEl=document.getElementById("pBookCover");
+        var coverFile=coverEl&&coverEl.files&&coverEl.files[0];
+        if(coverFile){
+          if(!/^image\//.test(coverFile.type))throw new Error("invalid cover");
+          if(coverFile.size>MAX_FILE)throw new Error("cover too large");
+          data.thumbnail_url=await SiteStore.upload(coverFile,"books/covers");
+        }
+        var pdfEl=document.getElementById("pBookPdf");
+        var pdfFile=pdfEl&&pdfEl.files&&pdfEl.files[0];
+        if(pdfFile){
+          if(!/pdf/i.test(pdfFile.type)&&!/\.pdf$/i.test(pdfFile.name))throw new Error("invalid pdf");
+          if(pdfFile.size>MAX_FILE)throw new Error("pdf too large");
+          data.file_url=await SiteStore.upload(pdfFile,"books/pdf");
+          data.file_name=pdfFile.name;data.file_type="application/pdf";
+        }
+      }
       if(file){
         var ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"")||"bin";
         var path=currentSection.key+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,10)+"."+ext;
@@ -810,7 +886,7 @@ document.addEventListener("DOMContentLoaded",function(){
 });
 
 /* ---------- Video system, watch page, statistics ---------- */
-var statsOpen=false,statsData={comments:[],profiles:[],likes:[]},watchState={post:null,comments:[],liked:false};
+var statsOpen=false,statsData={comments:[],profiles:[],likes:[],pageViews:[],pageViewsReady:false},statsChannel=null,statsTimer=null,statsRefreshQueued=false,watchState={post:null,comments:[],liked:false};
 function clearThumbPreview(){var pv=document.getElementById("thumbPreview");if(pv){pv.hidden=true;pv.innerHTML=""}
   var ti=document.getElementById("pThumb");if(ti)ti.value="";}
 function videoCard(p,index){
@@ -991,12 +1067,47 @@ function renderComments(){
   }).join(""):'<p class="watch-empty-side">لا توجد تعليقات بعد، كن أول من يعلّق بكلمة طيبة.</p>';
 }
 /* ---------- Generic post reader (all sections) ---------- */
+
+function szSessionId(){
+ try{var k="sz_session_id",v=sessionStorage.getItem(k);
+  if(!v){v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"s-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);sessionStorage.setItem(k,v);}
+  return v;}catch(e){return "s-anon";}
+}
+async function countBookDownload(post){
+ if(!sb||!isRealPost(post))return;
+ try{await SiteStore.incrementDownloads(post.id);post.downloads=(post.downloads||0)+1;}
+ catch(e){try{await SiteStore.trackEvent("download",post.id);}catch(x){}}
+ var el=document.querySelector(".book-download-count");
+ if(el)el.textContent=fmtNum(post.downloads||0)+" تنزيل";
+}
+var szPresenceChannel=null,szOnlineCount=0;
+function initAnalytics(){
+ if(!sb||window.__szAnalytics)return;window.__szAnalytics=true;
+ try{
+  var page=location.pathname.split("/").pop()||"index.html";
+  var id=new URLSearchParams(location.search).get("id");
+  var key="sz_pv_"+page+"_"+(id||"");
+  var last=+(sessionStorage.getItem(key)||0);
+  if(Date.now()-last>30000){sessionStorage.setItem(key,String(Date.now()));
+    SiteStore.trackEvent("page_view",id).catch(function(){});}
+ }catch(e){}
+ try{
+  szPresenceChannel=sb.channel("site-presence",{config:{presence:{key:szSessionId()}}});
+  szPresenceChannel.on("presence",{event:"sync"},function(){
+    try{szOnlineCount=Object.keys(szPresenceChannel.presenceState()).length;}catch(e){}
+    var el=document.getElementById("liveOnline");if(el)el.textContent=fmtNum(szOnlineCount);
+  }).subscribe(function(status){
+    if(status==="SUBSCRIBED")szPresenceChannel.track({page:location.pathname,at:new Date().toISOString()});
+  });
+ }catch(e){}
+}
 async function renderPostReader(){
   var root=document.getElementById("postRoot");if(!root)return;
   var id=new URLSearchParams(location.search).get("id");
   if(!id){root.innerHTML='<div class="empty elegant-empty"><p>لم يُحدَّد المنشور المطلوب.</p><div class="empty-actions"><a class="btn" href="index.html">العودة إلى الرئيسية</a></div></div>';return;}
   var post=activePosts().filter(function(p){return String(p.id)===String(id)})[0]||null;
   if(!post&&sb&&isRealPost({id:id})){try{post=await SiteStore.getPost(id)}catch(e){}}
+  if(!post)post=syntheticBook(id);
   if(!post){
     root.innerHTML=sb&&!remoteLoaded?'<div class="watch-loading">جارٍ تحميل المنشور…</div>'
       :'<div class="empty elegant-empty"><p>المنشور غير موجود أو حُذف.</p><div class="empty-actions"><a class="btn" href="index.html">العودة إلى الرئيسية</a></div></div>';
@@ -1009,6 +1120,16 @@ async function renderPostReader(){
   var secPage=SECTION_PAGES[post.section]||"index.html";
   var back=document.getElementById("postBack");
   if(back){back.href=secPage;back.innerHTML='<span aria-hidden="true">→</span> العودة إلى '+esc(sectionName(post.section));}
+  if(post.section==="books"){
+    root.innerHTML='<article class="article-full post-full book-full"><span class="article-cat">الكتب والمؤلفات</span>'+
+     '<div class="book-layout">'+bookCoverHtml(post)+'<div class="book-main"><h1>'+esc(post.title)+'</h1>'+
+     (post.body?'<div class="article-full-body book-body">'+esc(post.body).replace(/\n/g,"<br>")+'</div>':"")+
+     bookDownloadHtml(post)+'</div></div>'+
+     '<div class="reader-interaction">'+readerInteractionHtml(post)+commentsHtml()+'</div></article>';
+    root.querySelectorAll("[data-book-download]").forEach(function(a){
+      a.addEventListener("click",function(){countBookDownload(post);});});
+    bindWatch(post);loadWatchComments(post);countWatchView(post);return;
+  }
   var img=articleImage(post);
   var media="";
   if(videoSource(post))media='<div class="watch-player post-player">'+playerHtml(post)+'</div>';
@@ -1058,18 +1179,62 @@ async function openStats(){hideCoversPanel();hideAssistAdmin();var sp0=document.
   var np3=document.getElementById("dashNewsPanel");if(np3)np3.hidden=true;newsOpen=false;
   var t=document.getElementById("dashTitle");if(t)t.textContent="الإحصائيات والتفاعل";
   buildDrawer();window.scrollTo({top:0});renderStats();
+
+  await refreshStatsData();
+  startStatsRealtime();
+}
+async function refreshStatsData(){
   if(sb){
     try{statsData.comments=await SiteStore.allComments();}catch(e){statsData.comments=[];}
     try{statsData.profiles=await SiteStore.profiles();}catch(e){statsData.profiles=[];}
     try{statsData.likes=await SiteStore.likes();}catch(e){statsData.likes=[];}
+    try{statsData.pageViews=await SiteStore.pageViews();statsData.pageViewsReady=true;}
+    catch(e){statsData.pageViews=[];statsData.pageViewsReady=false;}
+    try{await fetchPosts();}catch(e){}
   }
   renderStats();
+}
+function queueStatsRefresh(){
+  if(statsRefreshQueued||!statsOpen)return;statsRefreshQueued=true;
+  setTimeout(async function(){statsRefreshQueued=false;if(statsOpen)await refreshStatsData();},800);
+}
+function startStatsRealtime(){
+  var status=document.getElementById("statsLiveStatus");
+  if(!sb){if(status)status.textContent="تعذّر الاتصال بقاعدة البيانات";return;}
+  if(status)status.textContent=statsData.pageViewsReady?"متصل — تتحدث الإحصائيات لحظيًا":"متصل جزئيًا — فعّل جدول page_views في Supabase لتتبع الزوار";
+  if(!statsChannel){
+    try{
+      statsChannel=sb.channel("admin-live-stats")
+       .on("postgres_changes",{event:"*",schema:"public",table:"posts"},queueStatsRefresh)
+       .on("postgres_changes",{event:"*",schema:"public",table:"comments"},queueStatsRefresh)
+       .on("postgres_changes",{event:"*",schema:"public",table:"page_views"},queueStatsRefresh)
+       .subscribe(function(st){
+         var el=document.getElementById("statsLiveStatus");
+         if(el&&st==="SUBSCRIBED"&&statsData.pageViewsReady)el.textContent="متصل — تتحدث الإحصائيات لحظيًا";
+       });
+    }catch(e){}
+  }
+  if(statsTimer)clearInterval(statsTimer);
+  statsTimer=setInterval(function(){if(statsOpen)refreshStatsData();},10000);
 }
 function commentCounts(){var c={};(statsData.comments||[]).forEach(function(x){var id=x.post_id||x.postId;c[id]=(c[id]||0)+1});return c}
 function renderStats(){
   var posts=activePosts(),cc=commentCounts();
-  var totals={views:0,likes:0,shares:0};
-  posts.forEach(function(p){totals.views+=p.views||0;totals.likes+=p.likes||0;totals.shares+=p.shares||0});
+  var totals={views:0,likes:0,shares:0,downloads:0};
+  posts.forEach(function(p){totals.views+=p.views||0;totals.likes+=p.likes||0;totals.shares+=p.shares||0;totals.downloads+=p.downloads||0});
+  var pv=(statsData.pageViews||[]).filter(function(x){return !x.event_type||x.event_type==="page_view"});
+  var dlEvents=(statsData.pageViews||[]).filter(function(x){return x.event_type==="download"}).length;
+  if(!totals.downloads&&dlEvents)totals.downloads=dlEvents;
+  var today=new Date().toDateString();
+  var allVisitors={},todayVisitors={};
+  pv.forEach(function(x){if(x.session_id){allVisitors[x.session_id]=1;
+    if(new Date(x.created_at).toDateString()===today)todayVisitors[x.session_id]=1;}});
+  var live=document.getElementById("liveKpis");
+  if(live)live.innerHTML=
+    [["إجمالي الزوار",Object.keys(allVisitors).length],["زوار اليوم",Object.keys(todayVisitors).length],
+     ["المتواجدون الآن",szOnlineCount,"liveOnline"],["إجمالي تنزيلات الكتب",totals.downloads],
+     ["إجمالي الإعجابات",totals.likes],["إجمالي التعليقات",(statsData.comments||[]).length]]
+    .map(function(k){return '<div class="stat live-stat"><b'+(k[2]?' id="'+k[2]+'"':"")+'>'+fmtNum(k[1])+'</b><span>'+k[0]+'</span></div>'}).join("");
   var kpis=document.getElementById("statsKpis");
   if(kpis)kpis.innerHTML=
     [["إجمالي المشاهدات",totals.views,'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>'],
@@ -1088,6 +1253,7 @@ function renderStats(){
     return true;});
   rows.sort(function(a,b){
     if(sort==="likes")return (b.likes||0)-(a.likes||0);
+    if(sort==="downloads")return (b.downloads||0)-(a.downloads||0);
     if(sort==="comments")return (cc[b.id]||0)-(cc[a.id]||0);
     if(sort==="newest")return String(b.createdAt||"").localeCompare(String(a.createdAt||""));
     return (b.views||0)-(a.views||0);});
@@ -1096,10 +1262,10 @@ function renderStats(){
     var thumb=postThumb(p);
     return '<tr><td><span class="stats-post">'+(thumb?'<img src="'+esc(thumb)+'" alt="" loading="lazy">':'<span class="stats-thumb-decor">'+ico('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>')+'</span>')+
      '<b>'+esc(p.title)+'</b></span></td><td>'+esc(sectionName(p.section))+'</td><td>'+esc(p.date)+'</td>'+
-     '<td>'+fmtNum(p.views)+'</td><td>'+fmtNum(p.likes)+'</td><td>'+fmtNum(p.shares)+'</td><td>'+fmtNum(cc[p.id]||0)+'</td>'+
+     '<td>'+fmtNum(p.views)+'</td><td>'+fmtNum(p.downloads||0)+'</td><td>'+fmtNum(p.likes)+'</td><td>'+fmtNum(p.shares)+'</td><td>'+fmtNum(cc[p.id]||0)+'</td>'+
      '<td><span class="stats-actions"><a class="edit-btn" href="'+esc(postPreviewHref(p))+'" target="_blank" rel="noopener">معاينة</a>'+
      '<button type="button" class="edit-btn" data-manage-comments="'+esc(p.id)+'">إدارة التعليقات</button></span></td></tr>';
-  }).join(""):'<tr><td colspan="8">لا توجد منشورات مطابقة.</td></tr>';
+  }).join(""):'<tr><td colspan="9">لا توجد منشورات مطابقة.</td></tr>';
   if(tb)tb.querySelectorAll("[data-manage-comments]").forEach(function(b){
     b.onclick=function(){renderStatsComments(b.getAttribute("data-manage-comments"))};});
   var uc={},ul={};
