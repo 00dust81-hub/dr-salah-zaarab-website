@@ -88,7 +88,7 @@ var SZ_PROPHET_BOOKS=[
 ["حجة الوداع ووصايا النبي ﷺ","https://muse.ai/files/1462244040316344/2418026402334041/fy4dkfkr5p1fhjtrwlavz8s4/10-prophet-stories-ai.pdf"]];
 function prophetBook(id){var m=String(id).match(/^prophet-(\d+)$/);if(!m)return null;var b=SZ_PROPHET_BOOKS[+m[1]-1];if(!b)return null;return{id:id,section:"books",title:b[0],body:"من سلسلة قصص الرسول ﷺ التعليمية، كتاب مصوّر من 30 صفحة، كل صفحة فيها صورة وكلام تعليمي ودروس وأنشطة.",video:"",link:b[1],fileUrl:"",fileData:"",fileName:"",fileType:"application/pdf",thumbnail:"",category:"قصص الرسول ﷺ",views:0,likes:0,shares:0,downloads:0,date:"",createdAt:""}}
 function introPdfButton(p){return '<a class="book-download-btn" href="#" data-intro-pdf="'+esc(p.id)+'">'+ico('<path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/>')+'<span>تنزيل الكتاب (PDF)</span></a>'}
-function bindIntroPdfs(root){(root||document).querySelectorAll("[data-intro-pdf]").forEach(function(a){if(a.dataset.bound)return;a.dataset.bound="1";a.addEventListener("click",function(e){e.preventDefault();var id=a.getAttribute("data-intro-pdf");function go(){var d=(window.SZ_BOOK_INTRO_PDFS||{})[id];if(!d)return;var bin=atob(d.b64),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var u=URL.createObjectURL(new Blob([arr],{type:"application/pdf"}));var l=document.createElement("a");l.href=u;l.download=d.name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}if(window.SZ_BOOK_INTRO_PDFS)go();else{var sc=document.createElement("script");sc.src="assets/book-intro-pdfs.js?v=polish10";sc.onload=go;document.body.appendChild(sc)}})})}
+function bindIntroPdfs(root){(root||document).querySelectorAll("[data-intro-pdf]").forEach(function(a){if(a.dataset.bound)return;a.dataset.bound="1";a.addEventListener("click",function(e){e.preventDefault();var id=a.getAttribute("data-intro-pdf");function go(){var d=(window.SZ_BOOK_INTRO_PDFS||{})[id];if(!d)return;var bin=atob(d.b64),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var u=URL.createObjectURL(new Blob([arr],{type:"application/pdf"}));var l=document.createElement("a");l.href=u;l.download=d.name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}if(window.SZ_BOOK_INTRO_PDFS)go();else{var sc=document.createElement("script");sc.src="assets/book-intro-pdfs.js?v=polish11";sc.onload=go;document.body.appendChild(sc)}})})}
 function driveDownloadUrl(url){
  var m=String(url||"").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*id=)([A-Za-z0-9_-]+)/);
  return m?"https://drive.google.com/uc?export=download&id="+m[1]:"";
@@ -1017,7 +1017,7 @@ async function renderWatch(){
   if(!post&&sb){try{post=await SiteStore.getPost(id)}catch(e){}}
   if(!post){root.innerHTML='<div class="empty elegant-empty"><p>المادة المرئية غير موجودة أو حُذفت.</p></div>';return;}
   watchState.post=post;
-  document.title=post.title+" | الموقع الرسمي للدكتور صلاح زعرب";
+  document.title=post.title+" | موقع د. صلاح زعرب";updatePostSeo(post);
   var player=playerHtml(post),source=videoSource(post);setSeo(post.title+" | موقع د. صلاح زعرب",String(post.body||post.title).slice(0,160),"https://salahzarab.com/watch.html?id="+encodeURIComponent(post.id),"video.other",{"@context":"https://schema.org","@type":"VideoObject",name:post.title,description:String(post.body||post.title).slice(0,300),uploadDate:post.createdAt||undefined,thumbnailUrl:postThumb(post)||undefined,author:{"@type":"Person",name:"د. صلاح زعرب"}});
   var others=activePosts().filter(function(p){return videoSource(p)&&String(p.id)!==String(post.id)});
   var longBody=(post.body||"").length>280;
@@ -1202,6 +1202,7 @@ function initAnalytics(){
   });
  }catch(e){}
 }
+function updatePostSeo(post){try{var desc=String(post.body||post.title).replace(/\s+/g," ").slice(0,160);var url="https://salahzarab.com/post.html?id="+encodeURIComponent(post.id);function set(sel,attr,val){var e=document.querySelector(sel);if(e)e.setAttribute(attr,val)}set('meta[name="description"]',"content",desc);set('meta[property="og:title"]',"content",post.title+" | موقع د. صلاح زعرب");set('meta[property="og:description"]',"content",desc);set('meta[property="og:url"]',"content",url);set('link[rel="canonical"]',"href",url);var old=document.getElementById("postSchema");if(old)old.remove();var sc=document.createElement("script");sc.type="application/ld+json";sc.id="postSchema";sc.textContent=JSON.stringify({"@context":"https://schema.org","@type":post.section==="books"?"Book":"Article","name":post.title,"description":desc,"url":url,"inLanguage":"ar","author":{"@type":"Person","name":"د. صلاح زعرب","url":"https://salahzarab.com/bio.html"}});document.head.appendChild(sc)}catch(e){}}
 async function renderPostReader(){
   var root=document.getElementById("postRoot");if(!root)return;
   var id=new URLSearchParams(location.search).get("id");
@@ -1217,7 +1218,7 @@ async function renderPostReader(){
   if(videoSource(post)&&(post.section==="video"||post.section==="lessons"||post.section==="lectures")){location.replace("watch.html?id="+encodeURIComponent(post.id));return;}
   if(post.section==="articles"||post.section==="people"){location.replace("articles.html?article="+encodeURIComponent(post.id));return;}
   watchState.post=post;watchState.liked=false;
-  document.title=post.title+" | الموقع الرسمي للدكتور صلاح زعرب";
+  document.title=post.title+" | موقع د. صلاح زعرب";updatePostSeo(post);
   var secPage=SECTION_PAGES[post.section]||"index.html";
   var back=document.getElementById("postBack");
   if(back){back.href=secPage;back.innerHTML='<span aria-hidden="true">→</span> العودة إلى '+esc(sectionName(post.section));}
