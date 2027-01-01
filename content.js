@@ -99,7 +99,7 @@ function bookDownloadHtml(p){
  if(url)return '<p class="book-download-row"><a class="book-download-btn" href="'+esc(url)+'" target="_blank" rel="noopener" data-book-download="'+esc(p.id)+'">'+dlIco+'<span>تنزيل الكتاب (PDF)</span></a>'+
 '</p>';
  var wa="https://wa.me/972599624258?text="+encodeURIComponent("السلام عليكم، أطلب كتاب «"+p.title+"» للدكتور صلاح زعرب");
- return '<div class="book-pending"><span class="book-pending-badge">قيد رفع النسخة الإلكترونية</span>'+
+ return '<div class="book-pending"><span class="book-pending-badge">النسخة الإلكترونية قيد الرفع</span>'+
   '<a class="book-wa-btn" href="'+esc(wa)+'" target="_blank" rel="noopener">طلب الكتاب عبر واتساب</a></div>';
 }
 function bookCoverHtml(p){
@@ -379,8 +379,90 @@ function renderVideoFilters(box,allVideos){
     return '<button type="button" class="sz-filter-chip'+(cur===o[0]?" on":"")+'" data-vfilter="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+o[1]+'</button>';}).join("");
   host.querySelectorAll("[data-vfilter]").forEach(function(b){b.onclick=function(){window.__szVideoFilter=b.getAttribute("data-vfilter");render();};});
 }
+
+/* ---------- Library (library.html) ---------- */
+var LIB_CATS={quran:"قرآنيات",self:"تطوير الذات",thought:"الفكر والوعي",research:"أبحاث"};
+function bookCategoryKey(p){
+ var t=String(p.title||"")+" "+String(p.category||"");
+ if(/قرآن|سورة|الفاتحة|الحجرات|يوسف|الفرقان|آيات|القاعدة/.test(t))return "quran";
+ if(/نفسك|نفسي|التواصل|الاتصال|القرارات|صلاة|المشتاقين|بأعيننا/.test(t))return "self";
+ if(/الاحتجاج|الفقه|التطبيع|الولاء|مفاهيم|غزة|إسرائيل/.test(t))return "research";
+ return "thought";
+}
+function libraryBooks(){
+ var posts=activePosts().filter(function(p){return p.section==="books"});
+ var byId={};posts.forEach(function(p){byId[String(p.id)]=p});
+ var out=SZ_BOOK_CATALOG.map(function(b){
+   return byId[b[1]]||syntheticBook(b[1])||{id:b[1],section:"books",title:b[0],body:"",views:0,likes:0,shares:0};
+ });
+ posts.forEach(function(p){
+   if(!SZ_BOOK_CATALOG.some(function(b){return b[1]===String(p.id)}))out.push(p);
+ });
+ return out;
+}
+function libraryCard(p){
+ var href="post.html?id="+encodeURIComponent(p.id);
+ var cover=bookCoverUrl(p);
+ var coverHtml=cover?'<img src="'+esc(cover)+'" alt="غلاف كتاب '+esc(p.title)+'" loading="lazy" decoding="async">'
+  :'<span class="library-cover-default"><b>'+esc(p.title)+'</b><small>د. صلاح زعرب</small></span>';
+ var excerpt=String(p.body||"من مؤلفات الدكتور صلاح محروس سعيد زعرب العلمية.").replace(/\s+/g," ").slice(0,140);
+ var url=bookDownloadUrl(p);
+ var dl=url?'<a class="book-download-btn library-dl" href="'+esc(url)+'" target="_blank" rel="noopener" data-book-download="'+esc(p.id)+'">'+STAT_ICONS.downloads+'<span>تنزيل الكتاب (PDF)</span></a>'
+  :'<span class="book-pending-badge library-pending">النسخة الإلكترونية قيد الرفع</span>';
+ var cc=isRealPost(p)?(commentCountMap[p.id]||0):0;
+ return '<article class="library-card" data-lib-cat="'+bookCategoryKey(p)+'">'
+  +'<a class="library-cover" href="'+esc(href)+'" aria-label="تفاصيل كتاب '+esc(p.title)+'">'+coverHtml+'</a>'
+  +'<div class="library-card-body"><span class="library-cat">'+LIB_CATS[bookCategoryKey(p)]+'</span>'
+  +'<h3><a href="'+esc(href)+'">'+esc(p.title)+'</a></h3><p>'+esc(excerpt)+'</p>'
+  +'<div class="post-stats library-stats"><span title="المشاهدات">'+STAT_ICONS.views+'<b>'+fmtNum(p.views)+'</b></span>'
+  +'<span title="الإعجاب">'+STAT_ICONS.likes+'<b>'+fmtNum(p.likes)+'</b></span>'
+  +'<span title="التعليقات">'+STAT_ICONS.comments+'<b>'+fmtNum(cc)+'</b></span></div>'
+  +'<div class="library-actions"><a class="library-details" href="'+esc(href)+'">تفاصيل الكتاب</a>'+dl+'</div>'
+  +'</div></article>';
+}
+function renderLibrary(){
+ var grid=document.getElementById("libraryGrid");if(!grid)return;
+ var q=((document.getElementById("librarySearch")||{}).value||"").trim();
+ var f=window.__szLibFilter||"all";
+ var books=libraryBooks().filter(function(p){
+   if(f!=="all"&&bookCategoryKey(p)!==f)return false;
+   if(q&&String(p.title).indexOf(q)<0&&String(p.body||"").indexOf(q)<0)return false;
+   return true;
+ });
+ grid.innerHTML=books.length?books.map(libraryCard).join("")
+  :'<p class="library-empty">لا توجد كتب مطابقة لبحثكم.</p>';
+ var cnt=document.getElementById("libraryCount");
+ if(cnt)cnt.textContent="عرض "+fmtNum(books.length)+" من "+fmtNum(libraryBooks().length)+" كتابًا";
+ grid.querySelectorAll("[data-book-download]").forEach(function(a){
+   a.addEventListener("click",function(){
+     var p=libraryBooks().filter(function(x){return String(x.id)===a.getAttribute("data-book-download")})[0];
+     if(p)countBookDownload(p);
+   });
+ });
+ if(!grid.dataset.bound){
+   grid.dataset.bound="1";
+   var inp=document.getElementById("librarySearch");
+   if(inp)inp.addEventListener("input",renderLibrary);
+   document.querySelectorAll("[data-lib-filter]").forEach(function(b){
+     b.onclick=function(){
+       window.__szLibFilter=b.getAttribute("data-lib-filter");
+       document.querySelectorAll("[data-lib-filter]").forEach(function(x){
+         var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false");
+       });
+       renderLibrary();
+     };
+   });
+ }
+}
+function otherBooksHtml(current){
+ var others=libraryBooks().filter(function(p){return String(p.id)!==String(current.id)}).slice(0,4);
+ if(!others.length)return "";
+ return '<section class="other-books"><h2>كتب أخرى قد تعجبك</h2><div class="library-grid other-grid">'
+  +others.map(libraryCard).join("")+'</div></section>';
+}
 function render(){
   try{renderArticles();}catch(e){}
+  try{renderLibrary();}catch(e){}
   var posts=activePosts().filter(function(p){return p.section!=="section-covers"});applySectionCovers();
   document.querySelectorAll(".local-posts").forEach(function(box){
     var sec=box.getAttribute("data-section");
@@ -1127,7 +1209,7 @@ async function renderPostReader(){
      '<div class="book-layout">'+bookCoverHtml(post)+'<div class="book-main"><h1>'+esc(post.title)+'</h1>'+
      (post.body?'<div class="article-full-body book-body">'+esc(post.body).replace(/\n/g,"<br>")+'</div>':"")+
      bookDownloadHtml(post)+'</div></div>'+
-     '<div class="reader-interaction">'+readerInteractionHtml(post)+commentsHtml()+'</div></article>';
+     '<div class="reader-interaction">'+readerInteractionHtml(post)+commentsHtml()+'</div>'+otherBooksHtml(post)+'</article>';
     root.querySelectorAll("[data-book-download]").forEach(function(a){
       a.addEventListener("click",function(){countBookDownload(post);});});
     bindWatch(post);loadWatchComments(post);countWatchView(post);return;
