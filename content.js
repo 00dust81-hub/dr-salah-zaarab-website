@@ -97,7 +97,7 @@ function bookDownloadHtml(p){
  var url=bookDownloadUrl(p);
  var dlIco=ico('<path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/>');
  if(url)return '<p class="book-download-row"><a class="book-download-btn" href="'+esc(url)+'" target="_blank" rel="noopener" data-book-download="'+esc(p.id)+'">'+dlIco+'<span>تنزيل الكتاب (PDF)</span></a>'+
-  '<span class="book-download-count">'+fmtNum(p.downloads||0)+' تنزيل</span></p>';
+'</p>';
  var wa="https://wa.me/972599624258?text="+encodeURIComponent("السلام عليكم، أطلب كتاب «"+p.title+"» للدكتور صلاح زعرب");
  return '<div class="book-pending"><span class="book-pending-badge">قيد رفع النسخة الإلكترونية</span>'+
   '<a class="book-wa-btn" href="'+esc(wa)+'" target="_blank" rel="noopener">طلب الكتاب عبر واتساب</a></div>';
@@ -121,7 +121,7 @@ function postStats(p){
   '<span title="الإعجاب">'+STAT_ICONS.likes+'<b>'+fmtNum(p.likes)+'</b></span>'+
   '<span title="المشاركات">'+STAT_ICONS.shares+'<b>'+fmtNum(p.shares)+'</b></span>'+
   '<span title="التعليقات">'+STAT_ICONS.comments+'<b>'+fmtNum(cc)+'</b></span>'+
-  (p.section==="books"?'<span title="التنزيلات">'+STAT_ICONS.downloads+'<b>'+fmtNum(p.downloads||0)+'</b></span>':"")+'</div>';
+'</div>';
 }
 function readerInteractionHtml(p){
  return '<div class="watch-bar reader-bar"><div class="watch-meta">'+
@@ -165,13 +165,6 @@ var SiteStore={
     throw last;},
   incrementViews(id){return this.rpc("increment_post_views",id)},
   incrementShares(id){return this.rpc("increment_post_shares",id)},
-  incrementDownloads(id){return this.rpc("increment_post_downloads",id)},
-  async trackEvent(eventType,postId){
-    var row={page_path:location.pathname.split("/").pop()||"index.html",session_id:szSessionId(),event_type:eventType||"page_view"};
-    if(postId&&isRealPost({id:postId}))row.post_id=postId;
-    var r=await sb.from("page_views").insert(row);if(r.error)throw r.error;return true;},
-  async pageViews(){var r=await sb.from("page_views").select("session_id,event_type,post_id,page_path,created_at").order("created_at",{ascending:false}).limit(10000);
-    if(r.error)throw r.error;return r.data||[]},
   toggleLike(id){return this.rpc("toggle_post_like",id)},
   async listComments(postId){var r=await sb.from("comments").select("*").eq("post_id",postId).order("created_at",{ascending:false});
     if(r.error)throw r.error;return (r.data||[]).map(normalizeComment)},
@@ -886,7 +879,7 @@ document.addEventListener("DOMContentLoaded",function(){
 });
 
 /* ---------- Video system, watch page, statistics ---------- */
-var statsOpen=false,statsData={comments:[],profiles:[],likes:[],pageViews:[],pageViewsReady:false},statsChannel=null,statsTimer=null,statsRefreshQueued=false,watchState={post:null,comments:[],liked:false};
+var statsOpen=false,statsData={comments:[],profiles:[],likes:[]},statsChannel=null,statsTimer=null,statsRefreshQueued=false,watchState={post:null,comments:[],liked:false};
 function clearThumbPreview(){var pv=document.getElementById("thumbPreview");if(pv){pv.hidden=true;pv.innerHTML=""}
   var ti=document.getElementById("pThumb");if(ti)ti.value="";}
 function videoCard(p,index){
@@ -1073,24 +1066,33 @@ function szSessionId(){
   if(!v){v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"s-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);sessionStorage.setItem(k,v);}
   return v;}catch(e){return "s-anon";}
 }
-async function countBookDownload(post){
- if(!sb||!isRealPost(post))return;
- try{await SiteStore.incrementDownloads(post.id);post.downloads=(post.downloads||0)+1;}
- catch(e){try{await SiteStore.trackEvent("download",post.id);}catch(x){}}
- var el=document.querySelector(".book-download-count");
- if(el)el.textContent=fmtNum(post.downloads||0)+" تنزيل";
-}
+function countBookDownload(post){countWatchView(post);}
 var szPresenceChannel=null,szOnlineCount=0;
-function initAnalytics(){
- if(!sb||window.__szAnalytics)return;window.__szAnalytics=true;
+function siteCounterPost(){
+ var list=(remoteLoaded?remotePosts:load());
+ return list.filter(function(p){return p.section==="contact"&&isRealPost(p)})[0]||null;
+}
+var szTapCounting=false;
+async function countSiteTapOnce(){
+ if(szTapCounting)return;
+ try{if(sessionStorage.getItem("sz_site_tap_counted"))return;}catch(e){}
+ if(!sb)return;
+ szTapCounting=true;
  try{
-  var page=location.pathname.split("/").pop()||"index.html";
-  var id=new URLSearchParams(location.search).get("id");
-  var key="sz_pv_"+page+"_"+(id||"");
-  var last=+(sessionStorage.getItem(key)||0);
-  if(Date.now()-last>30000){sessionStorage.setItem(key,String(Date.now()));
-    SiteStore.trackEvent("page_view",id).catch(function(){});}
+  if(!remoteLoaded)await fetchPosts();
+  var counter=siteCounterPost();
+  if(counter){
+   await SiteStore.incrementViews(counter.id);
+   counter.views=(counter.views||0)+1;
+   try{sessionStorage.setItem("sz_site_tap_counted","1");}catch(e){}
+  }
  }catch(e){}
+ szTapCounting=false;
+}
+function initAnalytics(){
+ if(window.__szAnalytics)return;window.__szAnalytics=true;
+ document.addEventListener("pointerdown",function(){countSiteTapOnce();},{passive:true});
+ if(!sb)return;
  try{
   szPresenceChannel=sb.channel("site-presence",{config:{presence:{key:szSessionId()}}});
   szPresenceChannel.on("presence",{event:"sync"},function(){
@@ -1188,8 +1190,6 @@ async function refreshStatsData(){
     try{statsData.comments=await SiteStore.allComments();}catch(e){statsData.comments=[];}
     try{statsData.profiles=await SiteStore.profiles();}catch(e){statsData.profiles=[];}
     try{statsData.likes=await SiteStore.likes();}catch(e){statsData.likes=[];}
-    try{statsData.pageViews=await SiteStore.pageViews();statsData.pageViewsReady=true;}
-    catch(e){statsData.pageViews=[];statsData.pageViewsReady=false;}
     try{await fetchPosts();}catch(e){}
   }
   renderStats();
@@ -1201,16 +1201,16 @@ function queueStatsRefresh(){
 function startStatsRealtime(){
   var status=document.getElementById("statsLiveStatus");
   if(!sb){if(status)status.textContent="تعذّر الاتصال بقاعدة البيانات";return;}
-  if(status)status.textContent=statsData.pageViewsReady?"متصل — تتحدث الإحصائيات لحظيًا":"متصل جزئيًا — فعّل جدول page_views في Supabase لتتبع الزوار";
+  if(status)status.textContent="متصل — تتحدث الإحصائيات لحظيًا من العدادات الحالية";
   if(!statsChannel){
     try{
       statsChannel=sb.channel("admin-live-stats")
        .on("postgres_changes",{event:"*",schema:"public",table:"posts"},queueStatsRefresh)
        .on("postgres_changes",{event:"*",schema:"public",table:"comments"},queueStatsRefresh)
-       .on("postgres_changes",{event:"*",schema:"public",table:"page_views"},queueStatsRefresh)
+       .on("postgres_changes",{event:"*",schema:"public",table:"post_likes"},queueStatsRefresh)
        .subscribe(function(st){
          var el=document.getElementById("statsLiveStatus");
-         if(el&&st==="SUBSCRIBED"&&statsData.pageViewsReady)el.textContent="متصل — تتحدث الإحصائيات لحظيًا";
+         if(el&&st==="SUBSCRIBED")el.textContent="متصل — تتحدث الإحصائيات لحظيًا من العدادات الحالية";
        });
     }catch(e){}
   }
@@ -1218,22 +1218,30 @@ function startStatsRealtime(){
   statsTimer=setInterval(function(){if(statsOpen)refreshStatsData();},10000);
 }
 function commentCounts(){var c={};(statsData.comments||[]).forEach(function(x){var id=x.post_id||x.postId;c[id]=(c[id]||0)+1});return c}
+function likeCounts(){
+ var c={};(statsData.likes||[]).forEach(function(l){var id=l.post_id||l.postId;if(id)c[id]=(c[id]||0)+1});return c;
+}
+function postLikes(p,lc){
+ return (statsData.likes&&statsData.likes.length)?(lc[p.id]||0):(p.likes||0);
+}
 function renderStats(){
-  var posts=activePosts(),cc=commentCounts();
-  var totals={views:0,likes:0,shares:0,downloads:0};
-  posts.forEach(function(p){totals.views+=p.views||0;totals.likes+=p.likes||0;totals.shares+=p.shares||0;totals.downloads+=p.downloads||0});
-  var pv=(statsData.pageViews||[]).filter(function(x){return !x.event_type||x.event_type==="page_view"});
-  var dlEvents=(statsData.pageViews||[]).filter(function(x){return x.event_type==="download"}).length;
-  if(!totals.downloads&&dlEvents)totals.downloads=dlEvents;
+  var all=activePosts(),cc=commentCounts(),lc=likeCounts();
+  var counter=all.filter(function(p){return p.section==="contact"})[0]||null;
+  var posts=all.filter(function(p){return p.section!=="section-covers"&&(!counter||p.id!==counter.id)});
+  var totals={views:0,likes:0,shares:0};
+  posts.forEach(function(p){totals.views+=p.views||0;totals.likes+=postLikes(p,lc);totals.shares+=p.shares||0});
   var today=new Date().toDateString();
-  var allVisitors={},todayVisitors={};
-  pv.forEach(function(x){if(x.session_id){allVisitors[x.session_id]=1;
-    if(new Date(x.created_at).toDateString()===today)todayVisitors[x.session_id]=1;}});
+  var likesToday=(statsData.likes||[]).filter(function(l){return l.created_at&&new Date(l.created_at).toDateString()===today}).length;
+  var commentsToday=(statsData.comments||[]).filter(function(c){return c.created_at&&new Date(c.created_at).toDateString()===today}).length;
   var live=document.getElementById("liveKpis");
   if(live)live.innerHTML=
-    [["إجمالي الزوار",Object.keys(allVisitors).length],["زوار اليوم",Object.keys(todayVisitors).length],
-     ["المتواجدون الآن",szOnlineCount,"liveOnline"],["إجمالي تنزيلات الكتب",totals.downloads],
-     ["إجمالي الإعجابات",totals.likes],["إجمالي التعليقات",(statsData.comments||[]).length]]
+    [["زيارات الموقع (أول ضغطة بالجلسة)",counter?(counter.views||0):0],
+     ["المتواجدون الآن",szOnlineCount,"liveOnline"],
+     ["إجمالي مشاهدات المحتوى",totals.views],
+     ["إجمالي الإعجابات",totals.likes],
+     ["إعجابات اليوم",likesToday],
+     ["إجمالي التعليقات",(statsData.comments||[]).length],
+     ["تعليقات اليوم",commentsToday]]
     .map(function(k){return '<div class="stat live-stat"><b'+(k[2]?' id="'+k[2]+'"':"")+'>'+fmtNum(k[1])+'</b><span>'+k[0]+'</span></div>'}).join("");
   var kpis=document.getElementById("statsKpis");
   if(kpis)kpis.innerHTML=
@@ -1252,8 +1260,7 @@ function renderStats(){
     if(filter==="articles")return p.section!=="video";
     return true;});
   rows.sort(function(a,b){
-    if(sort==="likes")return (b.likes||0)-(a.likes||0);
-    if(sort==="downloads")return (b.downloads||0)-(a.downloads||0);
+    if(sort==="likes")return postLikes(b,lc)-postLikes(a,lc);
     if(sort==="comments")return (cc[b.id]||0)-(cc[a.id]||0);
     if(sort==="newest")return String(b.createdAt||"").localeCompare(String(a.createdAt||""));
     return (b.views||0)-(a.views||0);});
@@ -1262,10 +1269,10 @@ function renderStats(){
     var thumb=postThumb(p);
     return '<tr><td><span class="stats-post">'+(thumb?'<img src="'+esc(thumb)+'" alt="" loading="lazy">':'<span class="stats-thumb-decor">'+ico('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>')+'</span>')+
      '<b>'+esc(p.title)+'</b></span></td><td>'+esc(sectionName(p.section))+'</td><td>'+esc(p.date)+'</td>'+
-     '<td>'+fmtNum(p.views)+'</td><td>'+fmtNum(p.downloads||0)+'</td><td>'+fmtNum(p.likes)+'</td><td>'+fmtNum(p.shares)+'</td><td>'+fmtNum(cc[p.id]||0)+'</td>'+
+     '<td>'+fmtNum(p.views)+'</td><td>'+fmtNum(postLikes(p,lc))+'</td><td>'+fmtNum(p.shares)+'</td><td>'+fmtNum(cc[p.id]||0)+'</td>'+
      '<td><span class="stats-actions"><a class="edit-btn" href="'+esc(postPreviewHref(p))+'" target="_blank" rel="noopener">معاينة</a>'+
      '<button type="button" class="edit-btn" data-manage-comments="'+esc(p.id)+'">إدارة التعليقات</button></span></td></tr>';
-  }).join(""):'<tr><td colspan="9">لا توجد منشورات مطابقة.</td></tr>';
+  }).join(""):'<tr><td colspan="8">لا توجد منشورات مطابقة.</td></tr>';
   if(tb)tb.querySelectorAll("[data-manage-comments]").forEach(function(b){
     b.onclick=function(){renderStatsComments(b.getAttribute("data-manage-comments"))};});
   var uc={},ul={};
