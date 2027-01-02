@@ -76,19 +76,21 @@ var SZ_BOOK_CATALOG=[
 ["ماذا لو كانت هذه آخر صلاة لك","f53f03c5-6536-40e6-956f-cf8b4a1307a3"],["ملاحم غزة ونهاية إسرائيل","c409dac4-0aae-4b41-9b68-4e8c150ede51"],
 ["مقبرة القرارات الصغيرة","54eeca38-0ae7-4c34-92c0-173568ba6ce9"]];
 var SZ_PROPHET_BOOKS=[
-["مولد النور وطفولة النبي ﷺ","https://muse.ai/files/1462244040316344/1732298721694994/kbkluky4kmp7l27n9u7yb961/01-prophet-stories-ai.pdf"],
-["شباب النبي والأمين ﷺ","https://muse.ai/files/1462244040316344/1008466002051432/oau1nszsehqnhycwq7lwpqsp/02-prophet-stories-ai.pdf"],
-["بداية الوحي ونزول القرآن","https://muse.ai/files/1462244040316344/3315581765499500/4b6j9w7w2lfbnacnidapdovj/03-prophet-stories-ai.pdf"],
-["الدعوة في مكة والصبر العظيم","https://muse.ai/files/1462244040316344/3070743689972741/2bttv76z75tzrramo1peaqry/04-prophet-stories-ai.pdf"],
-["الإسراء والمعراج والهجرة المباركة","https://muse.ai/files/1462244040316344/1530443429227487/2rs1hqozhqfunnu59pqti2sf/05-prophet-stories-ai.pdf"],
-["بناء المجتمع في المدينة المنورة","https://muse.ai/files/1462244040316344/2611214636031592/zaz4q8t05vyrjphcnunww92j/06-prophet-stories-ai.pdf"],
-["غزوات الدفاع ودروس الشجاعة","https://muse.ai/files/1462244040316344/2338935890008702/w7zwmbwxri7vgxe00h1zb577/07-prophet-stories-ai.pdf"],
-["صلح الحديبية وفتح مكة","https://muse.ai/files/1462244040316344/4698581333720305/o5ngybyo5leia92evjkqzgk7/08-prophet-stories-ai.pdf"],
-["أخلاق النبي ورحمته بالعالمين ﷺ","https://muse.ai/files/1462244040316344/2739740946467031/nt6b2tk5nxf65lq3qtmdpmsp/09-prophet-stories-ai.pdf"],
-["حجة الوداع ووصايا النبي ﷺ","https://muse.ai/files/1462244040316344/2418026402334041/fy4dkfkr5p1fhjtrwlavz8s4/10-prophet-stories-ai.pdf"]];
-function prophetBook(id){var m=String(id).match(/^prophet-(\d+)$/);if(!m)return null;var b=SZ_PROPHET_BOOKS[+m[1]-1];if(!b)return null;return{id:id,section:"books",title:b[0],body:"من سلسلة قصص الرسول ﷺ التعليمية، كتاب مصوّر من 30 صفحة، كل صفحة فيها صورة وكلام تعليمي ودروس وأنشطة.",video:"",link:b[1],fileUrl:"",fileData:"",fileName:"",fileType:"application/pdf",thumbnail:"",category:"قصص الرسول ﷺ",views:0,likes:0,shares:0,downloads:0,date:"",createdAt:""}}
+["مولد النور وطفولة النبي ﷺ"],
+["شباب النبي والأمين ﷺ"],
+["بداية الوحي ونزول القرآن"],
+["الدعوة في مكة والصبر العظيم"],
+["الإسراء والمعراج والهجرة المباركة"],
+["بناء المجتمع في المدينة المنورة"],
+["غزوات الدفاع ودروس الشجاعة"],
+["صلح الحديبية وفتح مكة"],
+["أخلاق النبي ورحمته بالعالمين ﷺ"],
+["حجة الوداع ووصايا النبي ﷺ"]];
+function prophetBook(id){var m=String(id).match(/^prophet-(\d+)$/);if(!m)return null;var b=SZ_PROPHET_BOOKS[+m[1]-1];if(!b)return null;return{id:id,section:"books",title:b[0],body:"من سلسلة قصص الرسول ﷺ التعليمية، كتاب مصوّر من 30 صفحة، كل صفحة فيها صورة وكلام تعليمي ودروس وأنشطة.",video:"",link:"",fileUrl:"",fileData:"",fileName:"",fileType:"application/pdf",thumbnail:"",category:"قصص الرسول ﷺ",views:0,likes:0,shares:0,downloads:0,date:"",createdAt:""}}
 function introPdfButton(p){return '<a class="book-download-btn" href="#" data-intro-pdf="'+esc(p.id)+'">'+ico('<path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/>')+'<span>تنزيل الكتاب (PDF)</span></a>'}
-function bindIntroPdfs(root){(root||document).querySelectorAll("[data-intro-pdf]").forEach(function(a){if(a.dataset.bound)return;a.dataset.bound="1";a.addEventListener("click",function(e){e.preventDefault();var id=a.getAttribute("data-intro-pdf");function go(){var d=(window.SZ_BOOK_INTRO_PDFS||{})[id];if(!d)return;var bin=atob(d.b64),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var u=URL.createObjectURL(new Blob([arr],{type:"application/pdf"}));var l=document.createElement("a");l.href=u;l.download=d.name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}if(window.SZ_BOOK_INTRO_PDFS)go();else{var sc=document.createElement("script");sc.src="assets/book-intro-pdfs.js?v=polish11";sc.onload=go;document.body.appendChild(sc)}})})}
+function bindIntroPdfs(root){(root||document).querySelectorAll("[data-intro-pdf]").forEach(function(a){if(a.dataset.bound)return;a.dataset.bound="1";a.addEventListener("click",function(e){e.preventDefault();var id=a.getAttribute("data-intro-pdf");function go(){var d=(window.SZ_BOOK_INTRO_PDFS||{})[id];if(!d)return;var bin=atob(d.b64),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var u=URL.createObjectURL(new Blob([arr],{type:"application/pdf"}));var l=document.createElement("a");l.href=u;l.download=d.name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}if(window.SZ_BOOK_INTRO_PDFS)go();else{var sc=document.createElement("script");sc.src="assets/book-intro-pdfs.js?v=polish12";sc.onload=go;document.body.appendChild(sc)}})})}
+function prophetPdfButton(p){return '<a class="book-download-btn" href="#" data-prophet-pdf="'+esc(p.id)+'">'+ico('<path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/>')+'<span>تنزيل الكتاب (PDF)</span></a>'}
+function bindProphetPdfs(root){(root||document).querySelectorAll("[data-prophet-pdf]").forEach(function(a){if(a.dataset.bound)return;a.dataset.bound="1";a.addEventListener("click",function(e){e.preventDefault();var n=String(a.getAttribute("data-prophet-pdf")).replace("prophet-","");var old=a.innerHTML;a.innerHTML="<span>جارٍ تجهيز التنزيل…</span>";window.SZ_PROPHET_PDF=null;var sc=document.createElement("script");sc.src="assets/prophet-books/book-"+("0"+n).slice(-2)+".js?v=polish12";sc.onload=function(){try{var d=window.SZ_PROPHET_PDF;var bin=atob(d.b64),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var u=URL.createObjectURL(new Blob([arr],{type:"application/pdf"}));var l=document.createElement("a");l.href=u;l.download=d.name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);a.innerHTML=old}catch(err){a.innerHTML="<span>تعذّر التنزيل، حاول مرة أخرى</span>"}};sc.onerror=function(){a.innerHTML="<span>تعذّر التنزيل، حاول مرة أخرى</span>"};document.body.appendChild(sc)})})}
 function driveDownloadUrl(url){
  var m=String(url||"").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*id=)([A-Za-z0-9_-]+)/);
  return m?"https://drive.google.com/uc?export=download&id="+m[1]:"";
@@ -109,6 +111,7 @@ function syntheticBook(id){
   video:"",link:"",fileUrl:"",fileData:"",fileName:"",fileType:"",thumbnail:"",category:"الكتب والمؤلفات",views:0,likes:0,shares:0,downloads:0,date:"",createdAt:""};
 }
 function bookDownloadHtml(p){
+ if(String(p.id).indexOf("prophet-")===0)return '<p class="book-download-row">'+prophetPdfButton(p)+'</p>';
  var url=bookDownloadUrl(p);
  var dlIco=ico('<path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/>');
  if(url)return '<p class="book-download-row"><a class="book-download-btn" href="'+esc(url)+'" target="_blank" rel="noopener" data-book-download="'+esc(p.id)+'">'+dlIco+'<span>تنزيل الكتاب (PDF)</span></a>'+
@@ -422,7 +425,7 @@ function libraryCard(p){
   :'<span class="library-cover-default"><b>'+esc(p.title)+'</b><small>د. صلاح زعرب</small></span>';
  var excerpt=String(p.body||"من مؤلفات الدكتور صلاح محروس سعيد زعرب العلمية.").replace(/\s+/g," ").slice(0,140);
  var url=bookDownloadUrl(p);
- var dl=url?'<a class="book-download-btn library-dl" href="'+esc(url)+'" target="_blank" rel="noopener" data-book-download="'+esc(p.id)+'">'+STAT_ICONS.downloads+'<span>تنزيل الكتاب (PDF)</span></a>'
+ var dl=String(p.id).indexOf("prophet-")===0?prophetPdfButton(p).replace('book-download-btn','book-download-btn library-dl'):url?'<a class="book-download-btn library-dl" href="'+esc(url)+'" target="_blank" rel="noopener" data-book-download="'+esc(p.id)+'">'+STAT_ICONS.downloads+'<span>تنزيل الكتاب (PDF)</span></a>'
   :introPdfButton(p).replace('book-download-btn','book-download-btn library-dl');
  var cc=isRealPost(p)?(commentCountMap[p.id]||0):0;
  return '<article class="library-card" data-lib-cat="'+bookCategoryKey(p)+'">'
@@ -448,7 +451,7 @@ function renderLibrary(){
   :'<p class="library-empty">لا توجد كتب مطابقة لبحثكم.</p>';
  var cnt=document.getElementById("libraryCount");
  if(cnt)cnt.textContent="عرض "+fmtNum(books.length)+" من "+fmtNum(libraryBooks().length)+" كتابًا";
- bindIntroPdfs(grid);
+ bindIntroPdfs(grid);bindProphetPdfs(grid);
  grid.querySelectorAll("[data-book-download]").forEach(function(a){
    a.addEventListener("click",function(){
      var p=libraryBooks().filter(function(x){return String(x.id)===a.getAttribute("data-book-download")})[0];
@@ -477,7 +480,7 @@ function otherBooksHtml(current){
   +others.map(libraryCard).join("")+'</div></section>';
 }
 function render(){
-  try{bindIntroPdfs(document);}catch(e){}
+  try{bindIntroPdfs(document);bindProphetPdfs(document);}catch(e){}
   try{renderArticles();}catch(e){}
   try{renderLibrary();}catch(e){}
   var posts=activePosts().filter(function(p){return p.section!=="section-covers"});applySectionCovers();
@@ -1228,7 +1231,7 @@ async function renderPostReader(){
      (post.body?'<div class="article-full-body book-body">'+esc(post.body).replace(/\n/g,"<br>")+'</div>':"")+
      bookDownloadHtml(post)+'</div></div>'+
      '<div class="reader-interaction">'+readerInteractionHtml(post)+commentsHtml()+'</div>'+otherBooksHtml(post)+'</article>';
-    bindIntroPdfs(root);
+    bindIntroPdfs(root);bindProphetPdfs(root);
     root.querySelectorAll("[data-book-download]").forEach(function(a){
       a.addEventListener("click",function(){countBookDownload(post);});});
     bindWatch(post);loadWatchComments(post);countWatchView(post);return;
